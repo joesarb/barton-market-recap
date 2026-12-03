@@ -32,7 +32,7 @@ def build(xlsx):
     i = hdr + 1
     while tg.cell(i, 1).value:
         mix.append(dict(m=str(tg.cell(i, 1).value), up=tg.cell(i, 2).value, down=tg.cell(i, 3).value, stable=tg.cell(i, 4).value, vol=tg.cell(i, 5).value)); i += 1
-    return dict(label=bname.strip(), asof=ms['A2'].value, bottom=bottom, notes=notes, read=read, source=source, brief_sub=br['A2'].value, mix=mix, brief=brief)
+    return dict(label=bname.strip(), asof=ms['A2'].value, bottom=bottom, notes=notes, read=read, source=source, brief_sub=str(br['A2'].value or '').split('•')[0].strip(), mix=mix, brief=brief)
 def inject(path, data):
     s = open(path, encoding='utf-8').read()
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
@@ -40,5 +40,6 @@ def inject(path, data):
     if n != 1: raise SystemExit('tab-data block not found exactly once in ' + path)
     open(path, 'w', encoding='utf-8').write(s)
 if __name__ == '__main__':
-    d = build(sys.argv[1]); p = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
+    d = build(sys.argv[1]); p = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else 'index.html'
+    if '--json' in sys.argv: json.dump(d, open(sys.argv[sys.argv.index('--json') + 1], 'w', encoding='utf-8'), ensure_ascii=False)   # for tools/market_module/tabs_patch.py
     inject(p, d); print('updated', p, '|', d['label'], len(d['brief']), 'markets', len(d['mix']), 'months', len(d['notes']), 'notes')

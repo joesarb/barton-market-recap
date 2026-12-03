@@ -667,11 +667,7 @@
 
   body.view-quick .product-row[data-trend] .product-detail { padding: 4px 18px 18px; }
   body.view-quick .product-row[data-trend] .synopsis { font-size: 18px; line-height: 1.55; }
-  body.view-quick .product-row[data-trend]:not(.show-full) .full-detail-head,
-  body.view-quick .product-row[data-trend]:not(.show-full) .full-detail-text { display: none; }
-  body.view-quick .product-row[data-trend] .full-detail-head .copy-btn { display: none; }
   body.view-quick .product-row[data-trend] .full-detail-text { font-size: 17px; line-height: 1.65; }
-  body.view-quick .product-row[data-trend] .q-actions { display: flex; gap: 8px; margin-top: 14px; }
   .q-actions button { flex: 1; font: inherit; font-size: 15px; border: 1px solid var(--border); background: none; color: var(--text); border-radius: 10px; padding: 12px 6px; cursor: pointer; }
   .q-actions button.done { color: var(--stable); border-color: var(--stable); }
 
@@ -769,6 +765,74 @@
   .trend-badge.volatile{background:var(--volatile);color:#0b0c10;border-color:var(--volatile)}
   body.light .trend-badge.up,body.light .trend-badge.stable-up,body.light .trend-badge.stable,body.light .trend-badge.stable-down,body.light .trend-badge.down,body.light .trend-badge.volatile{color:#fff}
   @media (max-width:520px){.page-tabs{padding:10px 12px 0}.page-tab{padding:9px 10px;font-size:11px}.tab-panel{padding:18px 14px 70px}#recapMain>.ck{padding:0 14px}}
+
+  /* ===== Compact layout: cards with gaps, tighter headers, both sections open ===== */
+  .table-wrap { background: transparent; border: 0; border-radius: 0; overflow: visible; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .product-row { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background-color: var(--surface); }
+  .product-row:last-child { border-bottom: 1px solid var(--border); }
+  .product-row-header { padding: 11px 18px; }
+  .product-detail { padding: 12px 18px 16px; }
+  .synopsis { margin-bottom: 12px; padding: 10px 14px; font-size: 16px; line-height: 1.55; }
+  .full-detail-head { margin-top: 14px; padding-top: 12px; margin-bottom: 8px; }
+  .full-detail-text { font-size: 15.5px; line-height: 1.6; }
+  body.view-quick .product-row[data-trend] .product-row-header { padding: 10px 14px; min-height: 0; }
+  body.view-quick .product-row[data-trend] .product-detail { padding: 10px 16px 14px; }
+  body.view-quick .product-row[data-trend] .synopsis { font-size: 16.5px; line-height: 1.5; }
+  body.view-quick .product-row[data-trend] .full-detail-text { font-size: 15.5px; line-height: 1.6; }
+  .trend-hist { margin-top: 2px; }
+  .th-cell .th-ar { font-size: 19px; }
+  .product-row.fd-collapsed .full-detail-text { display: none; }
+  .product-row.bl-collapsed .syn-text { display: none; }
+  .product-row.bl-collapsed .syn-head, .product-row.fd-collapsed .full-detail-head { margin-bottom: 0; }
+  .product-row.fd-collapsed .full-detail-head { border-bottom: 0; }
+  .sec-toggle { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 3px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+  .sec-toggle:hover { color: var(--text); border-color: var(--muted); }
+  .sec-toggle .wc { display: none; }
+  .product-row.bl-collapsed .sec-toggle[data-sec="bl"] .wo, .product-row.fd-collapsed .sec-toggle[data-sec="fd"] .wo { display: none; }
+  .product-row.bl-collapsed .sec-toggle[data-sec="bl"] .wc, .product-row.fd-collapsed .sec-toggle[data-sec="fd"] .wc { display: inline; }
+  @media (max-width: 999px) {
+    .product-row[data-trend] .tags-label, .product-row[data-trend] .trend-hist .th-label { display: none; }
+    body.view-quick .product-row[data-trend] .product-row-header { padding: 9px 12px; gap: 1px 10px; }
+    body.view-quick .product-row[data-trend] .product-name { font-size: 20px; }
+    body.view-quick .product-row[data-trend] .q-line { font-size: 15px; line-height: 1.3; }
+    body.view-quick .product-row[data-trend] .q-arrow { font-size: 26px; }
+    .product-row[data-trend] .product-tag { font-size: 10.5px; padding: 2px 6px; }
+    .product-row[data-trend] .product-tags { gap: 4px; margin-top: 3px; }
+    .th-cell .th-ar { font-size: 16px; }
+    .th-cell .th-mo { font-size: 9px; }
+    .trend-hist { gap: 2px; margin-top: 4px; }
+    .product-detail { padding: 10px 12px 14px; }
+    body.view-quick .product-row[data-trend] .synopsis { font-size: 15.5px; }
+    body.view-quick .product-row[data-trend] .full-detail-text { font-size: 15px; }
+  }
+  @media (min-width: 1000px) {
+    /* one tight line per product: name + takeaway, affected products, trend history, badge */
+    body.view-quick .product-row[data-trend] .product-row-header {
+      grid-template-columns: 34px minmax(270px, 1.2fr) minmax(0, 1.3fr) auto 24px;
+      grid-template-areas: "ar nm tg th ch" "ar ln tg th ch";
+      gap: 1px 16px; padding: 9px 16px;
+    }
+    body.view-quick .product-row[data-trend] .product-tags { margin-top: 0; }
+    body.view-quick .product-row[data-trend] .q-line { font-size: 15px; }
+    body.view-quick .product-row[data-trend] .product-name { font-size: 21px; }
+    body.view-full .product-row[data-trend] .product-row-header { grid-template-columns: 175px 140px minmax(0, 1fr) auto auto; gap: 8px 14px; padding: 10px 18px; }
+    body.view-full .product-row[data-trend] .product-tag { font-size: 11px; padding: 2px 6px; }
+    body.view-full .product-row[data-trend] .trend-hist { grid-column: auto; order: 3; margin-top: 0; }
+    body.view-full .product-row[data-trend] .row-right { order: 4; }
+    .product-row[data-trend] .tags-label, .product-row[data-trend] .trend-hist .th-label { display: none; }
+    .product-row[data-trend] .trend-hist { flex-wrap: nowrap; gap: 3px; }
+    .th-cell { min-width: 30px; max-width: 34px; }
+    .th-cell .th-ar { font-size: 16px; }
+    /* open card: Bottom Line on the left, Full Detail on the right, so less scrolling */
+    .product-row[data-trend] .product-detail:not(.closed) {
+      display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.5fr); grid-template-rows: auto 1fr;
+      grid-template-areas: "syn fdh" "syn fdt"; gap: 0 24px; align-items: start; padding: 12px 18px 16px;
+    }
+    .product-row[data-trend] .synopsis { grid-area: syn; margin: 0; }
+    .product-row[data-trend] .full-detail-head { grid-area: fdh; margin: 0 0 6px; padding-top: 0; border-top: 0; }
+    .product-row[data-trend] .full-detail-text { grid-area: fdt; }
+    .product-row.bl-collapsed[data-trend] .product-detail:not(.closed) { grid-template-columns: auto minmax(0, 1fr); }
+  }
 </style>
 <meta name="history-months" content="Jun,Jul,Aug,Sep,Oct,Nov">
 </head>
@@ -835,7 +899,7 @@
   <div class="section-label">Macro Context</div>
   <div class="macro-overview" id="macroOverview">
     <div class="macro-header" onclick="toggleMacro()">
-      <h2>November 2026 Market Overview</h2>
+      <h2>December 2026 Market Overview</h2>
       <i class="macro-chevron">▼</i>
     </div>
     <div class="macro-body">
@@ -1412,7 +1476,7 @@
 
 </main>
 
-<script id="tab-data" type="application/json">{"label": "December Brief", "asof": "January–December • Latest report: December 3, 2026 • 22 market groups per month", "bottom": "December outlook is softer: 13 of 22 market groups lean down versus 7 leaning up. Ample supply, soft demand and import competition create negotiating openings, especially in glycols, ethers, ethanolamines and solvents.", "notes": [{"k": "Cost pressure", "t": "November contracts settled higher for propylene (+2 cpp), acetone (+1.625 cpp) and ethylene, but ample supply and soft demand limit December upside."}, {"k": "Competitive pricing", "t": "PG, P-series ethers, ethanolamines (MEA/TEA down 10–11 cpp), aromatics, toluol/xylol, aliphatics and glycerin are softening; expect year-end deals and import offers."}, {"k": "Supply watch", "t": "Oleic acid is tighter (anti-dumping duties, maintenance); TEG remains tight; Brazil D-limonene could be short by March; an Ineos cumene outage may affect acetone."}, {"k": "Use with care", "t": "Trend labels are outlooks, not measured price returns. Commentary can describe increases even where the label is stable/down."}], "read": "Reading notes: report months may discuss prior-month settlements. Counts weight all market groups equally; they do not measure spend or price magnitude.", "source": "Source: the 12 original monthly reports in this workbook. Summaries are not independently verified. The original Barton Solvents discussion-only disclaimer still applies. The tariff attachment mentioned in the reports is not summarized here.", "brief_sub": "December 3 report • Takeaways interpret the source; watchpoints are suggested follow-ups for sales and account teams. \"Nov → Dec\" shows the Trend Guide outlook codes.", "mix": [{"m": "Jan", "up": 8, "down": 8, "stable": 5, "vol": 1}, {"m": "Feb", "up": 16, "down": 1, "stable": 4, "vol": 1}, {"m": "Mar", "up": 18, "down": 2, "stable": 1, "vol": 1}, {"m": "April", "up": 19, "down": 0, "stable": 2, "vol": 1}, {"m": "May", "up": 19, "down": 0, "stable": 2, "vol": 1}, {"m": "June", "up": 7, "down": 11, "stable": 3, "vol": 1}, {"m": "July", "up": 4, "down": 15, "stable": 2, "vol": 1}, {"m": "August", "up": 3, "down": 15, "stable": 3, "vol": 1}, {"m": "Sept", "up": 6, "down": 12, "stable": 3, "vol": 1}, {"m": "Oct", "up": 8, "down": 11, "stable": 2, "vol": 1}, {"m": "Nov", "up": 11, "down": 7, "stable": 3, "vol": 1}, {"m": "Dec", "up": 7, "down": 13, "stable": 1, "vol": 1}], "brief": [{"name": "Propylene", "trend": "stable-up", "prev": "stable-up", "take": "November contract +2 cpp; high propane and energy costs give a floor, but ample supply and restrained demand cap upside.", "watch": "Propane and energy moves drive PGP spot; softer year-end demand could limit December upside.", "prods": "Cumene/Acetone, IPA, PG, Butanol, Butyl Acetate, P-Series Glycol Ethers"}, {"name": "Propylene Oxide", "trend": "stable-up", "prev": "stable-up", "take": "Spot steady on stable feedstock; weak polyol demand and the year-end slowdown keep prices flat.", "watch": "Talk of a higher 2027 adder; ask producers about 2027 terms before committing.", "prods": "Propylene Glycol, P-Series Glycol Ethers"}, {"name": "Acetone", "trend": "stable-up", "prev": "stable-up", "take": "Large-buyer contract +1.625 cpp for November; demand depressed by destocking; no US imports recorded in October.", "watch": "Barge buyers want 2027 annual discounts; watch Ineos cumene outage and proposed Section 301 tariffs.", "prods": "Acetone, IPA"}, {"name": "Alcohol", "trend": "stable-down", "prev": "stable-up", "take": "IPA spot lower on long supply; oxo contracts higher for November; producers seek 3 and 8 cpp butanol/2-EH increases for December.", "watch": "Expect competitive IPA and oxo offers; test announced increases against softer spot values.", "prods": "IPA, Butanol, Propanol"}, {"name": "Propylene Glycols", "trend": "down", "prev": "down", "take": "Domestic PG supply is healthy and prices keep easing; imports remain price-advantaged.", "watch": "Producers may offer year-end deals; Tech vs USP gap has tightened; winter de-icing demand may slow erosion.", "prods": "Propylene Glycol based HTF"}, {"name": "Glycol Ethers (P-Series)", "trend": "stable-down", "prev": "stable-down", "take": "Supply keeps pace with soft demand; further Q4 price erosion expected; imports advantaged despite Section 301 tariffs.", "watch": "Gather competing offers; domestic one-time deals are narrowing the import gap.", "prods": "PM, DPM, PM Acetate, etc.."}, {"name": "Ethylene", "trend": "stable-up", "prev": "stable-up", "take": "Contract edged up for November; ethane firming slightly; forecast curve flat through December.", "watch": "Derivative demand (PE, vinyls, glycols) is softening; market well supplied with no turnarounds scheduled.", "prods": "MEG, PEGS, Ethanolamines, Propanol, Linear Alcohols, Polyethylene"}, {"name": "MEK", "trend": "stable-down", "prev": "stable-down", "take": "Prices stable into December; supply meets slow demand with no growth expected.", "watch": "Destocking pressure in December; imports more competitive on freight, but domestic still slightly advantaged.", "prods": "MEK"}, {"name": "Glycol Ethers (E-Series)", "trend": "stable-down", "prev": "stable-down", "take": "EB/DB supply meets soft demand; November increases rescinded after Ineos lifted force majeure.", "watch": "Do not assume increases stick; Dow supplementing overseas plant—watch for supply tightness and competitor behavior.", "prods": "EB, DB"}, {"name": "Ethanolamines", "trend": "stable-down", "prev": "stable", "take": "Domestic producers cut MEA and TEA by 10–11 cpp for December; DEA supply improving globally.", "watch": "Imports still slightly advantaged in some cases; expect more competitive activity on all grades.", "prods": "MEA, DEA, TEA"}, {"name": "MEG", "trend": "stable-down", "prev": "stable", "take": "US MEG stable; DEG falling in December as supply improves; TEG supply improving but ethylene glycols still tight overall.", "watch": "Expect more competitive offers as spot buying slows; lack of ratable imports keeps a floor under TEG.", "prods": "Antifreeze, Heat Transfer Fluids, Paint and Coatings"}, {"name": "Crude Oil", "trend": "volatile", "prev": "volatile", "take": "Prices trended down in November on slower fighting; oil flowing through Hormuz in small volumes; OPEC+ 2027 policy and Houthi attacks add uncertainty.", "watch": "Keep energy exposure in view; downstream solvent pricing follows crude with a lag.", "prods": "Aliphatics, Aromatics"}, {"name": "Aliphatic Solvents", "trend": "down", "prev": "stable-up", "take": "Heptane and VM&P index prices moved down for December; strong supply meets slowing demand.", "watch": "Producers want to hold business; expect competitive activity through year-end and share competitive intel.", "prods": "142 Sol, VM&P, Hexane, Heptane"}, {"name": "Aromatic Solvents", "trend": "down", "prev": "stable-up", "take": "Producers cut aromatic prices mid-November on lower feedstock; further December declines expected.", "watch": "Heavy aliphatics and aromatics in good supply; producers protecting share into year-end.", "prods": "Mineral Spirts, D-100, D-150, Aromatic 200"}, {"name": "Toluol & Xylol", "trend": "down", "prev": "stable-up", "take": "Prices continued to fall in November; December index prices corrected significantly lower.", "watch": "Expect prices to stay lower into the new year as supply meets slowing demand.", "prods": "Toluol & Xylol"}, {"name": "Natural Gas", "trend": "stable-up", "prev": "stable-up", "take": "Prices rebounded on colder forecasts and stronger LNG demand; storage above the 5-year average.", "watch": "Milder weather and higher supply could limit further gains.", "prods": "Methanol, Ethylene, Propylene"}, {"name": "Methanol", "trend": "stable-up", "prev": "stable-up", "take": "Prices rose in November on seasonal demand and exports; December producer prices up slightly on a higher barge contract.", "watch": "Low global inventories and minimal Iranian arrivals keep a floor on prices.", "prods": "Bio-Diesel, Washer Fluid, Energy"}, {"name": "D-Limonene", "trend": "stable-up", "prev": "stable-up", "take": "Prices stable; Brazil idled plants on weak orange juice demand, so March supply could be short; 12.4% tariff on Brazilian imports.", "watch": "Orange-oil folding has softened prices short term; discuss Q1 supply cover with customers.", "prods": "Citrus Blends"}, {"name": "Plasticizers", "trend": "stable-down", "prev": "stable-down", "take": "Prices stable for December; supply meets slow demand; imports advantaged; wire and cable demand supported by data centers.", "watch": "DINP feedstock delays prompt some producers to raise prices; one supplier says its prices hold.", "prods": "168 Plasticizer (DOTP), DINP, DIDP, TOTM, TEG-EH"}, {"name": "Ethanol", "trend": "stable", "prev": "stable", "take": "Corn hit a four-month low then rebounded; strong dollar and large South American crops limit gains.", "watch": "Barton is reviewing 2027 contract prices to catch corn on the low side; more to come.", "prods": "SDA, Gov't Form"}, {"name": "Glycerin", "trend": "down", "prev": "stable-down", "take": "Refined supply improving significantly on better imports; all producers at full capacity; spot prices softer for December.", "watch": "Imports are about 80% of US usage; RV antifreeze season is over; supply growing against stable-to-softer demand.", "prods": "Veg Glycerin"}, {"name": "Methyl Soyate, Sorbitol, Oleic Acid", "trend": "stable-down", "prev": "stable-down", "take": "Methyl soyate lower for December on lower energy; sorbitol stable; oleic acid higher on tighter supply.", "watch": "Oleic tightness from anti-dumping duties and maintenance; participants expect veg glycerin to gain a price advantage in Q1.", "prods": "Not specified in report"}]}</script>
+<script id="tab-data" type="application/json">{"label": "December Brief", "asof": "January–December • Latest report: December 3, 2026 • 22 market groups per month", "bottom": "December outlook is softer: 13 of 22 market groups lean down versus 7 leaning up. Ample supply, soft demand and import competition create negotiating openings, especially in glycols, ethers, ethanolamines and solvents.", "notes": [{"k": "Cost pressure", "t": "November contracts settled higher for propylene (+2 cpp), acetone (+1.625 cpp) and ethylene, but ample supply and soft demand limit December upside."}, {"k": "Competitive pricing", "t": "PG, P-series ethers, ethanolamines (MEA/TEA down 10–11 cpp), aromatics, toluol/xylol, aliphatics and glycerin are softening; expect year-end deals and import offers."}, {"k": "Supply watch", "t": "Oleic acid is tighter (anti-dumping duties, maintenance); TEG remains tight; Brazil D-limonene could be short by March; an Ineos cumene outage may affect acetone."}, {"k": "Use with care", "t": "Trend labels are outlooks, not measured price returns. Commentary can describe increases even where the label is stable/down."}], "read": "Reading notes: report months may discuss prior-month settlements. Counts weight all market groups equally; they do not measure spend or price magnitude.", "source": "Source: the 12 original monthly reports in this workbook. Summaries are not independently verified. The original Barton Solvents discussion-only disclaimer still applies. The tariff attachment mentioned in the reports is not summarized here.", "brief_sub": "December 3 report", "mix": [{"m": "Jan", "up": 8, "down": 8, "stable": 5, "vol": 1}, {"m": "Feb", "up": 16, "down": 1, "stable": 4, "vol": 1}, {"m": "Mar", "up": 18, "down": 2, "stable": 1, "vol": 1}, {"m": "April", "up": 19, "down": 0, "stable": 2, "vol": 1}, {"m": "May", "up": 19, "down": 0, "stable": 2, "vol": 1}, {"m": "June", "up": 7, "down": 11, "stable": 3, "vol": 1}, {"m": "July", "up": 4, "down": 15, "stable": 2, "vol": 1}, {"m": "August", "up": 3, "down": 15, "stable": 3, "vol": 1}, {"m": "Sept", "up": 6, "down": 12, "stable": 3, "vol": 1}, {"m": "Oct", "up": 8, "down": 11, "stable": 2, "vol": 1}, {"m": "Nov", "up": 11, "down": 7, "stable": 3, "vol": 1}, {"m": "Dec", "up": 7, "down": 13, "stable": 1, "vol": 1}], "brief": [{"name": "Propylene", "trend": "stable-up", "prev": "stable-up", "take": "November contract +2 cpp; high propane and energy costs give a floor, but ample supply and restrained demand cap upside.", "watch": "Propane and energy moves drive PGP spot; softer year-end demand could limit December upside.", "prods": "Cumene/Acetone, IPA, PG, Butanol, Butyl Acetate, P-Series Glycol Ethers"}, {"name": "Propylene Oxide", "trend": "stable-up", "prev": "stable-up", "take": "Spot steady on stable feedstock; weak polyol demand and the year-end slowdown keep prices flat.", "watch": "Talk of a higher 2027 adder; ask producers about 2027 terms before committing.", "prods": "Propylene Glycol, P-Series Glycol Ethers"}, {"name": "Acetone", "trend": "stable-up", "prev": "stable-up", "take": "Large-buyer contract +1.625 cpp for November; demand depressed by destocking; no US imports recorded in October.", "watch": "Barge buyers want 2027 annual discounts; watch Ineos cumene outage and proposed Section 301 tariffs.", "prods": "Acetone, IPA"}, {"name": "Alcohol", "trend": "stable-down", "prev": "stable-up", "take": "IPA spot lower on long supply; oxo contracts higher for November; producers seek 3 and 8 cpp butanol/2-EH increases for December.", "watch": "Expect competitive IPA and oxo offers; test announced increases against softer spot values.", "prods": "IPA, Butanol, Propanol"}, {"name": "Propylene Glycols", "trend": "down", "prev": "down", "take": "Domestic PG supply is healthy and prices keep easing; imports remain price-advantaged.", "watch": "Producers may offer year-end deals; Tech vs USP gap has tightened; winter de-icing demand may slow erosion.", "prods": "Propylene Glycol based HTF"}, {"name": "Glycol Ethers (P-Series)", "trend": "stable-down", "prev": "stable-down", "take": "Supply keeps pace with soft demand; further Q4 price erosion expected; imports advantaged despite Section 301 tariffs.", "watch": "Gather competing offers; domestic one-time deals are narrowing the import gap.", "prods": "PM, DPM, PM Acetate, etc.."}, {"name": "Ethylene", "trend": "stable-up", "prev": "stable-up", "take": "Contract edged up for November; ethane firming slightly; forecast curve flat through December.", "watch": "Derivative demand (PE, vinyls, glycols) is softening; market well supplied with no turnarounds scheduled.", "prods": "MEG, PEGS, Ethanolamines, Propanol, Linear Alcohols, Polyethylene"}, {"name": "MEK", "trend": "stable-down", "prev": "stable-down", "take": "Prices stable into December; supply meets slow demand with no growth expected.", "watch": "Destocking pressure in December; imports more competitive on freight, but domestic still slightly advantaged.", "prods": "MEK"}, {"name": "Glycol Ethers (E-Series)", "trend": "stable-down", "prev": "stable-down", "take": "EB/DB supply meets soft demand; November increases rescinded after Ineos lifted force majeure.", "watch": "Do not assume increases stick; Dow supplementing overseas plant—watch for supply tightness and competitor behavior.", "prods": "EB, DB"}, {"name": "Ethanolamines", "trend": "stable-down", "prev": "stable", "take": "Domestic producers cut MEA and TEA by 10–11 cpp for December; DEA supply improving globally.", "watch": "Imports still slightly advantaged in some cases; expect more competitive activity on all grades.", "prods": "MEA, DEA, TEA"}, {"name": "MEG", "trend": "stable-down", "prev": "stable", "take": "US MEG stable; DEG falling in December as supply improves; TEG supply improving but ethylene glycols still tight overall.", "watch": "Expect more competitive offers as spot buying slows; lack of ratable imports keeps a floor under TEG.", "prods": "Antifreeze, Heat Transfer Fluids, Paint and Coatings"}, {"name": "Crude Oil", "trend": "volatile", "prev": "volatile", "take": "Prices trended down in November on slower fighting; oil flowing through Hormuz in small volumes; OPEC+ 2027 policy and Houthi attacks add uncertainty.", "watch": "Keep energy exposure in view; downstream solvent pricing follows crude with a lag.", "prods": "Aliphatics, Aromatics"}, {"name": "Aliphatic Solvents", "trend": "down", "prev": "stable-up", "take": "Heptane and VM&P index prices moved down for December; strong supply meets slowing demand.", "watch": "Producers want to hold business; expect competitive activity through year-end and share competitive intel.", "prods": "142 Sol, VM&P, Hexane, Heptane"}, {"name": "Aromatic Solvents", "trend": "down", "prev": "stable-up", "take": "Producers cut aromatic prices mid-November on lower feedstock; further December declines expected.", "watch": "Heavy aliphatics and aromatics in good supply; producers protecting share into year-end.", "prods": "Mineral Spirts, D-100, D-150, Aromatic 200"}, {"name": "Toluol & Xylol", "trend": "down", "prev": "stable-up", "take": "Prices continued to fall in November; December index prices corrected significantly lower.", "watch": "Expect prices to stay lower into the new year as supply meets slowing demand.", "prods": "Toluol & Xylol"}, {"name": "Natural Gas", "trend": "stable-up", "prev": "stable-up", "take": "Prices rebounded on colder forecasts and stronger LNG demand; storage above the 5-year average.", "watch": "Milder weather and higher supply could limit further gains.", "prods": "Methanol, Ethylene, Propylene"}, {"name": "Methanol", "trend": "stable-up", "prev": "stable-up", "take": "Prices rose in November on seasonal demand and exports; December producer prices up slightly on a higher barge contract.", "watch": "Low global inventories and minimal Iranian arrivals keep a floor on prices.", "prods": "Bio-Diesel, Washer Fluid, Energy"}, {"name": "D-Limonene", "trend": "stable-up", "prev": "stable-up", "take": "Prices stable; Brazil idled plants on weak orange juice demand, so March supply could be short; 12.4% tariff on Brazilian imports.", "watch": "Orange-oil folding has softened prices short term; discuss Q1 supply cover with customers.", "prods": "Citrus Blends"}, {"name": "Plasticizers", "trend": "stable-down", "prev": "stable-down", "take": "Prices stable for December; supply meets slow demand; imports advantaged; wire and cable demand supported by data centers.", "watch": "DINP feedstock delays prompt some producers to raise prices; one supplier says its prices hold.", "prods": "168 Plasticizer (DOTP), DINP, DIDP, TOTM, TEG-EH"}, {"name": "Ethanol", "trend": "stable", "prev": "stable", "take": "Corn hit a four-month low then rebounded; strong dollar and large South American crops limit gains.", "watch": "Barton is reviewing 2027 contract prices to catch corn on the low side; more to come.", "prods": "SDA, Gov't Form"}, {"name": "Glycerin", "trend": "down", "prev": "stable-down", "take": "Refined supply improving significantly on better imports; all producers at full capacity; spot prices softer for December.", "watch": "Imports are about 80% of US usage; RV antifreeze season is over; supply growing against stable-to-softer demand.", "prods": "Veg Glycerin"}, {"name": "Methyl Soyate, Sorbitol, Oleic Acid", "trend": "stable-down", "prev": "stable-down", "take": "Methyl soyate lower for December on lower energy; sorbitol stable; oleic acid higher on tighter supply.", "watch": "Oleic tightness from anti-dumping duties and maintenance; participants expect veg glycerin to gain a price advantage in Q1.", "prods": "Not specified in report"}]}</script>
 <script>
 /* Market Summary, Brief and Full market recap tabs. Data: <script id="tab-data"> (tools/update_tabs.py rewrites it each month). */
 (function(){
@@ -1438,7 +1502,7 @@ function mixSVG(){
   D.mix.forEach((m,i)=>{
     const x=L+i*bw+bw*.14, w=bw*.72; let acc=0;
     cols.forEach(([f,k])=>{const v=m[f]; if(!v) return; const y1=y(acc+v), y0=y(acc); acc+=v;
-      g+=`<rect x="${x}" y="${y1}" width="${w}" height="${y0-y1-1}" rx="2" fill="var(--${k})"${i===n-1?' stroke="currentColor" stroke-width="2"':''}/>`;
+      g+=`<rect x="${x}" y="${y1}" width="${w}" height="${y0-y1-1}" rx="2" style="fill:var(--${k})"${i===n-1?' stroke="currentColor" stroke-width="2"':''}/>`;
       if(y0-y1>15) g+=`<text class="vlab" x="${x+w/2}" y="${(y0+y1)/2+4}" text-anchor="middle" font-size="12">${v}</text>`;});
     g+=`<text x="${x+w/2}" y="${H-B+18}" text-anchor="middle" font-size="12"${i===n-1?' style="font-weight:700;fill:var(--text)"':''}>${esc(m.m)}</text>`;
   });
@@ -1448,15 +1512,12 @@ const mon=D.label.replace(/\s*Brief\s*$/i,'');
 const lg=(c,t)=>`<span style="display:inline-flex;gap:6px;align-items:center"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--${c})"></i>${t}</span>`;
 sum.innerHTML=`<h2>Market Summary</h2><div class="tab-sub">${esc(D.asof)}</div>
 <div class="sum-bottom"><span class="lab">Bottom line</span><p>${esc(D.bottom)}</p></div>
-<div class="sec-h">${esc(mon)} outlook, all ${D.brief.length} markets</div><div class="ck" id="sumKey"></div>
 <div class="sec-h">Read this first</div>
 <div class="sum-notes">${D.notes.map(n=>`<div class="sum-note"><span class="lab">${esc(n.k)}</span>${esc(n.t)}</div>`).join('')}</div>
 <div class="sec-h">How the outlook mix changed, January to ${esc(mon)}</div>
 <div class="mixchart">${mixSVG()}</div>
 <div class="ck-leg" style="margin-top:10px">${lg('up','Upward bias (up, stable to up)')}${lg('stable','Stable')}${lg('down','Downward bias (down, stable to down)')}${lg('volatile','Volatile')}</div>
 <div class="small-note">${esc(D.read)}</div><div class="small-note">${esc(D.source)}</div>`;
-const sk=document.getElementById('sumKey'); sk.innerHTML=keyHTML(cur,null,'Same colors as the Full market recap.');
-sk.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{show('brief');briefFilter(b.dataset.k);}));
 let bfFilter=null;
 function renderBrief(){
   bf.innerHTML=`<h2>${esc(D.label)}</h2><div class="tab-sub">${esc(D.brief_sub)}</div>
@@ -1530,7 +1591,7 @@ show(location.hash.replace('#','')||'summary',true);
   function expandAll() {
     document.getElementById('macroOverview').classList.remove('collapsed');
     document.querySelectorAll('.product-row:not(.hidden)').forEach(row => {
-      row.classList.add('open');
+      row.classList.add('open'); row.classList.remove('bl-collapsed', 'fd-collapsed');
       row.querySelector('.product-detail').classList.remove('closed');
     });
   }
@@ -1651,6 +1712,15 @@ show(location.hash.replace('#','')||'summary',true);
     return box;
   }
 
+  function makeSecToggle(row, sec, name) {   // Hide / Show button on the Bottom Line and Full Detail headings
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sec-toggle'; b.dataset.sec = sec;
+    b.innerHTML = '<span class="wo">Hide ▴</span><span class="wc">Show ▾</span>';
+    b.title = 'Hide or show the ' + name;
+    b.onclick = e => { e.stopPropagation(); row.classList.toggle(sec === 'bl' ? 'bl-collapsed' : 'fd-collapsed'); };
+    return b;
+  }
+
   function decorateRows() {
     productRows().forEach(row => {
       const hist = buildHistory(row);
@@ -1673,13 +1743,6 @@ show(location.hash.replace('#','')||'summary',true);
       ln.appendChild(document.createTextNode(row.dataset.line || ''));
       hd.insertBefore(ln, row.querySelector('.product-name').nextSibling);
 
-      const act = document.createElement('div');
-      act.className = 'q-actions';
-      act.innerHTML = '<button type="button" data-a="full">Full detail ▾</button><button type="button" data-a="copy" data-label="⧉ Copy">⧉ Copy</button>';
-      act.querySelector('[data-a="full"]').onclick = () => setShowFull(row, !row.classList.contains('show-full'));
-      act.querySelector('[data-a="copy"]').onclick = function () { copyFromRow(row, this); };
-      row.querySelector('.synopsis').insertAdjacentElement('afterend', act);
-
       // Listen buttons sit on each block's own heading line, so you see them before you start reading
       const syn = row.querySelector('.synopsis');
       const synLabel = syn.querySelector('.synopsis-label');
@@ -1688,6 +1751,10 @@ show(location.hash.replace('#','')||'summary',true);
       syn.insertBefore(synHead, synLabel);
       synHead.appendChild(synLabel);
       synHead.appendChild(makeListenBtn('bl', rowName(row), 'Listen to the Bottom Line'));
+      synHead.appendChild(makeSecToggle(row, 'bl', 'Bottom Line'));
+      const synText = document.createElement('span'); synText.className = 'syn-text';
+      while (synHead.nextSibling) synText.appendChild(synHead.nextSibling);
+      syn.appendChild(synText);
       const fdHead = row.querySelector('.full-detail-head');
       const copyBtn = fdHead.querySelector('.copy-btn');
       const fdActions = document.createElement('span');
@@ -1695,6 +1762,7 @@ show(location.hash.replace('#','')||'summary',true);
       fdHead.appendChild(fdActions);
       fdActions.appendChild(makeListenBtn('fd', rowName(row), 'Listen to the Full Detail'));
       fdActions.appendChild(copyBtn);
+      fdActions.appendChild(makeSecToggle(row, 'fd', 'Full Detail'));
     });
   }
   function initFilterCounts() {
@@ -1705,10 +1773,8 @@ show(location.hash.replace('#','')||'summary',true);
       const c = document.createElement('span'); c.className = 'fcount'; c.textContent = n; btn.appendChild(c);
     });
   }
-  function setShowFull(row, on) {              // Quick view: show or hide a card's Full Detail text
-    row.classList.toggle('show-full', on);
-    const btn = row.querySelector('.q-actions [data-a="full"]');
-    if (btn) btn.textContent = on ? 'Hide detail ▴' : 'Full detail ▾';
+  function setShowFull(row, on) {              // show or hide a card's Full Detail text
+    row.classList.toggle('fd-collapsed', !on);
   }
   function collapseProductRows() {
     productRows().forEach(row => { row.classList.remove('open'); row.querySelector('.product-detail').classList.add('closed'); });
@@ -1835,6 +1901,7 @@ show(location.hash.replace('#','')||'summary',true);
     productRows().forEach(r => {
       if (r.classList.contains('hidden')) return;
       r.classList.add('open'); r.querySelector('.product-detail').classList.remove('closed');
+      if (kind === 'medium') r.classList.remove('bl-collapsed');
       if (kind === 'full') setShowFull(r, true);
     });
   }
@@ -2083,7 +2150,6 @@ show(location.hash.replace('#','')||'summary',true);
     setView(view);
     if (view === 'quick') {
       collapseProductRows();
-      document.getElementById('macroOverview').classList.add('collapsed');
     }
   })();
 
@@ -2092,6 +2158,7 @@ show(location.hash.replace('#','')||'summary',true);
     const isClosed = detail.classList.contains('closed');
     row.classList.toggle('open', isClosed);
     detail.classList.toggle('closed', !isClosed);
+    if (isClosed) row.classList.remove('bl-collapsed', 'fd-collapsed');   // opening a product shows both sections
   }
 
   function sectionWrap(btn) {

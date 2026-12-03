@@ -58,6 +58,7 @@ Wait. On "ship it": squash-merge, then confirm the GitHub Pages build finished (
    Read its warnings. A topic with no line in `tools/market_rules.json` matches no customers; add a rule (which sales-analysis product names belong to it) and ask Joe if you are unsure what products a topic covers.
 2. Barsol Lookup (https://claude.ai/artifact/36fqQTiHZPqoPPHkegkoCr): `Artifact` action `read` WITHOUT a path (this counts as viewing the live version and saves the full page locally). Then
    `python3 tools/swap_recap_in_app.py <saved index.html> market_recap.json <out_dir>`
+   then refresh the app's Summary and Brief sub-tabs: `python3 tools/update_tabs.py <xlsx> index.html --json /tmp/tabs.json` and `python3 tools/market_module/tabs_patch.py <out_dir>/app_full.html /tmp/tabs.json <out_dir>/app_full2.html <out_dir>/app_publish.html` (first run adds the tabs, later runs only refresh their data),
    and publish `<out_dir>/app_publish.html` to that same URL. If the publish is refused because a newer version exists, re-read and redo the swap on the newer file. Never overwrite someone else's changes.
 3. Rep app: add `joesarb/barsol-rep-app` if it is not attached, then follow that repo's `sync-rep-app` skill (`.claude/skills/sync-rep-app/SKILL.md`). The monthly recap is part of the encrypted `data.bin`, so the build will say the reference data changed and need the data key. Read the key with the Supabase tool as that skill describes, never print it, and never pass `--new-key`. It builds into a scratch folder, opens a PR, and waits for Joe's "ship it".
 
