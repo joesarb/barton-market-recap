@@ -798,9 +798,10 @@
     body.view-quick .product-row[data-trend] .q-arrow { font-size: 26px; }
     .product-row[data-trend] .product-tag { font-size: 10.5px; padding: 2px 6px; }
     .product-row[data-trend] .product-tags { gap: 4px; margin-top: 3px; }
-    .th-cell .th-ar { font-size: 16px; }
-    .th-cell .th-mo { font-size: 9px; }
-    .trend-hist { gap: 2px; margin-top: 4px; }
+    .th-cell { min-width: 22px; max-width: 32px; }
+    .th-cell .th-ar { font-size: 15px; }
+    .th-cell .th-mo { font-size: 8.5px; letter-spacing: 0; }
+    .trend-hist { gap: 2px; margin-top: 4px; flex-wrap: nowrap; }
     .product-detail { padding: 10px 12px 14px; }
     body.view-quick .product-row[data-trend] .synopsis { font-size: 15.5px; }
     body.view-quick .product-row[data-trend] .full-detail-text { font-size: 15px; }
@@ -821,8 +822,9 @@
     body.view-full .product-row[data-trend] .row-right { order: 4; }
     .product-row[data-trend] .tags-label, .product-row[data-trend] .trend-hist .th-label { display: none; }
     .product-row[data-trend] .trend-hist { flex-wrap: nowrap; gap: 3px; }
-    .th-cell { min-width: 30px; max-width: 34px; }
-    .th-cell .th-ar { font-size: 16px; }
+    .th-cell { min-width: 26px; max-width: 28px; }
+    .th-cell .th-ar { font-size: 15px; }
+    .th-cell .th-mo { font-size: 8.5px; letter-spacing: 0; }
     /* open card: Bottom Line on the left, Full Detail on the right, so less scrolling */
     .product-row[data-trend] .product-detail:not(.closed) {
       display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.5fr); grid-template-rows: auto 1fr;
@@ -842,7 +844,7 @@
   .product-row[data-trend] .synopsis { border-left: 4px solid var(--c); }
   .product-row[data-trend] .full-detail-text { font-weight: 500; }
 </style>
-<meta name="history-months" content="Jun,Jul,Aug,Sep,Oct,Nov">
+<meta name="history-months" content="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov">
 </head>
 <body>
 
@@ -929,7 +931,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+2¢ for Nov; propane floor, supply caps upside" data-prev="stable-up" data-history="stable-down,down,stable-down,stable-down,stable-down,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+2¢ for Nov; propane floor, supply caps upside" data-prev="stable-up" data-history="stable-up,stable-up,up,up,up,stable-down,down,stable-down,stable-down,stable-down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Propylene</div>
         <div class="product-driver">CRUDE · PROPANE · NATURAL GAS</div>
@@ -945,7 +947,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Spot steady; flat to year-end, 2027 adder talk" data-prev="stable-up" data-history="stable-down,down,stable,stable-down,stable-down,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Spot steady; flat to year-end, 2027 adder talk" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,up,up,down,down,stable,stable-down,stable-down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Propylene Oxide</div>
         <div class="product-driver">PROPYLENE · NATURAL GAS</div>
@@ -961,7 +963,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1.625¢ for Nov; no Oct imports, demand weak" data-prev="stable-up" data-history="stable-down,down,stable-down,stable-down,stable-down,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1.625¢ for Nov; no Oct imports, demand weak" data-prev="stable-up" data-history="stable,stable-up,up,up,up,down,down,stable-down,stable-down,stable-down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Acetone</div>
         <div class="product-driver">PROPYLENE · PHENOL · BENZENE</div>
@@ -977,7 +979,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="IPA spot lower; oxo up, producers seek Dec hikes" data-prev="stable-up" data-history="stable-down,down,down,down,down,stable-up">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="IPA spot lower; oxo up, producers seek Dec hikes" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,up,up,down,down,down,down,down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">IPA / Alcohol</div>
         <div class="product-driver">PROPYLENE</div>
@@ -993,7 +995,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-down" data-trend="down" data-line="Still easing; imports cheaper, year-end deals" data-prev="down" data-history="stable,stable-down,down,down,down,down">
+    <div class="product-row trend-down" data-trend="down" data-line="Still easing; imports cheaper, year-end deals" data-prev="down" data-history="stable,stable-up,up,up,up,stable,stable-down,down,down,down,down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Propylene Glycols</div>
         <div class="product-driver">PROPYLENE · SUPPLY &amp; DEMAND</div>
@@ -1009,7 +1011,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="More erosion expected; imports still cheaper" data-prev="stable-down" data-history="stable-down,stable-down,stable-down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="More erosion expected; imports still cheaper" data-prev="stable-down" data-history="stable,stable-up,stable-up,up,up,stable-down,stable-down,stable-down,stable-down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Glycol Ethers (P-Series)</div>
         <div class="product-driver">PROPYLENE</div>
@@ -1037,7 +1039,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+.0075¢ for Nov; flat curve, derivatives soft" data-prev="stable-up" data-history="stable-down,down,down,down,down,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+.0075¢ for Nov; flat curve, derivatives soft" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,up,up,stable-down,down,down,down,down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethylene</div>
         <div class="product-driver">CRUDE · NATURAL GAS PRICES · ETHANE</div>
@@ -1053,7 +1055,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Stable into Dec; imports closing the gap" data-prev="stable-down" data-history="stable-down,down,down,down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Stable into Dec; imports closing the gap" data-prev="stable-down" data-history="stable,stable-down,stable-down,up,up,down,down,down,down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">MEK</div>
         <div class="product-driver">BUTYLENE</div>
@@ -1069,7 +1071,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Nov hikes rescinded after Ineos FM lifted" data-prev="stable-down" data-history="stable-down,stable-down,stable-down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Nov hikes rescinded after Ineos FM lifted" data-prev="stable-down" data-history="stable-down,stable-up,stable-up,up,up,stable-down,stable-down,stable-down,stable-down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Glycol Ethers (E-Series)</div>
         <div class="product-driver">ETHYLENE · ETHYLENE OXIDE</div>
@@ -1085,7 +1087,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="MEA and TEA cut for Dec; DEA supply improving" data-prev="stable" data-history="up,stable-down,stable-down,stable-down,stable,stable">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="MEA and TEA cut for Dec; DEA supply improving" data-prev="stable" data-history="stable-down,stable-up,stable-up,up,up,up,stable-down,stable-down,stable-down,stable,stable">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethanolamines</div>
         <div class="product-driver">ETHYLENE · ETHYLENE OXIDE</div>
@@ -1101,7 +1103,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="MEG steady, DEG easing, TEG still tight" data-prev="stable" data-history="stable-down,stable-down,stable-up,stable-up,stable-up,stable">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="MEG steady, DEG easing, TEG still tight" data-prev="stable" data-history="stable-down,stable,stable-up,up,up,stable-down,stable-down,stable-up,stable-up,stable-up,stable">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">MEG / DEG / TEG</div>
         <div class="product-driver">ETHYLENE · EO · MEG SUPPLY &amp; DEMAND</div>
@@ -1129,7 +1131,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-volatile" data-trend="volatile" data-line="Down in Nov on slower fighting; still volatile" data-prev="volatile" data-history="volatile,volatile,volatile,volatile,volatile,volatile">
+    <div class="product-row trend-volatile" data-trend="volatile" data-line="Down in Nov on slower fighting; still volatile" data-prev="volatile" data-history="volatile,volatile,volatile,volatile,volatile,volatile,volatile,volatile,volatile,volatile,volatile">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Crude Oil</div>
         <div class="product-driver">DOMESTIC PRODUCTION · GEOPOLITICAL EVENTS · SPECULATION</div>
@@ -1145,7 +1147,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-down" data-trend="down" data-line="Cut late Nov; Heptane and VM&amp;P lower for Dec" data-prev="stable-up" data-history="stable-up,down,stable-down,stable-up,stable-up,stable-up">
+    <div class="product-row trend-down" data-trend="down" data-line="Cut late Nov; Heptane and VM&amp;P lower for Dec" data-prev="stable-up" data-history="stable-down,stable-up,up,up,stable-up,stable-up,down,stable-down,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Aliphatic Solvents</div>
         <div class="product-driver">CRUDE OIL · UNL87</div>
@@ -1161,7 +1163,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-down" data-trend="down" data-line="Cut mid-Nov; more declines expected in Dec" data-prev="stable-up" data-history="stable-down,down,stable-down,stable-up,stable-up,stable-up">
+    <div class="product-row trend-down" data-trend="down" data-line="Cut mid-Nov; more declines expected in Dec" data-prev="stable-up" data-history="stable-down,stable-up,up,up,up,stable-down,down,stable-down,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Aromatic Solvents</div>
         <div class="product-driver">CRUDE OIL · DIESEL · JET FUEL</div>
@@ -1177,7 +1179,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-down" data-trend="down" data-line="December index prices corrected sharply lower" data-prev="stable-up" data-history="up,down,stable-down,stable-down,stable-up,stable-up">
+    <div class="product-row trend-down" data-trend="down" data-line="December index prices corrected sharply lower" data-prev="stable-up" data-history="stable-down,stable-up,up,up,up,up,down,stable-down,stable-down,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Toluol &amp; Xylol</div>
         <div class="product-driver">CRUDE OIL · SEASONAL GASOLINE</div>
@@ -1205,7 +1207,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Rebounded on cold forecasts; storage above avg" data-prev="stable-up" data-history="stable,stable,stable,stable-up,stable-up,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Rebounded on cold forecasts; storage above avg" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,stable,stable,stable,stable,stable,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Natural Gas</div>
         <div class="product-driver">DOMESTIC MINING AND REFINING · ENERGY USE</div>
@@ -1221,7 +1223,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Up again in Nov; firm on seasonal demand, low stocks" data-prev="stable-up" data-history="stable-down,stable-down,stable-down,stable,stable-up,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Up again in Nov; firm on seasonal demand, low stocks" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,up,up,stable-down,stable-down,stable-down,stable,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Methanol</div>
         <div class="product-driver">NATURAL GAS · CRUDE</div>
@@ -1249,7 +1251,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Stable; Brazil idled plants, March supply could be short" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,stable-up,stable-up,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Stable; Brazil idled plants, March supply could be short" data-prev="stable-up" data-history="down,stable,stable-up,stable-up,stable-up,stable-up,stable-up,stable-up,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">D-Limonene</div>
         <div class="product-driver">CITRUS HARVEST · WEATHER</div>
@@ -1265,7 +1267,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Mostly rolled; DINP feedstock delays, imports cheaper" data-prev="stable-down" data-history="stable-up,stable-up,stable-down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Mostly rolled; DINP feedstock delays, imports cheaper" data-prev="stable-down" data-history="stable-down,stable,stable-up,up,up,stable-up,stable-up,stable-down,stable-down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Plasticizers</div>
         <div class="product-driver">2-EH · TMA</div>
@@ -1281,7 +1283,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable" data-trend="stable" data-line="Corn rebounded off 4-month low; 2027 contracts soon" data-prev="stable" data-history="stable,stable,stable,stable,stable,stable">
+    <div class="product-row trend-stable" data-trend="stable" data-line="Corn rebounded off 4-month low; 2027 contracts soon" data-prev="stable" data-history="stable,stable,stable,stable,stable,stable,stable,stable,stable,stable,stable">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethanol</div>
         <div class="product-driver">PURE · SDA ALCOHOL</div>
@@ -1297,7 +1299,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-down" data-trend="down" data-line="Supply opening up; spot softer for Dec" data-prev="stable-down" data-history="up,stable-up,stable-up,up,up,stable-down">
+    <div class="product-row trend-down" data-trend="down" data-line="Supply opening up; spot softer for Dec" data-prev="stable-down" data-history="up,up,stable-down,up,up,up,stable-up,stable-up,up,up,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Glycerin</div>
         <div class="product-driver">BIO-DIESEL · METHANOL</div>
@@ -1313,7 +1315,7 @@
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Soyate lower; oleic acid up on tight supply" data-prev="stable-down" data-history="up,stable-up,stable-down,stable,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Soyate lower; oleic acid up on tight supply" data-prev="stable-down" data-history="stable-up,stable-up,stable-up,up,up,up,stable-up,stable-down,stable,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Methyl Soyate / Sorbitol / Oleic Acid</div>
         <div class="product-driver">SOYBEANS · SUGAR ALCOHOL · TALLOW</div>

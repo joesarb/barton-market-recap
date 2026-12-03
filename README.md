@@ -6,7 +6,7 @@ Barton Solvents Monthly Market Recap
 0. FIRST, archive the month being replaced: `python3 tools/archive_month.py`
    (saves a frozen copy + its tariff PDF under `archive/` and adds it to the "Past months" menu)
    Then, AFTER updating index.html with the new month, refresh the trend strips: `python3 tools/build_history.py`
-   (fills each product's "Trend history" from the archived months; the current month is added by the page)
+   (fills each product's rolling 12-month "Trend history" from `archive/trend_history.json`, which was seeded from the report workbook and picks up each archived month automatically; the current month is added by the page)
 - The page has three tabs (Market Summary, <Month> Brief, Full market recap). Refresh the Summary and Brief tabs from the workbook: `python3 tools/update_tabs.py <xlsx>`. The recap rows below belong to the Full market recap tab. (`python3 tools/read_report.py <xlsx>` dumps the month tab's rows.)
 - Header date, `<title>`, and the "Market Overview" paragraph block
 - Each product row: trend badge/class, `data-trend`, Bottom Line, Full Detail
