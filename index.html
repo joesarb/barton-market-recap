@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>Chemical Market Analysis — November 2026</title>
+<title>Chemical Market Analysis — December 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -713,24 +713,88 @@
     .product-row-header { padding-left: 14px; padding-right: 14px; }
     .trend-badge { font-size: 10px; letter-spacing: 0.04em; padding-left: 7px; padding-right: 7px; }
   }
+  /* ===== Three tabs, the trend color key, and stronger trend color ===== */
+  .page-tabs{display:flex;gap:6px;padding:12px 24px 0;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+  .page-tab{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:8px 8px 0 0;cursor:pointer}
+  .page-tab.active{color:var(--text);border-bottom-color:var(--surface);box-shadow:inset 0 3px 0 var(--stable)}
+  .tab-hidden{display:none!important}
+  .tab-panel{max-width:1100px;margin:0 auto;padding:22px 24px 80px}
+  .tab-panel h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;letter-spacing:.02em;text-transform:uppercase;margin-bottom:4px}
+  .tab-sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .ck{margin:0 0 18px}
+  #recapMain>.ck{max-width:1100px;margin:18px auto 14px;padding:0 24px}
+  .ck-bar{display:flex;gap:3px;height:38px;border-radius:9px;overflow:hidden}
+  .ck-seg{border:0;min-width:34px;display:flex;align-items:center;justify-content:center;font:800 15px 'Barlow',sans-serif;color:#0b0c10;cursor:pointer;padding:0}
+  body.light .ck-seg{color:#fff}
+  .ck-seg:hover{filter:brightness(1.1)}
+  .ck.filtered .ck-seg:not(.on){opacity:.3}
+  .ck-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;font-size:13px;font-weight:600;color:var(--text)}
+  .ck-leg button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+  .ck-leg i{display:inline-block;width:11px;height:11px;border-radius:3px}
+  .ck-leg button.on{text-decoration:underline;text-underline-offset:4px}
+  .ck-hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .sum-bottom{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--stable-down);border-radius:10px;padding:16px 18px;margin-bottom:20px}
+  .sum-bottom .lab,.sum-note .lab{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+  .sum-bottom p{font-size:17px;line-height:1.5}
+  .sum-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 24px}
+  .sum-note{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.5}
+  .sum-note .lab{color:var(--text)}
+  .sec-h{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .mixchart{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 12px 10px;overflow-x:auto}
+  .mixchart svg{display:block;width:100%;min-width:560px;height:auto}
+  .mixchart text{fill:var(--muted);font-family:'Barlow',sans-serif}
+  .mixchart .vlab{fill:#0b0c10;font-weight:700}
+  body.light .mixchart .vlab{fill:#fff}
+  .small-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .bf-list{display:flex;flex-direction:column;gap:10px}
+  .bf-card{background:var(--surface);border:1px solid var(--border);border-left:8px solid var(--c);border-radius:10px;padding:14px 16px;background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 55%)}
+  .bf-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+  .bf-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+  .bf-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--c);color:#0b0c10}
+  body.light .bf-badge{color:#fff}
+  .bf-move{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+  .bf-move b{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--synopsis-bg);padding:2px 7px;border-radius:5px;color:var(--text)}
+  .bf-take{font-size:15px;line-height:1.5;margin-bottom:8px}
+  .bf-watch{font-size:14px;line-height:1.5;color:var(--detail-text);background:var(--synopsis-bg);border-radius:8px;padding:9px 12px;margin-bottom:8px}
+  .bf-watch .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+  .bf-prods{display:flex;flex-wrap:wrap;gap:6px}
+  .bf-prods span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);border-radius:5px;padding:2px 7px;color:var(--muted)}
+  /* stronger trend color on the Full market recap rows */
+  .product-row[data-trend]{border-left-width:8px;background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 15%,transparent),transparent 55%)}
+  .trend-badge.up{background:var(--up);color:#0b0c10;border-color:var(--up)}
+  .trend-badge.stable-up{background:var(--stable-up);color:#0b0c10;border-color:var(--stable-up)}
+  .trend-badge.stable{background:var(--stable);color:#0b0c10;border-color:var(--stable)}
+  .trend-badge.stable-down{background:var(--stable-down);color:#0b0c10;border-color:var(--stable-down)}
+  .trend-badge.down{background:var(--down);color:#0b0c10;border-color:var(--down)}
+  .trend-badge.volatile{background:var(--volatile);color:#0b0c10;border-color:var(--volatile)}
+  body.light .trend-badge.up,body.light .trend-badge.stable-up,body.light .trend-badge.stable,body.light .trend-badge.stable-down,body.light .trend-badge.down,body.light .trend-badge.volatile{color:#fff}
+  @media (max-width:520px){.page-tabs{padding:10px 12px 0}.page-tab{padding:9px 10px;font-size:11px}.tab-panel{padding:18px 14px 70px}#recapMain>.ck{padding:0 14px}}
 </style>
-<meta name="history-months" content="May,Jun,Jul,Aug,Sep,Oct">
+<meta name="history-months" content="Jun,Jul,Aug,Sep,Oct,Nov">
 </head>
 <body>
 
 <header>
   <div class="header-left">
     <h1>Chemical Market Analysis</h1>
-    <div class="subtitle">Barton Solvents &nbsp;|&nbsp; Updated 11 / 05 / 2026 &nbsp;|&nbsp; For Discussion Purposes Only</div>
+    <div class="subtitle">Barton Solvents &nbsp;|&nbsp; Updated 12 / 03 / 2026 &nbsp;|&nbsp; For Discussion Purposes Only</div>
   </div>
   <div class="header-right">
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀ Light Mode</button>
     <select class="theme-toggle header-toggle" id="archiveSelect" aria-label="Past months" hidden><option value="">Past months</option></select>
-    <button class="theme-toggle header-toggle" id="viewToggle" onclick="toggleView()" title="Switch between the quick glance view and the full detail view">Full view</button>
+    <button class="theme-toggle header-toggle recap-only tab-hidden" id="viewToggle" onclick="toggleView()" title="Switch between the quick glance view and the full detail view">Full view</button>
   </div>
 </header>
 
-<div class="filter-bar" id="filterBar">
+<nav class="page-tabs" id="pageTabs" role="tablist" aria-label="Sections">
+  <button class="page-tab active" role="tab" data-tab="summary">Market Summary</button>
+  <button class="page-tab" role="tab" data-tab="brief">Brief</button>
+  <button class="page-tab" role="tab" data-tab="recap">Full market recap</button>
+</nav>
+<section class="tab-panel" id="tab-summary" role="tabpanel"></section>
+<section class="tab-panel tab-hidden" id="tab-brief" role="tabpanel"></section>
+
+<div class="filter-bar recap-only tab-hidden" id="filterBar">
   <button class="ctrl-btn filter-toggle" id="filterToggle" onclick="toggleFilterBar()" title="Show or hide trend filters"><span class="filter-dot" id="filterDot"></span>Filter: <span id="filterCurrent">All</span> ▾</button>
   <div class="filter-chips">
   <span class="filter-label">Filter by trend:</span>
@@ -758,28 +822,27 @@
   </div>
 </div>
 
-<div class="float-nav" id="floatNav">
+<div class="float-nav recap-only tab-hidden" id="floatNav">
   <button onclick="jumpTop()" title="Jump to top">↑ Top</button>
   <button onclick="jumpCategory(-1)" title="Previous category">← Prev<span class="lbl-long"> category</span></button>
   <button onclick="jumpCategory(1)" title="Next category">Next<span class="lbl-long"> category</span> →</button>
 </div>
 
-<main>
+<main class="recap-only tab-hidden" id="recapMain"><div class="ck" id="recapKey" aria-label="Trend color key"></div>
 
   <div class="listen-row" id="snapListen"></div>
 
   <div class="section-label">Macro Context</div>
   <div class="macro-overview" id="macroOverview">
     <div class="macro-header" onclick="toggleMacro()">
-      <h2>October 2026 Market Overview</h2>
+      <h2>November 2026 Market Overview</h2>
       <i class="macro-chevron">▼</i>
     </div>
     <div class="macro-body">
-      <p>October kept the Iran war risk premium in energy markets. More strikes hit Saudi pipelines and at least one crude vessel was attacked in the Strait of Hormuz. With the US mid-term elections now over, US strikes had slowed, but participants fear hostilities could re-escalate. US and Iranian negotiators continue to explore a phased Hormuz reopening with no target dates, and crude slipped slightly to begin November while staying volatile.</p>
-      <p><strong>Firming:</strong> The propylene chain flipped to higher. Propylene settled up 1 cpp, Acetone up 1 cpp with 5-6 cpp increases announced for Nov 1, Ethylene up 1.5 cpp, and IPA and Propylene Oxide ticked up. MEK is rising globally and the main supplier raised prices 5 cpp at the end of October. Toluol &amp; Xylol rose 3-4 cpp for November (about half of what was projected), while aliphatics and aromatics are stable to up but eased in early November as energy dropped. Methanol is firm on seasonal demand, low global inventories and Asia exports.</p>
-      <p><strong>Still soft or easing:</strong> Propylene Glycols keep falling on better supply (imports hold the advantage), P-Series glycol ethers, MEA and plasticizers are soft, and E-Series EB/DB are soft despite a short-lived Ineos force majeure. Glycerin is loosening as major domestic producers return, imports climb and RV antifreeze demand has slowed. Methyl Soyate and tallow-based Oleic Acid eased, and corn futures have fallen sharply, pulling Ethanol off its highs.</p>
-      <p><strong>Watch list:</strong> Ineos lifts its force majeure on glycol ethers 11/6, so watch what Eastman and Dow do about their 10 cpp increases. MEG/DEG/TEG are mixed: Asia MEG is correcting, DEG may free up, and TEG stays constrained. Florida's citrus crop is the smallest on record (10 million boxes), with Brazil pushing for an increase. Anti-dumping duties are tightening oleic acid imports, US Customs is reportedly withholding some glycerin imports, and trucking and ocean freight costs remain high. Ethanol 2027 contract pricing is coming soon.</p>
-      <p><strong>Economy:</strong> The Fed held rates at its Oct 27-28 meeting after raising them in September. US consumer confidence improved as gasoline eased, but sentiment fell as inflation expectations rose. September new home sales fell 0.6% after August's gain, and a spike in 10-year Treasury yields continues to strain housing affordability. Demand is expected to slow further in November and December and to remain flat in 2027.</p>
+      <p>November eased the Iran war risk premium in energy markets. Crude trended down on slower fighting, and oil is moving through the Strait of Hormuz in small volumes by shuttle transfer, though far below pre-war levels. Houthi attacks on a Saudi refinery and uncertainty over OPEC+ 2027 production policy kept crude volatile, while rising US inventories and an expected global surplus limited gains. Energy and petrochemical risks remain elevated.</p>
+      <p><strong>Firming:</strong> The propylene chain is still stable to up. Propylene settled up 2 cpp and Acetone up 1.625 cpp for November, with no imports recorded in October and an Ineos cumene unit down for repair. Ethylene edged up, Methanol rose again on seasonal demand and low global inventories, and natural gas rebounded on colder forecasts. Oleic acid is tighter on anti-dumping duties and plant maintenance.</p>
+      <p><strong>Softening:</strong> Most of the rest of the market is easing. Propylene Glycols, P-Series and E-Series glycol ethers (Ineos lifted its force majeure and November increases were rescinded), Ethanolamines (domestic MEA and TEA cut for December), MEG/DEG, Toluol &amp; Xylol, Aliphatics and Aromatics are all softer on ample supply, slowing demand and price-advantaged imports. Glycerin is opening up as imports return to pre-war volumes. Producers want to end the year strong, so expect year-end deals and competitive offers.</p>
+      <p><strong>Watch list:</strong> TEG stays tight on a lack of ratable imports. Brazil has idled citrus plants, so D-Limonene and orange oil could be short in March, and Brazilian imports carry a 12.4% tariff. Higher Section 301 tariffs are proposed on 14 trading partners. Producers are seeking December increases on butanol and 2-EH. Barton will look at 2027 ethanol contract prices soon.</p>
     </div>
   </div>
 
@@ -793,7 +856,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1¢ for Oct; supply long, propane props it up" data-prev="stable-down" data-history="up,stable-down,down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+2¢ for Nov; propane floor, supply caps upside" data-prev="stable-up" data-history="stable-down,down,stable-down,stable-down,stable-down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Propylene</div>
         <div class="product-driver">CRUDE · PROPANE · NATURAL GAS</div>
@@ -803,13 +866,13 @@
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>PGP contract settled up 1 cpp for October on higher crude, propane and energy costs. Supply is still long, with PDH units, crackers and refineries running strong, so buyers are purchasing as needed. Elevated propane through Q1 '27 gives prices a firmer floor, but any upside depends on demand improving enough to absorb ample production.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>PGP contract settled up 2 cpp for November. Spot was steady late in the month: high propane and energy costs hold up a floor, while ample supply and restrained demand cap the ceiling. PDH margins stay positive but are narrowing, and softer year-end demand could limit December upside.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Polymer Grade Propylene contract price settled up 1 cpp for October. Higher crude oil and propane costs supported the increase month over month. The US propylene market remained well supplied in October with strong operating rates across PDH units, crackers and refineries maintaining a long inventory position and limiting supply-driven support for prices. Ample availability also kept buyer activity cautious with consumers largely purchasing on an as-needed basis and showing limited urgency to secure incremental spot volumes. Despite the comfortable supply backdrop, higher propane and broader energy costs introduced greater volatility into the spot market during October and increased cost pressure on production economics. This cost-side support contributed to firmer pricing conditions even as underlying supply remained ample. October propylene contract prices ultimately settled above September levels, reinforcing the impact of higher production costs on the market. Participants say persistently elevated propane prices through Q1 '27 could continue to pressure producer economics and provide underlying support to higher propylene values. However, the extent of any upward price movement will likely depend on whether demand improves sufficiently to absorb the market's ample production. In the near term, the market remains shaped by competing fundamentals, with long supply and disciplined spot buying limiting upside potential while elevated feedstock and energy costs provide a firmer floor for pricing. US gasoline supplies declined towards the end of October as lower refinery rates reduced overall market availability. Refinery utilization fell by 0.6 percentage points at the end of October to 92.8%, signaling a modest slowdown in processing activity. Despite the decline in refinery runs, gasoline production increased during this same time, while consumption moved lower. The combination of higher production and weaker demand could limit the impact of the inventory drawing on market fundamentals, keeping near-term gasoline supply conditions relatively well supported. The Federal Reserve did not raise rates at their last meeting October 27-28. US consumer confidence improves as gasoline prices ease. US September new home sales were off 0.6% following the August increase. US consumer sentiment falls as inflation expectations rise.</div>
+        <div class="full-detail-text">Polymer Grade Propylene contract price settled up 2 cpp for November. The US propylene market remained relatively stable in late November, although elevated feedstock and energy costs continue to influence pricing and production economics. The PGP spot market saw limited week on week movement towards the end of the month as the market balanced comfortable availability against persistently high propane and energy values. While these upstream costs continued to provide a floor for spot pricing, subdued buying activity limited the potential for a more significant increase. The higher spot average reflects the strengthening in spot values seen earlier in November. Elevated spot and feedstock costs averages provide support for higher contract values, although adequate supply and relatively restrained downstream demand have influenced the market's ceiling. Production economics also remain an important driver of the near-term outlook. PDH margins remained positive in November, but continued to narrow as elevated propane values increased feedstock costs and reduced the benefit of stronger PGP pricing. Despite the margin compression, positive economics should continue to support PDH operating rates and maintain propylene availability. Overall, the market has limited directional momentum to end November. Though energy costs are starting to come down, Propane remains elevated holding up the 45 day average and continue to provide underlying support to PGP values, while sufficient supply and moderate demand are preventing stronger price gains. PGP spot values are likely to remain sensitive to propane and energy movements, while ample availability and softer year-end demand could limit further upside in December. Forecasting highlights: lower crude and naphtha values are easing feedstock cost pressure, despite continued crude volatility. Full PDH operations are maintaining ample supply with limited outage-related constraints and US manufacturing remains healthy with continued expansion in the chemical sector. Supply and demand highlights: high PDH, steam cracker and refinery operating rates should maintain ample November-December supply despite stable domestic derivative demand. Stronger polypropylene and derivative exports through year-end could absorb incremental volumes drawing down inventories and gradually tightening market balances. Seasonal restocking could provide additional demand support in Q1, particularly if year-end inventories move lower.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Edged up with propylene; flat to year-end" data-prev="stable-down" data-history="stable-up,stable-down,down,stable,stable-down,stable-down">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Spot steady; flat to year-end, 2027 adder talk" data-prev="stable-up" data-history="stable-down,down,stable,stable-down,stable-down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Propylene Oxide</div>
         <div class="product-driver">PROPYLENE · NATURAL GAS</div>
@@ -819,13 +882,13 @@
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>PO spot prices moved up slightly on higher propylene to end October. Talk of moving the PO formula price to a supply-and-demand basis continues, though clarity is fuzzy, and participants feel PO isn't tracking propylene as closely as it once did. Prices are expected to stay pretty flat through year-end, as even lower prices won't lift volumes in a weak, slowing market.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>PO spot prices held steady on stable feedstock. Polyol demand is weak on seasonality, and propane and propylene exports surged in November. Some expect a higher PO adder in 2027, but prices should stay pretty flat through year-end, since even lower prices won't lift volumes in a weak, slowing market.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Propylene Oxide spot prices moved up slightly on higher propylene values to end the month of October. Talks of a change in the propylene oxide formula price toward a supply-and-demand approach continued to hover in the market, though clarity remained fuzzy. Participants feel PO is not tracking as closely to propylene as it once was. Propylene prices were increasing due to recent production issues and rising costs in upstream markets, particularly propane. Higher demand for exports to Asia support the higher propane valuations the market is seeing today. Market participants anticipate prices to be pretty flat through the rest of the year and even lower prices won't move volumes up amid weak demand and EOY slow down.</div>
+        <div class="full-detail-text">Propylene Oxide spot prices remain steady on feedstock stability. Downstream polyol demand is weak amid seasonality and upstream propane and propylene exports surged in November underlining robust international appetite for US-origin material. Market participants were anticipating a potential price increase in 2027 with one source saying a producer was pushing for a higher adder. Market participants anticipate prices to be pretty flat through the rest of the year and even lower prices won't move volumes up amid weak demand and EOY slow down.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+5-6¢ announced for Nov 1; demand weak" data-prev="stable-down" data-history="up,stable-down,down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1.625¢ for Nov; no Oct imports, demand weak" data-prev="stable-up" data-history="stable-down,down,stable-down,stable-down,stable-down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Acetone</div>
         <div class="product-driver">PROPYLENE · PHENOL · BENZENE</div>
@@ -835,29 +898,29 @@
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Large buyer Acetone settled up 1 cpp for October, and producers announced 5-6 cpp increases for Nov 1 on volatile feedstock costs and reduced imports. The market is balanced with more spot inquiries, but demand is weak and expected to slow further in Nov-Dec. Benzene fell sharply in late October, so watch for acetone competitives.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Large-buyer acetone settled up 1.625 cpp for November. Demand stays depressed through year-end on destocking, and barge buyers are pushing for 2027 annual discounts. Supply is the risk: no imports were recorded in October, arbitrage windows from Europe and Asia are closed, and Ineos shut a cumene unit to repair a heat exchanger. Higher Section 301 tariffs are proposed on 14 trading partners.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Large buyer Acetone price settled up 1 cpp for the month of October. US Acetone is seeing signs of upward pressure going into November on volatile feedstock costs and reduced imports, but the extent of this is unclear as geopolitics will be a wild card. Producers announced price increases of 5-6 cpp for Nov 1 as a result. PGP saw a renewed uptick in price in late October due to higher energy costs. The US acetone market is balanced, although a player noted increased inquiries for spot product as separate price increases are in play. High transportation costs, especially in trucking, also continued to have an impact. Demand is weak and expected to slow further in November and December. It is currently forecasted to remain flat in 2027. Weak consumer sentiment is pointing to lower demand moving forward for housing, autos and durable products. There is a fear amongst participants that hostilities could re-escalate in the middle-east after the US mid-term elections. According to the latest ICIS crude forecast, ongoing supply disruptions and low inventories are likely to keep the crude market tight and prices elevated near term. August acetone imports surged to their highest monthly level this year with forward imports expected to shrink on lower margins and higher ocean freight. Acetone is muted with no major changes to supply and demand. A huge spike in 10-year US treasury rates threatens to further strain homebuyer affordability and dampen housing-related chemical demand. Benzene spot price ranges declined sharply in late October. Demand weakens for derivatives and octane blendstocks and November and December price ranges are near parity. All that being said, continue to watch for Acetone competitives in the market on slowing demand.</div>
+        <div class="full-detail-text">Large buyer Acetone price settled up 1.625 cpp in November. Barge buyers are putting more focus on annual discounts for 2027. Volume is a sticking point as some players expect supply to be tighter next year. Demand will remain depressed through the end of the year amid destocking. After that some players see demand staying flat as no growth drivers are apparent, especially with affordability issues in key consumer segments. Tariffs continue to be top of mind as the US is proposing higher Section 301 tariffs relating to excess capacity on 14 trading partners. These tariffs would not stack on top of earlier Section 301 tariffs relating to forced labor. Forecast highlights: the balanced acetone market faces increased headwinds on supply as no imports were recorded to the US in October. Propylene prices have risen on feedstock propane's price surge. Closed arbitrage windows to both Asia and Europe could reopen as US prices are pressured higher. Supply and demand highlights: balanced acetone market faces increased headwinds on supply. Import arbitrage windows from both Europe and Asia are closed. Ineos shuts down cumene unit to repair heat exchanger potentially influencing domestic supply down. Benzene November spot prices decline sharply prior to the Thanksgiving holiday. Lowest prices for US trades seen since the start of the war with Iran. Spot prices recently rebound slightly with uptick in crude late November. Demand weakens for derivatives and octane blendstocks and November and December price ranges near parity. Continue to watch for Acetone competitives in the market on slowing demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Spot slightly higher; Q4 slowdown may cap it" data-prev="down" data-history="stable-up,stable-down,down,down,down,down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="IPA spot lower; oxo up, producers seek Dec hikes" data-prev="stable-up" data-history="stable-down,down,down,down,down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">IPA / Alcohol</div>
         <div class="product-driver">PROPYLENE</div>
         <div class="product-tags">
           <span class="product-tag">IPA</span><span class="product-tag">Butanol</span><span class="product-tag">Propanol</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US IPA spot prices were slightly higher in October on more buying activity and higher European and freight costs, and higher acetone feedstock could push domestic spot IPA up in November. Q4 is seasonally slow, though, so the improved volumes may not last. Oxo alcohols are seeing softer demand with ample supply, so expect competitive price activity to continue through Q4.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US IPA spot is lower on long supply, and Q4 is a slow season, so December spot should be level to lower as buyers destock. Oxo alcohol contracts moved higher for November on October feedstock costs, but ample supply is pressuring butanol spot. Producers are seeking 3 cpp and 8 cpp increases on butanol and 2-EH for December.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">US IPA domestic spot prices are slightly higher overall this month as higher buying activity was noted by market participants. However, Q4 is traditionally slower for IPA activity so these improved order volumes may not last throughout the quarter. Higher spot prices for IPA have been noted in Europe this past month. This, along with elevated freight rates, led to a month over month increase in US domestic and export spot prices. Market players noted that higher acetone feedstock costs could lead to higher domestic spot IPA values in November. Global availability remained ample month on month. Restocking demand is still low as IPA is readily available on the spot market. Additionally, restocking demand should all but cease as Q4 wears on due to traditional inventory management strategies. That being said, feedstock costs are generally higher on the month. Higher feedstock costs versus lower demand in the fourth quarter will play a balancing act amongst producers to end the year. The market continues to navigate the volatile geopolitical landscape that's playing out in the middle-east. The uncertainty continues to have some influence on global prices today. Oxo alcohols are seeing overall softer demand in Q4, sluggish US housing activity kept markets well supplied, limiting domestic consumption. Export opportunities helped absorb excess availability, as domestic demand remained subdued. Spot export prices are stable despite higher late-October feed costs with ample supply limiting upward momentum. Late-October contract settlements and unchanged US interest rates reinforced a cautious near-term outlook with supply-demand fundamentals remaining a key driver. Look for competitive price activity to continue throughout Q4 with IPA and OXO alcohols.</div>
+        <div class="full-detail-text">US IPA domestic spot prices are lower overall this month as substantial length in supply was noted by market participants. Q4 is traditionally slower for IPA activity, so buying may reduce further in December. The price increases that were noted last month in Europe have now stalled. This, along with more stable freight rates led to price stability in the US export spot market month over month. Global availability from other regional producers remained healthy going into December. Restocking demand is still low as IPA is readily available on the spot market. Additionally, restocking demand should all but cease in December due to inventory management strategies at the end of the year. Based on market feedback, it is likely that spot IPA values will be level in December due in part to reduced market activity and stable supply. However, traditional destocking strategies and ample supply could serve to place downward pressure on pricing next month. November US Oxo alcohol contract prices moved higher reflecting the pass-through of elevated October feedstock costs into producer pricing. These higher costs are providing a price floor contractually, although ample availability is limiting upside and exerting downward pressure on spot values, particularly for n-Butanol. Lower export prices into Latin America indicate producers are becoming more competitive offshore to place incremental volumes and support operating rates amid a well supplied domestic market. December price increase initiatives point to continued producer efforts to recover margins, with one seeking a 3 cpp increase on Butanol and 2-EH and another targeting an 8 cpp increase for the same products. Look for competitive price activity to continue in December with IPA and OXO alcohols.</div>
       </div>
     </div>
 
-    <div class="product-row trend-down" data-trend="down" data-line="Still easing; imports hold the price edge" data-prev="down" data-history="up,stable,stable-down,down,down,down">
+    <div class="product-row trend-down" data-trend="down" data-line="Still easing; imports cheaper, year-end deals" data-prev="down" data-history="stable,stable-down,down,down,down,down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Propylene Glycols</div>
         <div class="product-driver">PROPYLENE · SUPPLY &amp; DEMAND</div>
@@ -867,13 +930,13 @@
         <div class="row-right"><span class="trend-badge down">⬇️ Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Domestic PG supply is healthy and meeting stable to soft demand, with data center fills the main driver of demand. Prices have eased for months on better supply, and producers hope they stabilize once winter temperatures arrive. Imports keep the price advantage, so expect special deals from domestic producers to end the year strong. DPG supply is improving, and Dow's HTF has no supply issues.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Domestic PG supply is healthy and prices keep easing on soft demand and price-advantaged imports. Winter de-icing demand may slow the erosion, and some producers may offer year-end deals. The Tech vs USP gap has tightened but is still significant. Expect more competitive activity on all grades. Dow's heat transfer fluid supply is fine.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Domestic PG supply is healthy and meeting stable to soft demand. Data center fills continue to be the driving force of PG demand domestically. Prices have seen downward pressure the last few months on much improved supply and slower demand overall. Producers feel prices will stabilize once winter temperatures begin to arrive. That remains to be seen as we near EOY and buyers manage inventories much closer. Imports hold the advantage on price going into November and domestic producers are more likely to meet special deals to end the year strong. Industrial versus food grade prices continue to have a sizable delta, however the gap is narrowing the last few months. Supply is currently meeting slower demand. Anticipate more competitive activity on all grades as we move through Q4. DPG supply continues to improve on better PG production and prices are also coming down as a result. No supply issues with Dow's HTF, inventory is meeting demand.</div>
+        <div class="full-detail-text">Domestic PG supply is healthy and meeting stable to soft demand. Data center fills continue to be the driving force of PG demand domestically. Prices continue to come down from domestics on softer demand and competitive import numbers. Domestic producers are anticipating a slow down in price erosion as the temperatures begin to cool off and de-icing demand picks up in the winter season. Imports are still price advantaged going into December and some domestic producers are more likely to meet special deals to end the year strong. Tech vs USP delta is still significant but has tightened up over the last few months. Supply is currently meeting slower demand. Anticipate more competitive activity on all grades as we move through Q4. DPG supply is healthy with additional price erosion month over month. No supply issues with Dow's HTF, inventory is meeting demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="More erosion expected; producers cutting deals" data-prev="stable-down" data-history="stable-up,stable-down,stable-down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="More erosion expected; imports still cheaper" data-prev="stable-down" data-history="stable-down,stable-down,stable-down,stable-down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Glycol Ethers (P-Series)</div>
         <div class="product-driver">PROPYLENE</div>
@@ -883,9 +946,9 @@
         <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>P-Series supply is keeping up with softer demand, and further price erosion is expected through Q4 even with slightly elevated feed costs for November. Producers want to hold share, so gather competitive offers. Section 301 tariffs and rising hazmat freight challenge imports, but imports are still a big piece of US supply and carry the price advantage. Domestic partners are offering one-time deals.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>P-Series supply keeps pace with soft demand, and more price erosion is expected through Q4. Imports still hold a significant price advantage heading into December, even with Section 301 tariffs, as ocean freight eases and brokers clear inventory by year-end. Domestic producers are offering one-time deals to narrow the gap, so gather competitive offers.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">P-Series supply is keeping up with softer demand. Market participants are anticipating further price erosion moving through Q4 even on slightly elevated feed costs for November. Producers are looking to maintain share on weak demand so please gather details on competitive offers where you can. Import prices are being challenged by Section 301 tariffs from this past summer and escalating ocean freight rates with limited availability for hazardous chemicals. However, imports are still a significant piece to the overall supply in the US market and carry the price advantage. Please continue to watch for competitive activity in the market. Domestic partnerships are offering one-time deals to help narrow the gap where they can.</div>
+        <div class="full-detail-text">P-Series supply is keeping up with softer demand. Market participants are anticipating further price erosion moving through Q4 even on slightly elevated feed costs going into December. Producers are looking to maintain share on weak demand so please gather details on competitive offers where you can. Import prices are being challenged by existing and new Section 301 tariffs, however, ocean freight rates are seeing some relief this past 30 days on better cargo availability. Imports still carry a significant advantage on price heading into December as brokers are looking to move inventory by EOY. Please continue to watch for competitive activity in the market. Domestic partnerships are offering one-time deals to help narrow the gap where they can.</div>
       </div>
     </div>
 
@@ -901,23 +964,23 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1.5¢ settled; no cracker outages thru EOY" data-prev="down" data-history="stable-up,stable-down,down,down,down,down">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Edged up for Nov; flat curve, derivatives soft" data-prev="stable-up" data-history="stable-down,down,down,down,down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethylene</div>
-        <div class="product-driver">CRUDE · NATURAL GAS · ETHANE</div>
+        <div class="product-driver">CRUDE · NATURAL GAS PRICES · ETHANE</div>
         <div class="product-tags">
-          <span class="product-tag">MEG</span><span class="product-tag">PEGs</span><span class="product-tag">Ethanolamines</span><span class="product-tag">Linear Alcohols</span><span class="product-tag">Polyethylene</span>
+          <span class="product-tag">MEG</span><span class="product-tag">PEGS</span><span class="product-tag">Ethanolamines</span><span class="product-tag">Propanol</span><span class="product-tag">Linear Alcohols</span><span class="product-tag">Polyethylene</span>
         </div>
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Ethylene contract settled up 1.5 cpp for October on higher energy costs, with light spot trading (only seven trades the last week). The market is balanced to long with no cracker maintenance expected for the rest of the year, and margins are expected to hold through EOY. Exports face closed arbitrage windows and high freight.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>The ethylene contract settled slightly higher for November on firmer spot. Ethane is edging up, cracker utilization should stay above 90%, and the forecast curve is flat through December. Derivative demand (polyethylene, vinyls, glycols) is softening, no turnarounds are scheduled this year, and the war risk premium is easing.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">US Ethylene contracted price settled up 1.5 cpp for October. US ethylene spot trading for October was light, but at higher values with elevated energy costs. There were only seven spot trades the last week of October. Upstream feedstock, Ethane saw margins take a dip in October, but still above where it's averaged over the last 6 months. Ethylene participants expect margins to stay at this level through EOY. Market fundamentals remain balanced to long with no expected maintenance at US crackers for the remainder of the year. A couple of production issues in Louisiana kept that market tight for a few days, however spot prices did not show any trades done as a result. The expectations are that Q3 numbers will see steady ethylene production and a jump in inventories compared to Q2. Operating rates are high and with little change throughout Q3. Ethylene exports will face closed arbitrage windows and continued high freight rates. Export facilities have been operating at levels above 80% utilization for most of 2026. Arbitrage windows continue to face the volatility from the energy complex and overall global trade disruptions. The market remains well supplied with no turnarounds scheduled for the remainder of the year.</div>
+        <div class="full-detail-text">US Ethylene contracted price settled up .0075 cpp for November. US ethylene spot trading edged up slightly again in November, which influenced the contract price up month over month. Ethane prices continue on the rise, but only slightly to end November. Strong production margins for ethane crackers will continue pushing utilization above 90%, but flexible crackers that process LPGs and other heavier feedstocks will likely slow down production for the remainder of Q4 on negative margins. Lower output may not impact supply and demand in the US given that derivative demand across the board is now seeing softness, particularly from polyethylene, the vinyls chain and glycols. The risk premium that stemmed from the Middle-east conflict is softening and adding less volatility to daily markets. Ethylene forecasted prices show a flat curve through December into the new year. With natural gas prices expected to peak in the next couple of months, both ethane and ethylene pricing should experience a similar trend. The market remains well supplied with no turnarounds scheduled for the remainder of the year.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Main supplier +5¢ end of Oct; demand soft" data-prev="stable-down" data-history="stable-up,stable-down,down,down,down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Stable into Dec; imports closing the gap" data-prev="stable-down" data-history="stable-down,down,down,down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">MEK</div>
         <div class="product-driver">BUTYLENE</div>
@@ -927,13 +990,13 @@
         <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>MEK prices have risen globally over the last 30 days, pushing Barton's main supplier to raise domestic prices 5 cpp at the end of October, and one other major producer has announced an increase too. Imports are surprisingly disadvantaged versus domestic players. US demand is still soft, so watch for competitive behavior from competitors.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>MEK is stable going into December, with supply meeting slow demand and no growth expected to year-end. Destocking should add downward pressure. Imports are getting more competitive on better ocean freight and the need to move Asian volume, though domestic producers stay slightly advantaged. Watch for competitor behavior.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">MEK prices globally have risen over the last 30 days and that's pushed our main supplier to increase domestically by 5 cpp at the end of October. Supply is still meeting slow demand in the US, however, Exxon produces this material overseas and barges product over to the US. Prices went up in Europe, which influenced the move up in the US in order to keep volume arriving in North America. One other major producer has announced an increase as well. Surprisingly, imported prices have been disadvantaged compared to the domestic players. US demand continues to be soft, so watch for competitive behavior from the competition.</div>
+        <div class="full-detail-text">MEK prices domestically have remained stable going into December. Supply is still meeting slow demand in the US with no expectation of growth to end the year. Prices globally have stabilized in late Q4 as destocking will put downward pressure on prices this month. Imported prices are becoming more competitive in the last 30 days on better ocean freight economics and the need to move volume from Asia. However, domestic players are still slightly advantaged over import prices. US demand continues to be soft, so watch for competitive behavior from the competition.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Ineos FM lifts 11/6; Eastman/Dow +10¢ in question" data-prev="stable-down" data-history="stable-up,stable-down,stable-down,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Nov hikes rescinded after Ineos FM lifted" data-prev="stable-down" data-history="stable-down,stable-down,stable-down,stable-down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Glycol Ethers (E-Series)</div>
         <div class="product-driver">ETHYLENE · ETHYLENE OXIDE</div>
@@ -943,41 +1006,41 @@
         <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Ineos declared force majeure on its glycol ether line including EB and DB, and Eastman and Dow announced 10 cpp increases effective end of October. Ineos is lifting the FM effective 11/6, so watch what Eastman and Dow do next. Demand is soft and slowing in Q4, and Dow is still supplementing overseas contracts but hasn't yet shown supply is falling short. Watch for competitor behavior.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>EB and DB supply meets soft demand. November increases were rescinded after Ineos lifted its force majeure earlier in the month, so don't assume increases stick. Volume slows in the back half of Q4. Dow is supplementing domestic output from its overseas plant, but supply has not fallen short. Watch for competitors chasing volume.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">There was some shake up in the market as Ineos declared force majeure on their line of Glycol Ether products including EB and DB. As a result both Eastman and Dow announced 10 cpp price increases that went into effect end of October. However, Ineos has just recently announced they are lifting the FM effective 11/6 so we will have to wait and see what Eastman and Dow plan to do about the latest increase. The demand overall for both products continues to be soft and we are well into the fourth quarter when volume begins to slow down. Dow is still supplementing their domestic production to their plant overseas, but that has yet to prove supply is falling short. As we near the end of the year, please continue to watch for competitive behavior from the competition to gain volume.</div>
+        <div class="full-detail-text">EB and DB supply are meeting soft demand. Price increase announcements that were effective first of November have now been rescinded after Ineos lifted their force majeure earlier in the month. Producers other than Ineos were hoping the FM would last longer to hold higher margins, however that plan failed. The demand overall for both products continues to be soft and we are in the back half of Q4 when volume begins to slow way down. Dow is still supplementing their domestic production to their plant overseas, but that has yet to prove supply is falling short. Please continue to watch for competitive behavior from the competition to gain volume.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable" data-trend="stable" data-line="MEA softening, TEA loosening, DEA stable" data-prev="stable" data-history="stable-up,up,stable-down,stable-down,stable-down,stable">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="MEA and TEA cut for Dec; DEA supply improving" data-prev="stable" data-history="up,stable-down,stable-down,stable-down,stable,stable">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethanolamines</div>
         <div class="product-driver">ETHYLENE · ETHYLENE OXIDE</div>
         <div class="product-tags">
           <span class="product-tag">MEA</span><span class="product-tag">DEA</span><span class="product-tag">TEA</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable">➡️ Stable</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>MEA from domestic producers keeps softening on better supply and softer demand, helped by healthy summer imports, and competitive activity should continue through Q4. TEA has loosened to start November, with some producers rolling price while others cut to spark volume. DEA is stable.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Ethanolamines are softer for December. Domestic producers cut MEA and TEA prices, TEA supply and demand is loosening, and DEA supply is improving globally. Imports still have a slight edge in some cases and brokers want volume by year-end. All producers are running unconstrained, with no growth expected in 2026. Expect more competitive activity on all grades.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">MEA prices from domestic producers continue to soften on better supply and softer demand. Import supply is also healthy from material received later in the summer, which is supporting lower prices as we move through Q4. US production continues to be healthy with all producers running unconstrained and no anticipation of growth for the remainder of 2026. Please watch for competitive activity in the market to continue in Q4 on soft demand and slower buying opportunities. TEA supply/demand balance has loosened up again to begin November. Some domestic producers are rolling price while others have lowered prices to spark some volume moves in the market. Supply is meeting soft demand. DEA balance remained stable despite lower imports resulting from the middle-east conflict.</div>
+        <div class="full-detail-text">MEA prices are seeing more downward pressure on better supply and softening demand. Domestic producers have moved prices down for December. However, imports still have a slight advantage in some cases and supply is readily available. Brokers are ready to pick up volume by EOY and begin 2027 with a bang. US production continues to be healthy with all producers running unconstrained and no anticipation of growth for the remainder of 2026. Please watch for competitive activity in the market to continue in Q4 on soft demand and slower buying opportunities. TEA supply/demand balance continues to loosen up this month as domestic players have further reduced prices for December. Supply is meeting soft demand. DEA supply is improving globally and supporting lower prices for December. Look for competitive activity to pick up on all Ethanolamines this month.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable" data-trend="stable" data-line="MEG steady, DEG easing, TEG still tight" data-prev="stable-up" data-history="stable-up,stable-down,stable-down,stable-up,stable-up,stable-up">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="MEG steady, DEG easing, TEG still tight" data-prev="stable" data-history="stable-down,stable-down,stable-up,stable-up,stable-up,stable">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">MEG / DEG / TEG</div>
-        <div class="product-driver">ETHYLENE · EO · SUPPLY &amp; DEMAND</div>
+        <div class="product-driver">ETHYLENE · EO · MEG SUPPLY &amp; DEMAND</div>
         <div class="product-tags">
-          <span class="product-tag">Antifreeze</span><span class="product-tag">Heat Transfer Fluids</span><span class="product-tag">Paint &amp; Coatings</span>
+          <span class="product-tag">Antifreeze</span><span class="product-tag">Heat Transfer Fluids</span><span class="product-tag">Paint and Coatings</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable">➡️ Stable</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US MEG prices held steady into November despite the Ineos force majeure, which Ineos lifts 11/6. Asia MEG has started to correct as limited parcels clear Hormuz, and China tanks are at lows but imports are due in early November. The export arbitrage is open but with lower margins. DEG may free up and domestic prices are starting to correct, but TEG stays constrained with no imports coming.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US MEG is stable going into December. Asia MEG and DEG corrected in early to mid November as Hormuz flows resumed, then firmed on crude and lower China output. US supply is loosening: DEG is coming down in December and TEG supply is improving, but ethylene glycols still read tight overall, and a lack of ratable imports keeps a floor under TEG. Expect more competitive offers as spot buying slows.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">US MEG prices have held steady going into November on the news of Ineos force majeure that was announced in the middle of October. However, now that Ineos will lift the FM on 11/6, how will that impact the market? As we move through October, Asia MEG prices have started to correct on news that some limited parcels are making it out of the Strait of Hormuz and bound for China in early November. The feedstock Ethane saw prices slightly up, but continues to be the most stable NGL showing limited exposure vs the significant volatility impacting crude oil and heavier NGL products. China shore tanks remain at historic lows for both MEG and DEG, however with slack demand increased glycol production and imports are due to arrive in early November, which will result in a slight inventory build. The arbitrage window remains open for US exports just about anywhere, however margins are lower compared to the last few months. Large volume parcels are still constrained, but domestic supply is becoming more balanced. Domestically, large volume MEG is tight, but there is seemingly enough MEG available to service truck and rail as there is a glut of production in the US Gulf and demand remains flat. DEG being a coproduct of MEG production is tighter as total output is ~10-15% of produced MEG. As noted above with potentially improved supply conditions out of the middle-east and Asia, domestic DEG availability may free up as N. American producers may no longer have to make up for production losses in other regions. Domestic prices are starting to correct as trade flows normalize and the traditional construction materials demand season comes to a close in Q4. TEG tends to track DEG and on purpose TEG production is constrained due to lack of DEG. There are no imports of TEG heading to the US anytime soon. TEG is likely to continue moving up incrementally in price until the season peak demand hits. Overall, US supply is constrained and domestic sales volume is competing with the arbitrage value. Until product is flowing through the Strait of Hormuz more reliably, domestic MEG and DEG values will see risk of prices going up.</div>
+        <div class="full-detail-text">US MEG prices have remained stable going into December. With material starting to flow out of the Strait of Hormuz, Asia MEG and DEG prices started to correct with lower spot prices in early/mid-November. However, after the slide, prices have firmed with higher to stable crude, reduced China production due to poor returns and restocking activities downstream. Domestic MEG supply is meeting stable to softening demand as we move closer to year end. Look for buying activity on the spot market to slow way down in the next few weeks. DEG prices are coming down in December as supply is improving the second half of November as seasonality usage comes to a close and trade flows improve month over month. Be aware of competitive offers to pick up in December on better supply and slower demand. TEG supply is starting to improve on better DEG availability, which will help to stabilize prices at some point in the next month or two. The lack of ratable imports is likely to keep a floor on TEG for the time being. Overall, US supply is starting to loosen up on better supply fundamentals, but is still considered tight on all ethylene glycols.</div>
       </div>
     </div>
 
@@ -993,67 +1056,67 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-volatile" data-trend="volatile" data-line="Elevated; Hormuz talks, no target dates" data-prev="volatile" data-history="volatile,volatile,volatile,volatile,volatile,volatile">
+    <div class="product-row trend-volatile" data-trend="volatile" data-line="Down in Nov on slower fighting; still volatile" data-prev="volatile" data-history="volatile,volatile,volatile,volatile,volatile,volatile">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Crude Oil</div>
-        <div class="product-driver">DOMESTIC PRODUCTION · GEOPOLITICAL · SPECULATION</div>
+        <div class="product-driver">DOMESTIC PRODUCTION · GEOPOLITICAL EVENTS · SPECULATION</div>
         <div class="product-tags">
           <span class="product-tag">Aliphatics</span><span class="product-tag">Aromatics</span>
         </div>
-        <div class="row-right"><span class="trend-badge volatile">⚡️ Volatile</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge volatile">⚡ Volatile</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Crude stayed elevated through October on more strikes on Saudi pipelines and an attack on at least one crude vessel in the Strait of Hormuz, and that risk premium should carry into November. US-Iran negotiators continue to explore a phased Hormuz reopening with no target dates. Crude slipped slightly to begin November, but expect continued volatility.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Crude trended down in November on slower fighting in the Middle East, but Houthi attacks on a Saudi refinery and uncertainty over OPEC+ 2027 policy supported prices. Rising US inventories and a global surplus limited gains. Oil is moving through the Strait of Hormuz in small volumes by shuttle transfer, far below pre-war levels. Energy and petrochemical risks remain elevated.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Crude prices remained elevated throughout October on more strikes targeting Saudi pipelines and at least one crude vessel was under attack in the Strait of Hormuz last month. The risk premium from October is likely to carry over in November. The US mid-term elections have slowed US strikes and now that they are over, what will lie ahead? US and Iranian negotiators continue to explore a phased reopening of the Strait of Hormuz, however no target dates have been communicated. Crude prices have fallen slightly to begin November, but expect continuous volatility as we move through the month.</div>
+        <div class="full-detail-text">Crude prices trended down in November on slower fighting in the middle-east. Recent Houthi attacks on a Saudi Arabia refinery have raised concerns over their supply and export ability. Uncertainty over OPEC+ 2027 production policy supported higher prices. And rising US crude inventories with expectations of a global surplus limited gains. There are some positive signs, oil is flowing through the Strait of Hormuz in small volumes through shuttle transfers. While volumes are still far lower than before the war, this does indicate that the market is managing to find ways around the risk posed by the conflict. Global energy and petrochemical market risks remain elevated with tighter sanctions, constrained shipping and an uncertain diplomatic outlook continuing to cloud crude oil, LNG and chemical markets.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Fell early Nov; Oct hikes may be erased" data-prev="stable-up" data-history="up,stable-up,down,stable-down,stable-up,stable-up">
+    <div class="product-row trend-down" data-trend="down" data-line="Cut late Nov; Heptane and VM&amp;P lower for Dec" data-prev="stable-up" data-history="stable-up,down,stable-down,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Aliphatic Solvents</div>
         <div class="product-driver">CRUDE OIL · UNL87</div>
         <div class="product-tags">
           <span class="product-tag">142 Sol</span><span class="product-tag">VM&amp;P</span><span class="product-tag">Hexane</span><span class="product-tag">Heptane</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge down">⬇️ Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>UNL87 was elevated but stable most of October, then fell significantly to start November. Producers will delay any decision until prices settle, and will have to erase their October increases if costs stay down. Heptane and VM&amp;P index prices moved down for the first time in a few months. Supply is healthy on soft demand and producers want to keep the business.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Gasoline followed crude lower in November, and aliphatic producers moved prices down in late November to match feedstock. Heptane and VM&amp;P index prices fell for December on strong supply and slowing demand. Producers held off cuts as long as they could to protect margins, and they want to keep business, so watch aliphatic accounts for competitive offers.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">UNLD 87 (gasoline) prices were elevated, but stable throughout most of October. To begin November, prices have fallen significantly and producers will have to monitor for adjustments made in October. Given the volatility in the market, producers are going to delay any decision to move until prices settle. If costs continue to stay down producers will be forced to erase their October increases. Index prices for Heptane and VM&amp;P saw a move down for the first time in a few months. Producers are still eager to maintain business so please continue to watch for competitive activity in this volatile market. Supply is healthy on soft demand.</div>
+        <div class="full-detail-text">UNLD 87 (gasoline) prices slid down in November following the crude market. Aliphatic producers were forced to make adjustments down in late November to align with new feedstock costs. Producers are waiting as long as they can to move prices down due to the volatility and uncertainty in the middle-east and they want to maintain margins. Please keep a close eye on aliphatic accounts for competitive activity through the end of the year. Producers are eager to maintain business so please bring competitive information to your manager. Index prices for Heptane and VM&amp;P saw a healthy move down in price for December. Strong supply is meeting slowing demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Stable; one producer cut 100/150" data-prev="stable-up" data-history="up,stable-down,down,stable-down,stable-up,stable-up">
+    <div class="product-row trend-down" data-trend="down" data-line="Cut mid-Nov; more declines expected in Dec" data-prev="stable-up" data-history="stable-down,down,stable-down,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Aromatic Solvents</div>
         <div class="product-driver">CRUDE OIL · DIESEL · JET FUEL</div>
         <div class="product-tags">
-          <span class="product-tag">Mineral Spirits</span><span class="product-tag">D-100</span><span class="product-tag">D-150</span><span class="product-tag">Aromatic 200</span>
+          <span class="product-tag">Mineral Spirts</span><span class="product-tag">D-100</span><span class="product-tag">D-150</span><span class="product-tag">Aromatic 200</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge down">⬇️ Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>ULSD stayed volatile through most of October, with bigger declines heading into November on potential US-Iran peace talks, though prices bounce on any diplomatic hurdle. High US diesel exports keep domestic supplies tight, but inventories are above the key 100-million-barrel threshold. Prices are stable, with one producer moving 100 and 150 down on lower motor gas values.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Ultra-low sulfur diesel followed crude down in November, and aromatic producers cut prices mid-month on lower feedstock. More declines are expected at the start of December on lower energy. Heavy aliphatics and aromatics are in good supply against soft demand, and producers want to end the year strong, so watch for competitive activity.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Ultra-Low Sulfur Diesel prices continued to see volatility throughout most of October with bigger declines heading into November on potential peace talks with Iran. Prices have since shown intraday bounces as reports of diplomatic hurdles emerged. Crude and distillate benchmarks experienced steep sell-offs in early November on optimism surrounding US-Israel-Iran diplomatic negotiations, though prices remain sensitive and quick to reverse when talks face uncertainty. High US diesel export levels and ongoing demand have kept a tight constraint on domestic supplies, however total inventories remain above the key 100-million-barrel operable threshold. Prices remain stable with one producer moving 100 and 150 prices down some on lower motor gas values. Please continue to look for competitive activity in this space. Producers do not want to lose share and are looking to end the year strong. Heavy aliphatics and aromatic solvents are in good supply and meeting soft demand.</div>
+        <div class="full-detail-text">Ultra-Low Sulfur Diesel prices also followed crude prices down in November on less risk in the middle-east and better inventory projections domestically. Aromatic producers also brought prices down mid-November after sustained lower feedstock costs throughout the month. Additional moves down are expected to begin December on lower energy markets. With 2026 year-end quickly approaching, please continue to look for competitive activity amongst the competition. Producers do not want to lose share and looking to end the year strong. Heavy aliphatics and aromatic solvents are in good supply and meeting soft demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+3-4¢ for Nov, about half of what was expected" data-prev="stable-up" data-history="up,up,down,stable-down,stable-down,stable-up">
+    <div class="product-row trend-down" data-trend="down" data-line="December index prices corrected sharply lower" data-prev="stable-up" data-history="up,down,stable-down,stable-down,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Toluol &amp; Xylol</div>
         <div class="product-driver">CRUDE OIL · SEASONAL GASOLINE</div>
         <div class="product-tags">
-          <span class="product-tag">Toluol</span><span class="product-tag">Xylol</span>
+          <span class="product-tag">Toluol &amp; Xylol</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge down">⬇️ Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Toluol and Xylol stayed firm for most of October on octane blending demand, then declined over the last few reporting days. Solvent-grade postings followed commercial grade lower, but prices still rose 3-4 cpp in November, about half of what was projected. Supply meets stable to soft demand, and prices should stay volatile as the US-Iran path is unclear.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Toluol and Xylol kept declining in November as energy slowed and seasonal octane demand faded, pulling prices off October highs. December index prices corrected significantly lower. Supply is meeting slowing demand, and prices should stay lower into the new year.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Toluol and Xylol prices remained firm for most of October before declining over the last few reporting days of the month. Continued demand for octane components in gasoline blending kept premiums elevated throughout much of October. However, as commercial grade Toluol and Xylol postings continued to decline, solvent-grade postings followed suit toward the end of the month. As a result, prices did rise in November 3-4 cpp, however this is about half of where it was projected to be. Supply is meeting stable to soft demand. Look for prices to remain volatile in the midst of an unclear path forward between the US and Iran.</div>
+        <div class="full-detail-text">Toluol and Xylol prices continued to decline in November. Much slower energy markets and declining seasonal demand for Octane components has brought pricing down off the highs we observed in October. December index prices have made a significant correction down as a result. Supply is meeting slowing demand. Look for prices to remain down going into the new year.</div>
       </div>
     </div>
 
@@ -1069,23 +1132,23 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Mild Nov weather pressuring; storage above avg" data-prev="stable-up" data-history="stable-up,stable,stable,stable,stable-up,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Rebounded on cold forecasts; storage above avg" data-prev="stable-up" data-history="stable,stable,stable,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Natural Gas</div>
-        <div class="product-driver">DOMESTIC MINING · REFINING · ENERGY USE</div>
+        <div class="product-driver">DOMESTIC MINING AND REFINING · ENERGY USE</div>
         <div class="product-tags">
           <span class="product-tag">Methanol</span><span class="product-tag">Ethylene</span><span class="product-tag">Propylene</span>
         </div>
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US natural gas trended up, then fell off mid-October. Sentiment is pressured by expectations of an unusually mild November, and working gas in storage is above the 5-year average but below last year's level.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US natural gas rebounded on colder weather forecasts and stronger LNG demand. Higher supply and milder weather could limit further gains. Working gas in storage remains above the 5-year average but below last year's level.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">US natural gas prices trended up before falling off the middle of October. Overall market sentiment remains pressured down due to expectations of an unusually mild November temperatures. Working gas in storage continues to sit above the 5-year average, but below last year's level.</div>
+        <div class="full-detail-text">US natural gas prices rebounded on colder weather forecasts. Stronger LNG demand continued to support the market. Higher supply and returning milder weather could limit further gain. Working gas in storage continues to sit above the 5-year average, but below last year's level.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Firm on seasonal demand, low global stocks" data-prev="stable-up" data-history="stable-up,stable-down,stable-down,stable-down,stable,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Up again in Nov; firm on seasonal demand, low stocks" data-prev="stable-up" data-history="stable-down,stable-down,stable-down,stable,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Methanol</div>
         <div class="product-driver">NATURAL GAS · CRUDE</div>
@@ -1095,9 +1158,9 @@
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US methanol rose slightly in October on cooler weather and seasonal demand, but contract prices from the two main players rolled into November. Prompt trading is quiet, though seasonal and Asia export demand and low global inventories keep a floor under prices. High energy costs on renewed Middle East tension set the stage for another potential run-up.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US methanol rose again in November on seasonal demand, producer buying and strong exports. December producer prices moved up slightly on a higher barge contract. Low global inventories and minimal Iranian arrivals keep a floor under prices, and USGC production has been steady with no major disruptions.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">US Methanol prices increased slightly in October as cooler weather brought some additional seasonal demand. However, contracted prices from the two main players rolled month over month into November. Prompt trading activity has been quiet going into the new month. Seasonal demand and export opportunities to Asia have helped keep pricing firm. Global inventories are low and minimal Iranian arrivals are keeping a floor on global prices. Energy costs also remain high on renewed middle east tension setting the stage for another potential run up on Methanol. USGC production has been steady over the last 45 days with no major disruptions.</div>
+        <div class="full-detail-text">US Methanol prices increased again in November as seasonal demand continues to ramp up. Producer buying activity and strong export volumes have kept pricing firm. Producer prices for December have moved up slightly on a higher barge contract settlement. Global inventories are low and minimal Iranian arrivals are keeping a floor on global prices. USGC production has been steady over the last 45 days with no major disruptions.</div>
       </div>
     </div>
 
@@ -1113,7 +1176,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Steady; Florida crop smallest on record" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,stable-up,stable-up,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Stable; Brazil idled plants, March supply could be short" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,stable-up,stable-up,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">D-Limonene</div>
         <div class="product-driver">CITRUS HARVEST · WEATHER</div>
@@ -1123,13 +1186,13 @@
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>D-Limonene is steady. Brazil stays bullish and says it's sold out, but participants are discounting supply constraints as the US market looks balanced. Florida starts production soon, but its 10-million-box crop is the smallest in history on citrus greening, and some producers are withdrawing. Brazil's push for an increase is unlikely to stick on soft demand and the tariff.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>D-Limonene is stable for now. Weak orange juice demand has Brazil idling plants and letting fruit drop, so Brazil expects D-Limonene and orange oil could be short in March. Folding orange oil is helping the supply of orange terpenes and has softened prices short term. Brazilian imports still carry a 12.4% tariff. Supply currently meets demand.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">D-Limonene prices remain steady. Brazil continues to be bullish on pricing and stating they are sold out. Participants are leaning towards discounting supply constraints as the market appears to be balanced in the US. Florida will start production soon, but the crop size is only 10 million boxes, which is the smallest in their history. Crops have shrunk due to citrus "Greening" disease and some producers are electing to withdraw completely from this market. Brazil is still pushing for a price increase, but with demand being soft from large buyers and the ongoing tariff, the chances of an increase sticking is slim to none.</div>
+        <div class="full-detail-text">D-Limonene prices are stable for now. Upstream news... the orange juice market is impacting Brazil's willingness to crush oranges as demand is way down for OJ. Brazil has idled plants and decided to let some of the fruit drop until OJ demand improves. This will impact overall D-Limonene supply globally. Brazil believes in March D-Limonene and Orange Oil could be short because of the idling of plants. The process of folding orange oil is picking up, which has been helpful with supply of orange terpenes (high quality D-Limonene). This technique has softened prices in the short-term. Unfortunately, imports from Brazil still carry a 12.4% tariff that is creating a challenge for importers. Currently, supply is meeting demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Mostly rolled; TOTM lower" data-prev="stable-down" data-history="stable-up,stable-up,stable-up,stable-down,stable-down,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Mostly rolled; DINP feedstock delays, imports cheaper" data-prev="stable-down" data-history="stable-up,stable-up,stable-down,stable-down,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Plasticizers</div>
         <div class="product-driver">2-EH · TMA</div>
@@ -1139,13 +1202,13 @@
         <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Plasticizer prices are relatively stable going into November, with supply meeting slow demand and no operational issues. Most domestic producers rolled prices and a few came down, including TOTM from one major producer. Wire and cable demand from data-center buildouts stays strong while construction and consumer PVC demand is muted.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Plasticizer prices are stable for December, with supply meeting slow demand and no operational issues. Most domestic producers rolled prices, while DINP feedstock delays pushed some to raise prices (one of our suppliers says its price is unchanged). Imports stay advantaged, with slightly lower logistics costs. Wire and cable demand is supported by data-center buildouts.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">General plasticizer prices are relatively stable going into November. Supply is meeting slow demand with no operational issues to speak of. Most domestic producers rolled prices month over month with a few product prices coming down again for the month. TOTM did see lower prices from one major producer, which says supply is healthy and ready to move volume. Imports continue to see challenges from high logistical costs. Construction and consumer flexible PVC demand remains muted, but wire and cable applications find strong support from data-center infrastructure investments. Small improvements are seen in DOTP demand by flooring producers due to lower levels of imported finished goods. Imports will remain a gamble until supply chain disruptions overseas become more predictable. Supply is meeting sluggish demand.</div>
+        <div class="full-detail-text">General plasticizer prices remain stable for December. Supply continues to meet slow demand with no operational issues to speak of. Most domestic producers rolled prices month over month. DINP is experiencing some feedstock delays that is causing some producers to raise prices. We have been told by one of our suppliers are price will remain unchanged. Import pricing continues to be advantaged over domestic producers and the market is seeing slightly lower logistical costs going into December. Construction and consumer flexible PVC demand remains muted, but wire and cable applications find strong support from data-center infrastructure investments. Supply is meeting sluggish demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable" data-trend="stable" data-line="Corn down sharply; 2027 contracts coming" data-prev="stable" data-history="stable,stable,stable,stable,stable,stable">
+    <div class="product-row trend-stable" data-trend="stable" data-line="Corn rebounded off 4-month low; 2027 contracts soon" data-prev="stable" data-history="stable,stable,stable,stable,stable,stable">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethanol</div>
         <div class="product-driver">PURE · SDA ALCOHOL</div>
@@ -1155,29 +1218,29 @@
         <div class="row-right"><span class="trend-badge stable">➡️ Stable</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Corn futures have fallen sharply since September and the ethanol spot market has come off its highs. The USDA November report should confirm crop size and could raise the export forecast. Barton will be looking at 2027 contract prices soon, hoping to catch corn on the low side. Higher fuel-grade returns could tighten industrial supply.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Corn hit a four-month low in Thanksgiving week, then rebounded as crude rallied on renewed threats to shipping in the Strait of Hormuz. A US dollar at its 2026 high, weak export shipments and large South American crops still limit gains. The harvest is essentially complete, and analysts expect corn to stay under pressure until demand improves. Barton will look at 2027 contract prices soon, hoping to catch corn on the low side.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Corn futures have fallen sharply since September and the Ethanol market has come off its highs for the spot market. October's larger USDA crop estimate shows this year's harvest is now 74% complete. In the next couple of weeks the USDA November report will come out with information confirming the size of the crop and may raise the export forecast after strong sales to Mexico and South Korea. Analysts expect corn to stay under pressure until demand improves. The 2027 contracts generally move with the nearby market, so a lower crop estimate or weaker demand would carry through to 2027 prices and vice versa. Barton will be looking at 2027 contract prices in the near future with the hopes of catching corn on the low side. More to come... It is possible that higher returns on fuel-grade ethanol may lead plants to prioritize denatured/fuel-spec product over industrial grades when capacity is tight. This could tighten industrial supply or support firmer pricing for non-fuel volumes, depending on demand. Factors influencing the ethanol price for 2027 will be feedstock costs (corn), energy costs (nat gas/electricity), crude/gasoline, policy &amp; mandates, export demand and market sentiment and oversupply risks. Factors influencing supply are feedstock availability, production capacity, tech advancements, logistical constraints, trade dynamics, competing uses and environmental regulations. The ethanol market in 2026 so far is steady growth with price influenced by stable or slightly lower feedstock costs, fluctuating energy prices and strong policy-driven demand. Supply will be supported by robust production capacity and tech advancements, but may face constraints from weather, logistics and competing feedstock use. The market outlook remains positive with biofuels and sustainability initiatives driving expansion.</div>
+        <div class="full-detail-text">Feedstock corn fell to a four-month low during Thanksgiving week, then rebounded. Crude oil rallied on renewed threats to shipping in the Strait of Hormuz lifting the grain markets. Weekly export sales rose to a two-week high and speculators who has built a large bet on lower prices recently started buying back. A US dollar at its 2026 high, weak export shipments and large South American crops are still limiting gains. The domestic corn harvest is essentially complete for the year. Analysts expect corn to stay under pressure until demand improves. The 2027 contracts generally move with the nearby market, so a lower crop estimate or weaker demand would carry through to 2027 prices and vice versa. Barton will be looking at 2027 contract prices in the near future with the hopes of catching corn on the low side. More to come...</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Loosening as producers return; RV demand done" data-prev="up" data-history="stable-up,up,stable-up,stable-up,up,up">
+    <div class="product-row trend-down" data-trend="down" data-line="Supply opening up; spot softer for Dec" data-prev="stable-down" data-history="up,stable-up,stable-up,up,up,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Glycerin</div>
         <div class="product-driver">BIO-DIESEL · METHANOL</div>
         <div class="product-tags">
           <span class="product-tag">Veg Glycerin</span>
         </div>
-        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+        <div class="row-right"><span class="trend-badge down">⬇️ Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Refined glycerin is loosening as a couple of major domestic producers are back online and imports are climbing with shorter lead times. RV antifreeze demand has slowed since producers met their winter campaign volumes, so prices are off their highs from a month ago. Watch reports of US Customs withholding some imports over labor-law disputes, though no official details exist.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Refined glycerin supply is improving significantly on better imports, with volumes back near pre-war levels and all participants running at full capacity. Spot prices softened for December. Availability was close to zero last month and is now opening up. RV antifreeze season is over, adding downward pressure. Imports are about 80% of US usage.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Refined glycerin supply is starting to loosen up as a couple of major domestic producers are back online. Import numbers are also climbing up with shorter lead-times, although not to historical levels. Demand from RV antifreeze producers has slowed way down as they've met their campaign volumes for the upcoming winter season. That being said, refined glycerin is more available and prices have come off their highs from a month ago. There are reports of the US Customs and Border Patrol withholding imported material over disputes of repeated issues with labor laws. This could impact the import market to some capacity, but no official details are available at this time. As a reminder, US producers of refined glycerin are only 20% of the domestic market, whereas imports make up 80% of US usage. As for crude glycerin, Biodiesel producers are running strong to meet new RVO requirements in 2026 and 2027. The EPA also reallocated RVO volume from 2025 to 2026 putting additional pressure on biofuels producers. Plants typically slow down in the cooler months due to inefficiencies, but that may not be the case this year with higher volume requirements. Supply is growing and meeting stable demand.</div>
+        <div class="full-detail-text">Refined glycerin supply is improving significantly on better import numbers in October. Volumes compare to what was coming in prior to the war in the middle-east. All glycerin participants are back online and operating at full capacity. Improvements in supply and strong utilization rates have softened spot prices for December. Just last month there was little to no availability, but now with better volume in the market and stable to softer demand, product is starting to open up. Peak season for RV antifreeze producers is over, which also puts downward pressure on prices. As a reminder, US producers of refined glycerin are only 20% of the domestic market, whereas imports make up 80% of US usage. As we enter the winter season, Biodiesel producers are slowing down production so there will be less crude glycerin in the market, but this should not impact overall supply as volumes have improved overall with better import numbers. Supply is growing and meeting stable to softer demand.</div>
       </div>
     </div>
 
-    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Soyate slightly lower; tallow oleic down" data-prev="stable-down" data-history="stable-up,up,stable-up,stable-down,stable,stable-down">
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Soyate lower; oleic acid up on tight supply" data-prev="stable-down" data-history="up,stable-up,stable-down,stable,stable-down,stable-down">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Methyl Soyate / Sorbitol / Oleic Acid</div>
         <div class="product-driver">SOYBEANS · SUGAR ALCOHOL · TALLOW</div>
@@ -1187,9 +1250,9 @@
         <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Methyl Soyate eased slightly to start November: supply is snug on strong biofuels demand, but inventories are meeting softer demand. Sorbitol supply is healthy with stable contracts. Tallow-based Oleic Acid fell on soft tallow demand, while overall oleic supply is expected to tighten on slowing imports and anti-dumping duties, leaving veg-based oleic temporarily disadvantaged versus tallow.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Methyl soyate is in better supply, and prices eased in December on lower energy and seasonally slower biodiesel demand. Sorbitol supply is healthy and contract pricing is stable. Oleic acid rose in December on tighter supply from slower imports (anti-dumping duties on some importers) and plant maintenance, and tallow demand is steady. Veg-based oleic is within a penny or two of tallow, and some expect veg glycerin to gain a price advantage in Q1.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
-        <div class="full-detail-text">Methyl Soyate prices have come down slightly to begin November. Supply is snug as the biofuels market is seeing strong demand the last 30-45 days, however inventories are meeting softer demand. Biofuels producers are expected to remain strong through EOY. Soybean oil is the primary feedstock for MS. Domestic Sorbitol supply is healthy and contracted pricing is stable. Imported prices are stalled due to supply chain disruptions over the past few months, but domestic supply is capable of meeting demand. Tallow demand has been soft so Oleic Acid based on tallow has seen a healthy decrease for November. However, producers are predicting tallow demand will stay steady for the rest of 2026. Overall Oleic Acid supply is expected to be tight in the market due to imported oleic slowing down. Anti-dumping duties have been implemented on some importers causing supply to see tightness. As a result, some players predict this tightness to impact availability in the spot market, but that remains to be seen on slower demand. Prices for veg-based oleic acid are now disadvantaged over tallow-based. Participants feel this is a temporary price inversion and look for veg glycerin sources to be in better position by the new year. Supply is meeting softer demand moving into Q4.</div>
+        <div class="full-detail-text">Methyl Soyate is in better supply and demand from the biodiesel market is slowing as it typically does in the winter months. Lower energy prices has supported a price decrease in December. If energy continues to remain lower, expect prices to remain stable to down as we move through the winter months. Supply is meeting softening demand. Soybean oil is the primary feedstock for MS. Domestic Sorbitol supply is healthy and contracted pricing is stable. Imported prices are advantaged, but are limited in usage as several players are locked in to domestic producers. Oleic Acid prices have risen in December on tighter supply due to a slow down in imports and plant maintenance from domestic suppliers. Tallow demand has been steady supporting higher prices to end the year. Anti-dumping duties have been implemented on some importers, which is impacting import numbers and leading to the tightness. Prices for veg-based oleic acid are within a penny or two of tallow product. Participants still feel veg glycerin will have a price advantage sometime in Q1 on better supply dynamics, specifically on imported material. Supply is meeting softer demand moving through Q4.</div>
       </div>
     </div>
 
@@ -1197,8 +1260,8 @@
 
   <div class="section-label">Additional Notes</div>
   <div class="war-banner" style="margin-bottom:8px;">
-    <h2>⚠ War with Iran — Hormuz Reopening Talks Continue With No Target Dates</h2>
-    <p>The war in the middle-east remains volatile. US and Iranian negotiators continue to explore a phased reopening of the Strait of Hormuz, but no target dates have been communicated. Strikes targeting Saudi pipelines and an attack on at least one crude vessel in the Strait kept crude elevated through October. US strikes slowed ahead of the US mid-term elections, and now that they are over, participants are watching for any re-escalation. The Strait and the Red Sea are still considered security choke points, driving freight costs and import delays. The global markets are fluid and can quickly change from one conversation or meeting to another. Please continue to monitor your accounts for competitive activity where needed and communicate with your managers what you are seeing. This information is critical as we discuss market challenges with our channel partners.</p>
+    <h2>⚠ War with Iran — Hormuz Flowing in Small Volumes, Risks Remain Elevated</h2>
+    <p>Crude trended down in November on slower fighting in the middle-east, and oil is flowing through the Strait of Hormuz in small volumes through shuttle transfers, though far below pre-war levels. Recent Houthi attacks on a Saudi Arabia refinery and uncertainty over OPEC+ 2027 production policy kept crude volatile, while rising US crude inventories and an expected global surplus limited gains. Global energy and petrochemical market risks remain elevated, with tighter sanctions, constrained shipping and an uncertain diplomatic outlook continuing to cloud crude oil, LNG and chemical markets. Please continue to watch for competitive activity in your accounts and share what you are seeing with your managers.</p>
   </div>
 
   <!-- TARIFFS -->
@@ -1210,11 +1273,23 @@
     </div>
   </div>
   <div class="tariff-intro">
-    US tariff announcements, January – October 2026 (as of 11/5/26).
-    <a href="US_Tariffs_Timeline_as_of_11.5.26.pdf" target="_blank" rel="noopener nofollow">Download full timeline with 2025 history (PDF)</a>
-    <div class="tariff-source">Source: ICIS Editorial (updated October 2026). Internal use only.</div>
+    US tariff announcements, January – November 2026 (as of 12/3/26).
+    <a href="US_Tariffs_Timeline_as_of_12.3.26.pdf" target="_blank" rel="noopener nofollow">Download full timeline with 2025 history (PDF)</a>
+    <div class="tariff-source">Source: ICIS Editorial (updated December 2026). Internal use only.</div>
   </div>
   <div class="table-wrap">
+
+    <div class="product-row trend-tariff open">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Nov 2026</div>
+        <div class="product-driver">1 UPDATE</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">25th</span><span class="tariff-text">The US proposes higher tariffs under Section 301 on 14 trade partners after completing an investigation over allegations that they intentionally built excess capacity.</span></div></div>
+      </div>
+    </div>
 
     <div class="product-row trend-tariff open">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
@@ -1336,6 +1411,90 @@
 
 </main>
 
+<script id="tab-data" type="application/json">{"label": "December Brief", "asof": "January–December • Latest report: December 3, 2026 • 22 market groups per month", "bottom": "December outlook is softer: 13 of 22 market groups lean down versus 7 leaning up. Ample supply, soft demand and import competition create negotiating openings, especially in glycols, ethers, ethanolamines and solvents.", "notes": [{"k": "Cost pressure", "t": "November contracts settled higher for propylene (+2 cpp), acetone (+1.625 cpp) and ethylene, but ample supply and soft demand limit December upside."}, {"k": "Competitive pricing", "t": "PG, P-series ethers, ethanolamines (MEA/TEA down 10–11 cpp), aromatics, toluol/xylol, aliphatics and glycerin are softening; expect year-end deals and import offers."}, {"k": "Supply watch", "t": "Oleic acid is tighter (anti-dumping duties, maintenance); TEG remains tight; Brazil D-limonene could be short by March; an Ineos cumene outage may affect acetone."}, {"k": "Use with care", "t": "Trend labels are outlooks, not measured price returns. Commentary can describe increases even where the label is stable/down."}], "read": "Reading notes: report months may discuss prior-month settlements. Counts weight all market groups equally; they do not measure spend or price magnitude.", "source": "Source: the 12 original monthly reports in this workbook. Summaries are not independently verified. The original Barton Solvents discussion-only disclaimer still applies. The tariff attachment mentioned in the reports is not summarized here.", "brief_sub": "December 3 report • Takeaways interpret the source; watchpoints are suggested follow-ups for sales and account teams. \"Nov → Dec\" shows the Trend Guide outlook codes.", "mix": [{"m": "Jan", "up": 8, "down": 8, "stable": 5, "vol": 1}, {"m": "Feb", "up": 16, "down": 1, "stable": 4, "vol": 1}, {"m": "Mar", "up": 18, "down": 2, "stable": 1, "vol": 1}, {"m": "April", "up": 19, "down": 0, "stable": 2, "vol": 1}, {"m": "May", "up": 19, "down": 0, "stable": 2, "vol": 1}, {"m": "June", "up": 7, "down": 11, "stable": 3, "vol": 1}, {"m": "July", "up": 4, "down": 15, "stable": 2, "vol": 1}, {"m": "August", "up": 3, "down": 15, "stable": 3, "vol": 1}, {"m": "Sept", "up": 6, "down": 12, "stable": 3, "vol": 1}, {"m": "Oct", "up": 8, "down": 11, "stable": 2, "vol": 1}, {"m": "Nov", "up": 11, "down": 7, "stable": 3, "vol": 1}, {"m": "Dec", "up": 7, "down": 13, "stable": 1, "vol": 1}], "brief": [{"name": "Propylene", "trend": "stable-up", "prev": "stable-up", "take": "November contract +2 cpp; high propane and energy costs give a floor, but ample supply and restrained demand cap upside.", "watch": "Propane and energy moves drive PGP spot; softer year-end demand could limit December upside.", "prods": "Cumene/Acetone, IPA, PG, Butanol, Butyl Acetate, P-Series Glycol Ethers"}, {"name": "Propylene Oxide", "trend": "stable-up", "prev": "stable-up", "take": "Spot steady on stable feedstock; weak polyol demand and the year-end slowdown keep prices flat.", "watch": "Talk of a higher 2027 adder; ask producers about 2027 terms before committing.", "prods": "Propylene Glycol, P-Series Glycol Ethers"}, {"name": "Acetone", "trend": "stable-up", "prev": "stable-up", "take": "Large-buyer contract +1.625 cpp for November; demand depressed by destocking; no US imports recorded in October.", "watch": "Barge buyers want 2027 annual discounts; watch Ineos cumene outage and proposed Section 301 tariffs.", "prods": "Acetone, IPA"}, {"name": "Alcohol", "trend": "stable-down", "prev": "stable-up", "take": "IPA spot lower on long supply; oxo contracts higher for November; producers seek 3 and 8 cpp butanol/2-EH increases for December.", "watch": "Expect competitive IPA and oxo offers; test announced increases against softer spot values.", "prods": "IPA, Butanol, Propanol"}, {"name": "Propylene Glycols", "trend": "down", "prev": "down", "take": "Domestic PG supply is healthy and prices keep easing; imports remain price-advantaged.", "watch": "Producers may offer year-end deals; Tech vs USP gap has tightened; winter de-icing demand may slow erosion.", "prods": "Propylene Glycol based HTF"}, {"name": "Glycol Ethers (P-Series)", "trend": "stable-down", "prev": "stable-down", "take": "Supply keeps pace with soft demand; further Q4 price erosion expected; imports advantaged despite Section 301 tariffs.", "watch": "Gather competing offers; domestic one-time deals are narrowing the import gap.", "prods": "PM, DPM, PM Acetate, etc.."}, {"name": "Ethylene", "trend": "stable-up", "prev": "stable-up", "take": "Contract edged up for November; ethane firming slightly; forecast curve flat through December.", "watch": "Derivative demand (PE, vinyls, glycols) is softening; market well supplied with no turnarounds scheduled.", "prods": "MEG, PEGS, Ethanolamines, Propanol, Linear Alcohols, Polyethylene"}, {"name": "MEK", "trend": "stable-down", "prev": "stable-down", "take": "Prices stable into December; supply meets slow demand with no growth expected.", "watch": "Destocking pressure in December; imports more competitive on freight, but domestic still slightly advantaged.", "prods": "MEK"}, {"name": "Glycol Ethers (E-Series)", "trend": "stable-down", "prev": "stable-down", "take": "EB/DB supply meets soft demand; November increases rescinded after Ineos lifted force majeure.", "watch": "Do not assume increases stick; Dow supplementing overseas plant—watch for supply tightness and competitor behavior.", "prods": "EB, DB"}, {"name": "Ethanolamines", "trend": "stable-down", "prev": "stable", "take": "Domestic producers cut MEA and TEA by 10–11 cpp for December; DEA supply improving globally.", "watch": "Imports still slightly advantaged in some cases; expect more competitive activity on all grades.", "prods": "MEA, DEA, TEA"}, {"name": "MEG", "trend": "stable-down", "prev": "stable", "take": "US MEG stable; DEG falling in December as supply improves; TEG supply improving but ethylene glycols still tight overall.", "watch": "Expect more competitive offers as spot buying slows; lack of ratable imports keeps a floor under TEG.", "prods": "Antifreeze, Heat Transfer Fluids, Paint and Coatings"}, {"name": "Crude Oil", "trend": "volatile", "prev": "volatile", "take": "Prices trended down in November on slower fighting; oil flowing through Hormuz in small volumes; OPEC+ 2027 policy and Houthi attacks add uncertainty.", "watch": "Keep energy exposure in view; downstream solvent pricing follows crude with a lag.", "prods": "Aliphatics, Aromatics"}, {"name": "Aliphatic Solvents", "trend": "down", "prev": "stable-up", "take": "Heptane and VM&P index prices moved down for December; strong supply meets slowing demand.", "watch": "Producers want to hold business; expect competitive activity through year-end and share competitive intel.", "prods": "142 Sol, VM&P, Hexane, Heptane"}, {"name": "Aromatic Solvents", "trend": "down", "prev": "stable-up", "take": "Producers cut aromatic prices mid-November on lower feedstock; further December declines expected.", "watch": "Heavy aliphatics and aromatics in good supply; producers protecting share into year-end.", "prods": "Mineral Spirts, D-100, D-150, Aromatic 200"}, {"name": "Toluol & Xylol", "trend": "down", "prev": "stable-up", "take": "Prices continued to fall in November; December index prices corrected significantly lower.", "watch": "Expect prices to stay lower into the new year as supply meets slowing demand.", "prods": "Toluol & Xylol"}, {"name": "Natural Gas", "trend": "stable-up", "prev": "stable-up", "take": "Prices rebounded on colder forecasts and stronger LNG demand; storage above the 5-year average.", "watch": "Milder weather and higher supply could limit further gains.", "prods": "Methanol, Ethylene, Propylene"}, {"name": "Methanol", "trend": "stable-up", "prev": "stable-up", "take": "Prices rose in November on seasonal demand and exports; December producer prices up slightly on a higher barge contract.", "watch": "Low global inventories and minimal Iranian arrivals keep a floor on prices.", "prods": "Bio-Diesel, Washer Fluid, Energy"}, {"name": "D-Limonene", "trend": "stable-up", "prev": "stable-up", "take": "Prices stable; Brazil idled plants on weak orange juice demand, so March supply could be short; 12.4% tariff on Brazilian imports.", "watch": "Orange-oil folding has softened prices short term; discuss Q1 supply cover with customers.", "prods": "Citrus Blends"}, {"name": "Plasticizers", "trend": "stable-down", "prev": "stable-down", "take": "Prices stable for December; supply meets slow demand; imports advantaged; wire and cable demand supported by data centers.", "watch": "DINP feedstock delays prompt some producers to raise prices; one supplier says its prices hold.", "prods": "168 Plasticizer (DOTP), DINP, DIDP, TOTM, TEG-EH"}, {"name": "Ethanol", "trend": "stable", "prev": "stable", "take": "Corn hit a four-month low then rebounded; strong dollar and large South American crops limit gains.", "watch": "Barton is reviewing 2027 contract prices to catch corn on the low side; more to come.", "prods": "SDA, Gov't Form"}, {"name": "Glycerin", "trend": "down", "prev": "stable-down", "take": "Refined supply improving significantly on better imports; all producers at full capacity; spot prices softer for December.", "watch": "Imports are about 80% of US usage; RV antifreeze season is over; supply growing against stable-to-softer demand.", "prods": "Veg Glycerin"}, {"name": "Methyl Soyate, Sorbitol, Oleic Acid", "trend": "stable-down", "prev": "stable-down", "take": "Methyl soyate lower for December on lower energy; sorbitol stable; oleic acid higher on tighter supply.", "watch": "Oleic tightness from anti-dumping duties and maintenance; participants expect veg glycerin to gain a price advantage in Q1.", "prods": "Not specified in report"}]}</script>
+<script>
+/* Market Summary, Brief and Full market recap tabs. Data: <script id="tab-data"> (tools/update_tabs.py rewrites it each month). */
+(function(){
+const D=JSON.parse(document.getElementById('tab-data').textContent);
+const KEYS=['up','stable-up','stable','stable-down','down','volatile'];
+const LAB={'up':'Up','stable-up':'Stable to Up','stable':'Stable','stable-down':'Stable to Down','down':'Down','volatile':'Volatile'};
+const EMO={'up':'⬆️','stable-up':'↗️','stable':'➡️','stable-down':'↘️','down':'⬇️','volatile':'⚡'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelector('.page-tab[data-tab="brief"]').textContent=D.label;
+function keyHTML(counts,active,hint){
+  const total=KEYS.reduce((a,k)=>a+(counts[k]||0),0);
+  const segs=KEYS.filter(k=>counts[k]).map(k=>`<button type="button" class="ck-seg${active===k?' on':''}" data-k="${k}" style="flex:${counts[k]} 1 0;background:var(--${k})" title="${LAB[k]}: ${counts[k]}" aria-label="${LAB[k]}: ${counts[k]}">${counts[k]}</button>`).join('');
+  const leg=KEYS.filter(k=>counts[k]).map(k=>`<button type="button" data-k="${k}" class="${active===k?'on':''}"><i style="background:var(--${k})"></i>${EMO[k]} ${LAB[k]}</button>`).join('');
+  return `<div class="ck-bar">${segs}</div><div class="ck-leg">${leg}</div><div class="ck-hint">${total} markets. ${hint}</div>`;
+}
+const cur={}; D.brief.forEach(b=>cur[b.trend]=(cur[b.trend]||0)+1);
+const sum=document.getElementById('tab-summary'), bf=document.getElementById('tab-brief');
+function mixSVG(){
+  const W=760,H=300,L=44,R=12,T=18,B=40,n=D.mix.length,bw=(W-L-R)/n,mx=22;
+  const y=v=>T+(H-T-B)*(1-v/mx); let g='';
+  [0,5,10,15,20].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="12">${t}</text>`});
+  const cols=[['up','up'],['stable','stable'],['down','down'],['vol','volatile']];
+  D.mix.forEach((m,i)=>{
+    const x=L+i*bw+bw*.14, w=bw*.72; let acc=0;
+    cols.forEach(([f,k])=>{const v=m[f]; if(!v) return; const y1=y(acc+v), y0=y(acc); acc+=v;
+      g+=`<rect x="${x}" y="${y1}" width="${w}" height="${y0-y1-1}" rx="2" fill="var(--${k})"${i===n-1?' stroke="currentColor" stroke-width="2"':''}/>`;
+      if(y0-y1>15) g+=`<text class="vlab" x="${x+w/2}" y="${(y0+y1)/2+4}" text-anchor="middle" font-size="12">${v}</text>`;});
+    g+=`<text x="${x+w/2}" y="${H-B+18}" text-anchor="middle" font-size="12"${i===n-1?' style="font-weight:700;fill:var(--text)"':''}>${esc(m.m)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Number of market groups by outlook, each month of 2026">${g}</svg>`;
+}
+const mon=D.label.replace(/\s*Brief\s*$/i,'');
+const lg=(c,t)=>`<span style="display:inline-flex;gap:6px;align-items:center"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--${c})"></i>${t}</span>`;
+sum.innerHTML=`<h2>Market Summary</h2><div class="tab-sub">${esc(D.asof)}</div>
+<div class="sum-bottom"><span class="lab">Bottom line</span><p>${esc(D.bottom)}</p></div>
+<div class="sec-h">${esc(mon)} outlook, all ${D.brief.length} markets</div><div class="ck" id="sumKey"></div>
+<div class="sec-h">Read this first</div>
+<div class="sum-notes">${D.notes.map(n=>`<div class="sum-note"><span class="lab">${esc(n.k)}</span>${esc(n.t)}</div>`).join('')}</div>
+<div class="sec-h">How the outlook mix changed, January to ${esc(mon)}</div>
+<div class="mixchart">${mixSVG()}</div>
+<div class="ck-leg" style="margin-top:10px">${lg('up','Upward bias (up, stable to up)')}${lg('stable','Stable')}${lg('down','Downward bias (down, stable to down)')}${lg('volatile','Volatile')}</div>
+<div class="small-note">${esc(D.read)}</div><div class="small-note">${esc(D.source)}</div>`;
+const sk=document.getElementById('sumKey'); sk.innerHTML=keyHTML(cur,null,'Same colors as the Full market recap.');
+sk.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{show('brief');briefFilter(b.dataset.k);}));
+let bfFilter=null;
+function renderBrief(){
+  bf.innerHTML=`<h2>${esc(D.label)}</h2><div class="tab-sub">${esc(D.brief_sub)}</div>
+  <div class="small-note" style="margin:-8px 0 16px">The brief is a quick overview of the headlines. It does not take the place of the full report, because headlines don't tell the full story. Read the Full market recap tab for the detail.</div>
+  <div class="ck${bfFilter?' filtered':''}" id="bfKey">${keyHTML(cur,bfFilter,'Tap a color to filter, tap it again to clear.')}</div>
+  <div class="bf-list">${D.brief.filter(b=>!bfFilter||b.trend===bfFilter).map(b=>`<article class="bf-card" style="--c:var(--${b.trend})">
+    <div class="bf-top"><span class="bf-name">${esc(b.name)}</span><span class="bf-badge">${EMO[b.trend]} ${LAB[b.trend]}</span>
+    <span class="bf-move" title="Last month's outlook to this month's">Last month ${EMO[b.prev]} &rarr; Now ${EMO[b.trend]}${b.prev!==b.trend?' <b>Changed</b>':''}</span></div>
+    <div class="bf-take">${esc(b.take)}</div>
+    <div class="bf-watch"><span class="lab">Sales watch</span>${esc(b.watch)}</div>
+    <div class="bf-prods">${String(b.prods).split(',').map(p=>p.trim()).filter(Boolean).map(p=>`<span>${esc(p)}</span>`).join('')}</div></article>`).join('')}</div>`;
+  bf.querySelectorAll('#bfKey button').forEach(b=>b.addEventListener('click',()=>briefFilter(b.dataset.k)));
+}
+function briefFilter(k){ bfFilter=(bfFilter===k)?null:k; renderBrief(); }
+renderBrief();
+function renderRecapKey(){
+  const rows=[...document.querySelectorAll('#recapMain .product-row[data-trend]')]; const c={}; rows.forEach(r=>c[r.dataset.trend]=(c[r.dataset.trend]||0)+1);
+  const act=document.querySelector('.filter-btn.active'); const a=act&&act.dataset.filter!=='all'?act.dataset.filter:null;
+  const el=document.getElementById('recapKey'); el.className='ck'+(a?' filtered':''); el.innerHTML=keyHTML(c,a,'Tap a color to filter, tap it again to clear.');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.k; const cu=document.querySelector('.filter-btn.active'); const want=(cu&&cu.dataset.filter===t)?'all':t; const btn=document.querySelector('.filter-btn[data-filter="'+want+'"]'); if(btn) btn.click(); setTimeout(renderRecapKey,50);}));
+}
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(renderRecapKey,50)));
+renderRecapKey();
+function mixEnd(){const mc=sum.querySelector('.mixchart'); if(mc) mc.scrollLeft=mc.scrollWidth;}
+function show(t,keep){
+  if(!['summary','brief','recap'].includes(t)) t='summary';
+  document.querySelectorAll('.page-tab').forEach(b=>{const on=b.dataset.tab===t; b.classList.toggle('active',on); b.setAttribute('aria-selected',on);});
+  sum.classList.toggle('tab-hidden',t!=='summary'); bf.classList.toggle('tab-hidden',t!=='brief');
+  document.querySelectorAll('.recap-only').forEach(e=>e.classList.toggle('tab-hidden',t!=='recap'));
+  if(t==='summary') setTimeout(mixEnd,30);
+  if(!keep){ try{ history.replaceState(null,'','#'+t); }catch(e){} window.scrollTo(0,0); }
+}
+window.__show=show;
+document.getElementById('pageTabs').addEventListener('click',e=>{const b=e.target.closest('.page-tab'); if(b) show(b.dataset.tab);});
+window.addEventListener('hashchange',()=>show(location.hash.replace('#',''),true));
+show(location.hash.replace('#','')||'summary',true);
+})();
+
+</script>
 <script>
   function toggleTheme() {
     const isLight = document.body.classList.toggle('light');
