@@ -747,7 +747,7 @@
   body.light .mixchart .vlab{fill:#fff}
   .small-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
   .bf-list{display:flex;flex-direction:column;gap:10px}
-  .bf-card{background:var(--surface);border:1px solid var(--border);border-left:8px solid var(--c);border-radius:10px;padding:14px 16px;background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 55%)}
+  .bf-card{background:var(--surface);border:1px solid var(--border);border-left:8px solid var(--c);border-radius:10px;padding:14px 16px;background-color:color-mix(in srgb,var(--c) 18%,var(--surface))}
   .bf-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
   .bf-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
   .bf-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--c);color:#0b0c10}
@@ -760,7 +760,7 @@
   .bf-prods{display:flex;flex-wrap:wrap;gap:6px}
   .bf-prods span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);border-radius:5px;padding:2px 7px;color:var(--muted)}
   /* stronger trend color on the Full market recap rows */
-  .product-row[data-trend]{border-left-width:8px;background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 15%,transparent),transparent 55%)}
+  .product-row[data-trend]{border-left-width:8px;background-color:color-mix(in srgb,var(--c) 20%,var(--surface))}
   .trend-badge.up{background:var(--up);color:#0b0c10;border-color:var(--up)}
   .trend-badge.stable-up{background:var(--stable-up);color:#0b0c10;border-color:var(--stable-up)}
   .trend-badge.stable{background:var(--stable);color:#0b0c10;border-color:var(--stable)}
@@ -964,7 +964,7 @@
   </div>
   <div class="table-wrap">
 
-    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Edged up for Nov; flat curve, derivatives soft" data-prev="stable-up" data-history="stable-down,down,down,down,down,stable-up">
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+.0075¢ for Nov; flat curve, derivatives soft" data-prev="stable-up" data-history="stable-down,down,down,down,down,stable-up">
       <div class="product-row-header" onclick="toggleRow(this.parentElement)">
         <div class="product-name">Ethylene</div>
         <div class="product-driver">CRUDE · NATURAL GAS PRICES · ETHANE</div>
@@ -974,7 +974,7 @@
         <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
       </div>
       <div class="product-detail">
-        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>The ethylene contract settled slightly higher for November on firmer spot. Ethane is edging up, cracker utilization should stay above 90%, and the forecast curve is flat through December. Derivative demand (polyethylene, vinyls, glycols) is softening, no turnarounds are scheduled this year, and the war risk premium is easing.</div>
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>The ethylene contract settled up .0075 cpp for November on firmer spot. Ethane is edging up, cracker utilization should stay above 90%, and the forecast curve is flat through December. Derivative demand (polyethylene, vinyls, glycols) is softening, no turnarounds are scheduled this year, and the war risk premium is easing.</div>
         <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
         <div class="full-detail-text">US Ethylene contracted price settled up .0075 cpp for November. US ethylene spot trading edged up slightly again in November, which influenced the contract price up month over month. Ethane prices continue on the rise, but only slightly to end November. Strong production margins for ethane crackers will continue pushing utilization above 90%, but flexible crackers that process LPGs and other heavier feedstocks will likely slow down production for the remainder of Q4 on negative margins. Lower output may not impact supply and demand in the US given that derivative demand across the board is now seeing softness, particularly from polyethylene, the vinyls chain and glycols. The risk premium that stemmed from the Middle-east conflict is softening and adding less volatility to daily markets. Ethylene forecasted prices show a flat curve through December into the new year. With natural gas prices expected to peak in the next couple of months, both ethane and ethylene pricing should experience a similar trend. The market remains well supplied with no turnarounds scheduled for the remainder of the year.</div>
       </div>
