@@ -1,12 +1,12 @@
 ---
 name: update-market-recap
-description: Do the whole monthly Market Recap update for Joe. Use when Joe uploads the new monthly Market Analysis PDF and the ICIS tariff timeline PDF, or says "update the market recap", "new month", or "do the monthly recap". Updates the public page, archives last month, rebuilds the audio, puts the recap into Barsol Lookup, and syncs the rep app.
+description: Do the whole monthly Market Recap update for Joe. Use when Joe uploads the new monthly Market Analysis (Excel workbook or PDF) and the ICIS tariff timeline PDF, or says "update the market recap", "new month", or "do the monthly recap". Updates the public page, archives last month, rebuilds the audio, puts the recap into Barsol Lookup, and syncs the rep app.
 ---
 
 # Monthly Market Recap update
 
-Joe (Barton Solvents field sales rep, not technical) uploads two PDFs each month:
-- `Monthly_Market_Analysis_<year>_<Month>.pdf` (the market analysis)
+Joe (Barton Solvents field sales rep, not technical) uploads two files each month:
+- `Monthly_Market_Analysis_<year>.xlsx` (the market analysis workbook; older months came as a PDF). Excel can be read directly, no conversion needed.
 - `US_Tariffs_Timeline_as_of_<M.D.YY>.pdf` (ICIS tariff timeline)
 
 Your job is to do everything below and report in short, plain words (what changed for a rep, not code).
@@ -19,15 +19,20 @@ The detailed field-by-field rules live in `README.md` ("Monthly update checklist
 - If a step fails (audio model download blocked, Supabase unavailable, artifact publish refused), say plainly what failed and what is still left. Do not skip silently.
 - Expect about 30 to 40 minutes, mostly the audio build. Run it in the background and keep going.
 
-## 1. Read the PDFs
-Read both PDFs fully (use the pdf skill or the Read tool with page ranges). Note the month and year, the report date, each product's trend and price commentary, the market overview, any Iran-war update, and the tariff changes.
+## 1. Read the files
+- **Workbook:** `python3 tools/read_report.py <xlsx> /tmp/report_rows.json` dumps the newest month tab (the 22 markets: drivers, trend, full commentary, products affected). Install `openpyxl` if missing. That tab is the source for the Full market recap rows. Use only that tab for the rows.
+- The workbook also carries **Market Summary**, **<Month> Brief** and **Trend Guide** tabs, added by the person who prepares the report. The Brief and Summary are reader-facing summaries (headlines, "sales watch" follow-ups); the Trend Guide is their backing table. They feed the Market Summary and Brief tabs of the page (step 3). They interpret the report and are "not independently verified"; never use them as the source for the rows.
+- **The Excel has no separate Market Overview, Economy or Iran-war text.** Write all three (overview paragraphs, the Economy paragraph and the Iran banner) from the month tab's own commentary, as every month. For Economy use only demand and macro signals stated in the rows (destocking, year-end slowdown, consumer affordability, PVC and construction demand, data-center demand, dollar, storage). Never add outside figures such as interest rates, housing starts or confidence indexes.
+- **Tariff PDF:** read it as an image (`pdftoppm -r 70 -png`); the text layer scrambles the columns. Diff against last month's PDF text (`pdftotext -raw`) to find the new entries.
+- Note the month and year, the report date, each product's trend and price commentary, and the tariff changes.
+- Quote no figure you are unsure of (for example a source typo like ".0075 cpp"); keep it verbatim in Full Detail and flag it to Joe.
 
 ## 2. Archive last month FIRST
 Before touching `index.html`: `python3 tools/archive_month.py`
 Then remove the old tariff PDF from the repo root (`git rm`), since `archive/` now holds a copy.
 
 ## 3. Update `index.html`
-Follow README "Monthly update checklist":
+The page has three tabs: **Market Summary**, **<Month> Brief** and **Full market recap** (the 22 product rows). Refresh the first two with `python3 tools/update_tabs.py <xlsx>` (rewrites the `tab-data` JSON). The recap rows, overview and banner are written by hand as below. Follow README "Monthly update checklist":
 - header date, `<title>`, Market Overview
 - every product row: trend class/badge, `data-trend`, Bottom Line, Full Detail, the one-line `data-line`, and `data-prev` (last month's `data-trend`)
 - the Iran banner (its first sentence is read aloud)

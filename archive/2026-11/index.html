@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Archive - Chemical Market Analysis — November 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0b0c10;
+    --border: #4a5064;
+    --text: #ffffff;
+    --muted: #d3d8e4;
+    --up: #ff4d4d;
+    --up-bg: rgba(255,77,77,0.08);
+    --up-border: rgba(255,77,77,0.3);
+    --stable-up: #f5a623;
+    --stable-up-bg: rgba(245,166,35,0.08);
+    --stable-up-border: rgba(245,166,35,0.3);
+    --stable: #4caf82;
+    --stable-bg: rgba(76,175,130,0.08);
+    --stable-border: rgba(76,175,130,0.3);
+    --stable-down: #2ec4d6;
+    --stable-down-bg: rgba(46,196,214,0.08);
+    --stable-down-border: rgba(46,196,214,0.3);
+    --down: #4c9fff;
+    --down-bg: rgba(76,159,255,0.08);
+    --down-border: rgba(76,159,255,0.25);
+    --volatile: #c471ed;
+    --volatile-bg: rgba(196,113,237,0.08);
+    --volatile-border: rgba(196,113,237,0.3);
+    --synopsis-text: #ffffff;
+    --detail-text: #ffffff;
+    --detail-bg: rgba(0,0,0,0.12);
+    --synopsis-bg: rgba(255,255,255,0.08);
+    --war: #ff5fa8;
+    --war-bg: rgba(255,95,168,0.07);
+    --war-border: rgba(255,95,168,0.35);
+  }
+
+  body.light {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --border: #d8dce8;
+    --text: #1a1e2e;
+    --muted: #6b7494;
+    --up: #c0392b;
+    --up-bg: rgba(192,57,43,0.07);
+    --up-border: rgba(192,57,43,0.3);
+    --stable-up: #a05c00;
+    --stable-up-bg: rgba(160,92,0,0.07);
+    --stable-up-border: rgba(160,92,0,0.3);
+    --stable: #1e7a4a;
+    --stable-bg: rgba(30,122,74,0.07);
+    --stable-border: rgba(30,122,74,0.3);
+    --stable-down: #0e7c8a;
+    --stable-down-bg: rgba(14,124,138,0.07);
+    --stable-down-border: rgba(14,124,138,0.3);
+    --down: #185FA5;
+    --down-bg: rgba(24,95,165,0.07);
+    --down-border: rgba(24,95,165,0.3);
+    --volatile: #7d3c98;
+    --volatile-bg: rgba(125,60,152,0.07);
+    --volatile-border: rgba(125,60,152,0.3);
+    --synopsis-text: #1a1e2e;
+    --detail-text: #3a4060;
+    --detail-bg: rgba(0,0,0,0.03);
+    --synopsis-bg: rgba(0,0,0,0.04);
+    --war: #b8266b;
+    --war-bg: rgba(184,38,107,0.06);
+    --war-border: rgba(184,38,107,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 36px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-left h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .header-left .subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+    letter-spacing: 0.06em;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .theme-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+  select.theme-toggle { max-width: 190px; cursor: pointer; }
+
+  .filter-bar {
+    padding: 10px 36px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    z-index: 99;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .filter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px 5px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-btn .filter-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .filter-btn:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+
+  .filter-btn.active {
+    color: var(--fc, var(--text));
+    border-color: var(--fc, var(--muted));
+    background: var(--synopsis-bg);
+    font-weight: 600;
+  }
+
+  .filter-btn.active .filter-dot {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 2px var(--fc, var(--muted));
+  }
+
+  /* Filter bar can be minimized (the header stays visible) */
+
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1 1 auto;
+  }
+  .filter-bar.min .filter-chips { display: none; }
+  .filter-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .filter-toggle .filter-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fc, var(--muted)); flex-shrink: 0; }
+  .filter-toggle.filtered, .filter-bar .filter-toggle.filtered:hover { color: var(--fc); border-color: var(--fc); background: var(--synopsis-bg); font-weight: 600; }
+  .filter-tools { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .filter-bar .ctrl-btn { font-size: 10px; padding: 5px 12px; }
+  .filter-bar .ctrl-btn:hover { border-color: var(--muted); }
+
+  /* Floating navigation */
+  .float-nav {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .float-nav.show { opacity: 1; pointer-events: auto; transform: none; }
+  .float-nav button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+  .float-nav button:hover { border-color: var(--muted); }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 36px 60px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 36px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .ctrl-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .ctrl-btn:hover { color: var(--text); border-color: var(--border); }
+
+  .war-banner {
+    background: var(--war-bg);
+    border: 1px solid var(--war-border);
+    border-left: 4px solid var(--war);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+  }
+
+  .war-banner h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--war);
+    margin-bottom: 7px;
+  }
+
+  .war-banner p { color: var(--detail-text); font-size: 16px; line-height: 1.65; }
+
+  .macro-overview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--muted);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+  }
+
+  .macro-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 10px;
+  }
+
+  .macro-overview.collapsed .macro-header { margin-bottom: 0; }
+
+  .macro-overview h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .macro-chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s;
+    font-style: normal;
+    flex-shrink: 0;
+    transform: rotate(180deg);
+  }
+
+  .macro-overview.collapsed .macro-chevron { transform: rotate(0deg); }
+
+  .macro-body { display: block; }
+  .macro-overview.collapsed .macro-body { display: none; }
+
+  .macro-overview p {
+    color: var(--detail-text);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .macro-overview p:last-child { margin-bottom: 0; }
+  .macro-overview strong { color: var(--text); }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .product-row { border-bottom: 1px solid var(--border); }
+  .product-row:last-child { border-bottom: none; }
+  .product-row.hidden { display: none; }
+
+  .product-row.trend-up { border-left: 3px solid var(--up); }
+  .product-row.trend-stable-up { border-left: 3px solid var(--stable-up); }
+  .product-row.trend-stable { border-left: 3px solid var(--stable); }
+  .product-row.trend-stable-down { border-left: 3px solid var(--stable-down); }
+  .product-row.trend-down { border-left: 3px solid var(--down); }
+  .product-row.trend-volatile { border-left: 3px solid var(--volatile); }
+
+  .product-row-header {
+    display: grid;
+    grid-template-columns: 200px 180px 1fr 150px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s;
+  }
+
+  .product-row-header:hover { background: rgba(255,255,255,0.02); }
+  .product-row.open .product-row-header { background: rgba(255,255,255,0.025); }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .product-driver {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .product-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .product-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--synopsis-bg);
+    border: 1px solid var(--muted);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .tags-label { flex-basis: 100%; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .row-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .trend-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .trend-badge.up { background: var(--up-bg); color: var(--up); border: 1px solid var(--up-border); }
+  .trend-badge.stable-up { background: var(--stable-up-bg); color: var(--stable-up); border: 1px solid var(--stable-up-border); }
+  .trend-badge.stable { background: var(--stable-bg); color: var(--stable); border: 1px solid var(--stable-border); }
+  .trend-badge.stable-down { background: var(--stable-down-bg); color: var(--stable-down); border: 1px solid var(--stable-down-border); }
+  .trend-badge.down { background: var(--down-bg); color: var(--down); border: 1px solid var(--down-border); }
+  .trend-badge.volatile { background: var(--volatile-bg); color: var(--volatile); border: 1px solid var(--volatile-border); }
+
+  .toggle-chevron {
+    font-size: 11px;
+    color: var(--muted);
+    transition: transform 0.2s;
+    font-style: normal;
+    flex-shrink: 0;
+    transform: rotate(180deg);
+  }
+
+  .product-row:has(> .product-detail.closed) .toggle-chevron { transform: rotate(0deg); }
+
+  .product-detail {
+    display: block;
+    padding: 16px 20px 20px;
+    color: var(--detail-text);
+    font-size: 16px;
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+    background: var(--detail-bg);
+  }
+
+  .product-detail.closed { display: none; }
+  .product-detail strong { color: var(--stable-up); }
+
+  .synopsis {
+    background: var(--synopsis-bg);
+    border-left: 3px solid var(--muted);
+    border-radius: 0 4px 4px 0;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: var(--synopsis-text);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .synopsis-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+    font-style: normal;
+    display: block;
+  }
+
+  .full-detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .full-detail-head .full-detail-label { margin: 0; padding: 0; border: 0; }
+  .copy-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 5px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--muted); }
+  .copy-btn.done { color: var(--stable-up); border-color: var(--stable-up); }
+
+  .full-detail-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: block;
+  }
+
+  .full-detail-text {
+    color: var(--detail-text);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.75;
+  }
+
+
+  .product-row.trend-tariff { border-left: 3px solid var(--muted); }
+  .tariff-intro { color: var(--detail-text); font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+  .tariff-intro a { color: var(--stable-up); margin-left: 6px; white-space: nowrap; }
+  .tariff-source { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+  .tariff-list { padding: 4px 4px 8px; }
+  .tariff-entry { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 15.5px; line-height: 1.55; color: var(--detail-text); }
+  .tariff-entry { border-left: 3px solid transparent; }
+  .tariff-entry:last-child { border-bottom: none; }
+  .tariff-date { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); padding-top: 3px; }
+
+  .tariff-note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--detail-text);
+    line-height: 1.65;
+  }
+
+  .tariff-note strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--stable-up);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .disclaimer {
+    margin-top: 36px;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 800px) {
+    header, .filter-bar, main { padding-left: 16px; padding-right: 16px; }
+    header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 8px 16px; }
+    .header-left, .header-right { display: contents; }
+    .header-left h1 { grid-column: 1; grid-row: 1; font-size: 17px; letter-spacing: 0.03em; }
+    .header-left .subtitle { grid-column: 1 / -1; grid-row: 2; margin-top: 0; font-family: 'Barlow', sans-serif; font-size: 10.5px; letter-spacing: 0; line-height: 1.3; }
+    #themeToggle { grid-column: 2; grid-row: 1; }
+    #archiveSelect { grid-column: 1; grid-row: 3; justify-self: start; }
+    #viewToggle { grid-column: 2; grid-row: 3; }
+    .theme-toggle { padding: 6px 9px; font-size: 10px; }
+    select.theme-toggle { max-width: 120px; }
+    .filter-bar { padding-top: 6px; padding-bottom: 6px; }
+    .filter-chips { flex-basis: 100%; order: 3; }
+    .float-nav { right: 0; left: 0; bottom: 12px; flex-direction: row; justify-content: center; gap: 6px; padding: 0 12px; }
+    .float-nav button { padding: 10px 12px; }
+    .lbl-long { display: none; }
+    .product-row-header { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+    .product-name { overflow-wrap: anywhere; }
+    .product-driver { display: none; }
+    .product-tags { grid-column: 1 / -1; }
+    .product-row-header .row-right { grid-column: 2; grid-row: 1; }
+  }
+
+  /* ===== Trend color per row (used by Quick view cards) ===== */
+  .product-row.trend-up { --c: var(--up); }
+  .product-row.trend-stable-up { --c: var(--stable-up); }
+  .product-row.trend-stable { --c: var(--stable); }
+  .product-row.trend-stable-down { --c: var(--stable-down); }
+  .product-row.trend-down { --c: var(--down); }
+  .product-row.trend-volatile { --c: var(--volatile); }
+
+  /* ===== Trend history strip (last editions, oldest to newest) ===== */
+  .trend-hist { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; margin-top: 6px; }
+  .trend-hist .th-label { flex-basis: 100%; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .th-cell { flex: 1 1 0; max-width: 52px; min-width: 30px; display: flex; flex-direction: column; align-items: center; padding: 2px 0 3px; border-bottom: 3px solid transparent; --c: var(--muted); }
+  .th-cell .th-ar { font-size: 22px; font-weight: 800; line-height: 1.1; color: var(--c); }
+  .th-cell .th-mo { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .th-cell.now { border-bottom-color: var(--c); }
+  .th-cell.now .th-mo { color: var(--text); font-weight: 700; }
+  .th-cell.t-up { --c: var(--up); } .th-cell.t-stable-up { --c: var(--stable-up); } .th-cell.t-stable { --c: var(--stable); }
+  .th-cell.t-stable-down { --c: var(--stable-down); } .th-cell.t-down { --c: var(--down); } .th-cell.t-volatile { --c: var(--volatile); }
+
+  /* ===== Quick view: same page and order, glance-friendly cards ===== */
+  .q-arrow, .q-line, .q-actions { display: none; }
+  .fcount { margin-left: 6px; font-weight: 700; opacity: 0.85; }
+
+  body.view-quick .product-row[data-trend] { border-left-width: 8px; }
+  body.view-quick .product-row[data-trend] .product-row-header {
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    grid-template-areas: "ar nm ch" "ar ln ch" "tg tg tg" "th th th";
+    gap: 2px 12px;
+    align-items: center;
+    padding: 14px 16px;
+    min-height: 74px;
+  }
+  body.view-quick .product-row[data-trend] .q-arrow { display: block; grid-area: ar; font-size: 30px; font-weight: 800; color: var(--c); text-align: center; line-height: 1; }
+  body.view-quick .product-row[data-trend] .product-name { grid-area: nm; font-size: 23px; line-height: 1.15; }
+  body.view-quick .product-row[data-trend] .q-line { display: block; grid-area: ln; font-size: 17px; line-height: 1.35; color: var(--text); }
+  body.view-quick .product-row[data-trend] .product-driver,
+  body.view-quick .product-row[data-trend] .trend-badge { display: none; }
+  body.view-quick .product-row[data-trend] .row-right { grid-area: ch; }
+  body.view-quick .product-row[data-trend] .product-tags { grid-area: tg; margin-top: 4px; }
+  body.view-quick .product-row[data-trend] .trend-hist { grid-area: th; }
+  .q-new { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; background: var(--c); color: var(--bg); border-radius: 5px; padding: 1px 7px; margin-right: 8px; vertical-align: 1px; }
+
+  body.view-quick .product-row[data-trend] .product-detail { padding: 4px 18px 18px; }
+  body.view-quick .product-row[data-trend] .synopsis { font-size: 18px; line-height: 1.55; }
+  body.view-quick .product-row[data-trend]:not(.show-full) .full-detail-head,
+  body.view-quick .product-row[data-trend]:not(.show-full) .full-detail-text { display: none; }
+  body.view-quick .product-row[data-trend] .full-detail-head .copy-btn { display: none; }
+  body.view-quick .product-row[data-trend] .full-detail-text { font-size: 17px; line-height: 1.65; }
+  body.view-quick .product-row[data-trend] .q-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .q-actions button { flex: 1; font: inherit; font-size: 15px; border: 1px solid var(--border); background: none; color: var(--text); border-radius: 10px; padding: 12px 6px; cursor: pointer; }
+  .q-actions button.done { color: var(--stable); border-color: var(--stable); }
+
+  /* ===== Listen buttons on each text block ===== */
+  .listen-sm { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: var(--text); background: none; border: 1px solid var(--text); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+  .listen-sm.playing { background: var(--text); color: var(--bg); }
+  .listen-sm[hidden] { display: none; }
+  .syn-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .syn-head .synopsis-label { margin-bottom: 0; }
+  .fd-actions { display: flex; gap: 8px; align-items: center; }
+  .macro-listen { margin-bottom: 12px; }
+  .mini-player.no-skip #mpSkip { display: none; }
+  .mp-now.wrap { white-space: normal; line-height: 1.3; }
+
+  /* ===== Listen ===== */
+  .listen-row { margin-bottom: 14px; }
+  .listen-btn { width: 100%; font: inherit; font-size: 18px; font-weight: 700; padding: 14px; border-radius: 12px; border: 2px solid var(--text); background: var(--surface); color: var(--text); cursor: pointer; }
+  .listen-menu { display: grid; gap: 8px; margin-top: 8px; }
+  .listen-menu[hidden] { display: none; }
+  .listen-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  .listen-menu button b { font-size: 18px; }
+  .listen-menu button span { font-size: 14px; color: var(--muted); }
+  .listen-btn small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .voice-pick { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .voice-pick button { flex: 1; font: inherit; font-size: 15px; border: 1px solid var(--border); background: none; color: var(--text); border-radius: 10px; padding: 9px 6px; cursor: pointer; }
+  .voice-pick button.on { border-color: var(--text); font-weight: 700; background: var(--synopsis-bg); }
+  .product-row.speaking, .synopsis.speaking, .full-detail-text.speaking, .war-banner.speaking, .section-label.speaking { outline: 3px solid var(--text); outline-offset: 2px; }
+
+  .mini-player { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 130; background: var(--surface); border: 2px solid var(--text); border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+  .mini-player[hidden] { display: none; }
+  .mp-now { font-size: 16px; font-weight: 600; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-btns { display: flex; gap: 6px; }
+  .mp-btns button { flex: 1; font: inherit; font-size: 15px; font-weight: 600; border: 1px solid var(--border); background: none; color: var(--text); border-radius: 10px; padding: 11px 4px; cursor: pointer; }
+  @media (min-width: 801px) {
+    .mini-player { left: 16px; right: auto; width: 420px; bottom: 16px; }
+  }
+  @media (max-width: 380px) {
+    .product-name, body.view-quick .product-row[data-trend] .product-name { font-size: 20px; }
+    .product-row-header { padding-left: 14px; padding-right: 14px; }
+    .trend-badge { font-size: 10px; letter-spacing: 0.04em; padding-left: 7px; padding-right: 7px; }
+  }
+</style>
+<meta name="history-months" content="May,Jun,Jul,Aug,Sep,Oct">
+<style id="archiveStyle">#archiveSelect,.listen-row,.mini-player{display:none !important}</style></head>
+<body><div id="archiveBanner" style="background:#1f2a44;color:#fff;padding:12px 16px;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center">&#128193; Archived: <b>November 2026</b> (updated 11/5/2026). Numbers here are from that month. <a href="../../" style="color:#ffd27a;font-weight:700;white-space:nowrap">View current &rarr;</a></div>
+
+<header>
+  <div class="header-left">
+    <h1>Chemical Market Analysis</h1>
+    <div class="subtitle">Barton Solvents &nbsp;|&nbsp; Updated 11 / 05 / 2026 &nbsp;|&nbsp; For Discussion Purposes Only</div>
+  </div>
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀ Light Mode</button>
+    <select class="theme-toggle header-toggle" id="archiveSelect" aria-label="Past months" hidden><option value="">Past months</option></select>
+    <button class="theme-toggle header-toggle" id="viewToggle" onclick="toggleView()" title="Switch between the quick glance view and the full detail view">Full view</button>
+  </div>
+</header>
+
+<div class="filter-bar" id="filterBar">
+  <button class="ctrl-btn filter-toggle" id="filterToggle" onclick="toggleFilterBar()" title="Show or hide trend filters"><span class="filter-dot" id="filterDot"></span>Filter: <span id="filterCurrent">All</span> ▾</button>
+  <div class="filter-chips">
+  <span class="filter-label">Filter by trend:</span>
+  <button class="filter-btn active" data-filter="all" title="Show all products"><span class="filter-dot" style="background:var(--muted)"></span>All</button>
+  <button class="filter-btn" data-filter="up" style="--fc:var(--up)" title="Filter: Up"><span class="filter-dot" style="background:var(--up)"></span>Up</button>
+  <button class="filter-btn" data-filter="stable-up" style="--fc:var(--stable-up)" title="Filter: Stable to Up"><span class="filter-dot" style="background:var(--stable-up)"></span>Stable to Up</button>
+  <button class="filter-btn" data-filter="stable" style="--fc:var(--stable)" title="Filter: Stable"><span class="filter-dot" style="background:var(--stable)"></span>Stable</button>
+  <button class="filter-btn" data-filter="stable-down" style="--fc:var(--stable-down)" title="Filter: Stable to Down"><span class="filter-dot" style="background:var(--stable-down)"></span>Stable to Down</button>
+  <button class="filter-btn" data-filter="down" style="--fc:var(--down)" title="Filter: Down"><span class="filter-dot" style="background:var(--down)"></span>Down</button>
+  <button class="filter-btn" data-filter="volatile" style="--fc:var(--volatile)" title="Filter: Volatile"><span class="filter-dot" style="background:var(--volatile)"></span>Volatile</button>
+  </div>
+  <div class="filter-tools">
+    <button class="ctrl-btn" onclick="expandAll()">Expand All</button>
+    <button class="ctrl-btn" onclick="collapseAll()">Collapse All</button>
+  </div>
+</div>
+
+<div class="mini-player" id="miniPlayer" hidden>
+  <div class="mp-now" id="mpNow">Starting…</div>
+  <div class="mp-btns">
+    <button id="mpPause" onclick="listenPause()">⏸ Pause</button>
+    <button id="mpSkip" onclick="listenSkip()">⏭ Skip</button>
+    <button id="mpRate" onclick="listenRate()">1×</button>
+    <button onclick="listenStop()">■ Stop</button>
+  </div>
+</div>
+
+<div class="float-nav" id="floatNav">
+  <button onclick="jumpTop()" title="Jump to top">↑ Top</button>
+  <button onclick="jumpCategory(-1)" title="Previous category">← Prev<span class="lbl-long"> category</span></button>
+  <button onclick="jumpCategory(1)" title="Next category">Next<span class="lbl-long"> category</span> →</button>
+</div>
+
+<main>
+
+  <div class="listen-row" id="snapListen"></div>
+
+  <div class="section-label">Macro Context</div>
+  <div class="macro-overview" id="macroOverview">
+    <div class="macro-header" onclick="toggleMacro()">
+      <h2>October 2026 Market Overview</h2>
+      <i class="macro-chevron">▼</i>
+    </div>
+    <div class="macro-body">
+      <p>October kept the Iran war risk premium in energy markets. More strikes hit Saudi pipelines and at least one crude vessel was attacked in the Strait of Hormuz. With the US mid-term elections now over, US strikes had slowed, but participants fear hostilities could re-escalate. US and Iranian negotiators continue to explore a phased Hormuz reopening with no target dates, and crude slipped slightly to begin November while staying volatile.</p>
+      <p><strong>Firming:</strong> The propylene chain flipped to higher. Propylene settled up 1 cpp, Acetone up 1 cpp with 5-6 cpp increases announced for Nov 1, Ethylene up 1.5 cpp, and IPA and Propylene Oxide ticked up. MEK is rising globally and the main supplier raised prices 5 cpp at the end of October. Toluol &amp; Xylol rose 3-4 cpp for November (about half of what was projected), while aliphatics and aromatics are stable to up but eased in early November as energy dropped. Methanol is firm on seasonal demand, low global inventories and Asia exports.</p>
+      <p><strong>Still soft or easing:</strong> Propylene Glycols keep falling on better supply (imports hold the advantage), P-Series glycol ethers, MEA and plasticizers are soft, and E-Series EB/DB are soft despite a short-lived Ineos force majeure. Glycerin is loosening as major domestic producers return, imports climb and RV antifreeze demand has slowed. Methyl Soyate and tallow-based Oleic Acid eased, and corn futures have fallen sharply, pulling Ethanol off its highs.</p>
+      <p><strong>Watch list:</strong> Ineos lifts its force majeure on glycol ethers 11/6, so watch what Eastman and Dow do about their 10 cpp increases. MEG/DEG/TEG are mixed: Asia MEG is correcting, DEG may free up, and TEG stays constrained. Florida's citrus crop is the smallest on record (10 million boxes), with Brazil pushing for an increase. Anti-dumping duties are tightening oleic acid imports, US Customs is reportedly withholding some glycerin imports, and trucking and ocean freight costs remain high. Ethanol 2027 contract pricing is coming soon.</p>
+      <p><strong>Economy:</strong> The Fed held rates at its Oct 27-28 meeting after raising them in September. US consumer confidence improved as gasoline eased, but sentiment fell as inflation expectations rose. September new home sales fell 0.6% after August's gain, and a spike in 10-year Treasury yields continues to strain housing affordability. Demand is expected to slow further in November and December and to remain flat in 2027.</p>
+    </div>
+  </div>
+
+  <!-- PROPYLENE -->
+  <div class="section-label">
+    Propylene &amp; Derivatives
+    <div class="section-controls">
+      <button class="ctrl-btn" onclick="expandSection(this)">Expand this category</button>
+      <button class="ctrl-btn" onclick="collapseSection(this)">Collapse this category</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1¢ for Oct; supply long, propane props it up" data-prev="stable-down" data-history="up,stable-down,down,stable-down,stable-down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Propylene</div>
+        <div class="product-driver">CRUDE · PROPANE · NATURAL GAS</div>
+        <div class="product-tags">
+          <span class="product-tag">Cumene / Acetone</span><span class="product-tag">IPA</span><span class="product-tag">PG</span><span class="product-tag">Butanol</span><span class="product-tag">Butyl Acetate</span><span class="product-tag">P-Series Glycol Ethers</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>PGP contract settled up 1 cpp for October on higher crude, propane and energy costs. Supply is still long, with PDH units, crackers and refineries running strong, so buyers are purchasing as needed. Elevated propane through Q1 '27 gives prices a firmer floor, but any upside depends on demand improving enough to absorb ample production.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Polymer Grade Propylene contract price settled up 1 cpp for October. Higher crude oil and propane costs supported the increase month over month. The US propylene market remained well supplied in October with strong operating rates across PDH units, crackers and refineries maintaining a long inventory position and limiting supply-driven support for prices. Ample availability also kept buyer activity cautious with consumers largely purchasing on an as-needed basis and showing limited urgency to secure incremental spot volumes. Despite the comfortable supply backdrop, higher propane and broader energy costs introduced greater volatility into the spot market during October and increased cost pressure on production economics. This cost-side support contributed to firmer pricing conditions even as underlying supply remained ample. October propylene contract prices ultimately settled above September levels, reinforcing the impact of higher production costs on the market. Participants say persistently elevated propane prices through Q1 '27 could continue to pressure producer economics and provide underlying support to higher propylene values. However, the extent of any upward price movement will likely depend on whether demand improves sufficiently to absorb the market's ample production. In the near term, the market remains shaped by competing fundamentals, with long supply and disciplined spot buying limiting upside potential while elevated feedstock and energy costs provide a firmer floor for pricing. US gasoline supplies declined towards the end of October as lower refinery rates reduced overall market availability. Refinery utilization fell by 0.6 percentage points at the end of October to 92.8%, signaling a modest slowdown in processing activity. Despite the decline in refinery runs, gasoline production increased during this same time, while consumption moved lower. The combination of higher production and weaker demand could limit the impact of the inventory drawing on market fundamentals, keeping near-term gasoline supply conditions relatively well supported. The Federal Reserve did not raise rates at their last meeting October 27-28. US consumer confidence improves as gasoline prices ease. US September new home sales were off 0.6% following the August increase. US consumer sentiment falls as inflation expectations rise.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Edged up with propylene; flat to year-end" data-prev="stable-down" data-history="stable-up,stable-down,down,stable,stable-down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Propylene Oxide</div>
+        <div class="product-driver">PROPYLENE · NATURAL GAS</div>
+        <div class="product-tags">
+          <span class="product-tag">Propylene Glycol</span><span class="product-tag">P-Series Glycol Ethers</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>PO spot prices moved up slightly on higher propylene to end October. Talk of moving the PO formula price to a supply-and-demand basis continues, though clarity is fuzzy, and participants feel PO isn't tracking propylene as closely as it once did. Prices are expected to stay pretty flat through year-end, as even lower prices won't lift volumes in a weak, slowing market.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Propylene Oxide spot prices moved up slightly on higher propylene values to end the month of October. Talks of a change in the propylene oxide formula price toward a supply-and-demand approach continued to hover in the market, though clarity remained fuzzy. Participants feel PO is not tracking as closely to propylene as it once was. Propylene prices were increasing due to recent production issues and rising costs in upstream markets, particularly propane. Higher demand for exports to Asia support the higher propane valuations the market is seeing today. Market participants anticipate prices to be pretty flat through the rest of the year and even lower prices won't move volumes up amid weak demand and EOY slow down.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+5-6¢ announced for Nov 1; demand weak" data-prev="stable-down" data-history="up,stable-down,down,stable-down,stable-down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Acetone</div>
+        <div class="product-driver">PROPYLENE · PHENOL · BENZENE</div>
+        <div class="product-tags">
+          <span class="product-tag">Acetone</span><span class="product-tag">IPA</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Large buyer Acetone settled up 1 cpp for October, and producers announced 5-6 cpp increases for Nov 1 on volatile feedstock costs and reduced imports. The market is balanced with more spot inquiries, but demand is weak and expected to slow further in Nov-Dec. Benzene fell sharply in late October, so watch for acetone competitives.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Large buyer Acetone price settled up 1 cpp for the month of October. US Acetone is seeing signs of upward pressure going into November on volatile feedstock costs and reduced imports, but the extent of this is unclear as geopolitics will be a wild card. Producers announced price increases of 5-6 cpp for Nov 1 as a result. PGP saw a renewed uptick in price in late October due to higher energy costs. The US acetone market is balanced, although a player noted increased inquiries for spot product as separate price increases are in play. High transportation costs, especially in trucking, also continued to have an impact. Demand is weak and expected to slow further in November and December. It is currently forecasted to remain flat in 2027. Weak consumer sentiment is pointing to lower demand moving forward for housing, autos and durable products. There is a fear amongst participants that hostilities could re-escalate in the middle-east after the US mid-term elections. According to the latest ICIS crude forecast, ongoing supply disruptions and low inventories are likely to keep the crude market tight and prices elevated near term. August acetone imports surged to their highest monthly level this year with forward imports expected to shrink on lower margins and higher ocean freight. Acetone is muted with no major changes to supply and demand. A huge spike in 10-year US treasury rates threatens to further strain homebuyer affordability and dampen housing-related chemical demand. Benzene spot price ranges declined sharply in late October. Demand weakens for derivatives and octane blendstocks and November and December price ranges are near parity. All that being said, continue to watch for Acetone competitives in the market on slowing demand.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Spot slightly higher; Q4 slowdown may cap it" data-prev="down" data-history="stable-up,stable-down,down,down,down,down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">IPA / Alcohol</div>
+        <div class="product-driver">PROPYLENE</div>
+        <div class="product-tags">
+          <span class="product-tag">IPA</span><span class="product-tag">Butanol</span><span class="product-tag">Propanol</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US IPA spot prices were slightly higher in October on more buying activity and higher European and freight costs, and higher acetone feedstock could push domestic spot IPA up in November. Q4 is seasonally slow, though, so the improved volumes may not last. Oxo alcohols are seeing softer demand with ample supply, so expect competitive price activity to continue through Q4.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">US IPA domestic spot prices are slightly higher overall this month as higher buying activity was noted by market participants. However, Q4 is traditionally slower for IPA activity so these improved order volumes may not last throughout the quarter. Higher spot prices for IPA have been noted in Europe this past month. This, along with elevated freight rates, led to a month over month increase in US domestic and export spot prices. Market players noted that higher acetone feedstock costs could lead to higher domestic spot IPA values in November. Global availability remained ample month on month. Restocking demand is still low as IPA is readily available on the spot market. Additionally, restocking demand should all but cease as Q4 wears on due to traditional inventory management strategies. That being said, feedstock costs are generally higher on the month. Higher feedstock costs versus lower demand in the fourth quarter will play a balancing act amongst producers to end the year. The market continues to navigate the volatile geopolitical landscape that's playing out in the middle-east. The uncertainty continues to have some influence on global prices today. Oxo alcohols are seeing overall softer demand in Q4, sluggish US housing activity kept markets well supplied, limiting domestic consumption. Export opportunities helped absorb excess availability, as domestic demand remained subdued. Spot export prices are stable despite higher late-October feed costs with ample supply limiting upward momentum. Late-October contract settlements and unchanged US interest rates reinforced a cautious near-term outlook with supply-demand fundamentals remaining a key driver. Look for competitive price activity to continue throughout Q4 with IPA and OXO alcohols.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-down" data-trend="down" data-line="Still easing; imports hold the price edge" data-prev="down" data-history="up,stable,stable-down,down,down,down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Propylene Glycols</div>
+        <div class="product-driver">PROPYLENE · SUPPLY &amp; DEMAND</div>
+        <div class="product-tags">
+          <span class="product-tag">Propylene Glycol based HTF</span>
+        </div>
+        <div class="row-right"><span class="trend-badge down">⬇️ Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Domestic PG supply is healthy and meeting stable to soft demand, with data center fills the main driver of demand. Prices have eased for months on better supply, and producers hope they stabilize once winter temperatures arrive. Imports keep the price advantage, so expect special deals from domestic producers to end the year strong. DPG supply is improving, and Dow's HTF has no supply issues.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Domestic PG supply is healthy and meeting stable to soft demand. Data center fills continue to be the driving force of PG demand domestically. Prices have seen downward pressure the last few months on much improved supply and slower demand overall. Producers feel prices will stabilize once winter temperatures begin to arrive. That remains to be seen as we near EOY and buyers manage inventories much closer. Imports hold the advantage on price going into November and domestic producers are more likely to meet special deals to end the year strong. Industrial versus food grade prices continue to have a sizable delta, however the gap is narrowing the last few months. Supply is currently meeting slower demand. Anticipate more competitive activity on all grades as we move through Q4. DPG supply continues to improve on better PG production and prices are also coming down as a result. No supply issues with Dow's HTF, inventory is meeting demand.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="More erosion expected; producers cutting deals" data-prev="stable-down" data-history="stable-up,stable-down,stable-down,stable-down,stable-down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Glycol Ethers (P-Series)</div>
+        <div class="product-driver">PROPYLENE</div>
+        <div class="product-tags">
+          <span class="product-tag">PM</span><span class="product-tag">DPM</span><span class="product-tag">PM Acetate</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>P-Series supply is keeping up with softer demand, and further price erosion is expected through Q4 even with slightly elevated feed costs for November. Producers want to hold share, so gather competitive offers. Section 301 tariffs and rising hazmat freight challenge imports, but imports are still a big piece of US supply and carry the price advantage. Domestic partners are offering one-time deals.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">P-Series supply is keeping up with softer demand. Market participants are anticipating further price erosion moving through Q4 even on slightly elevated feed costs for November. Producers are looking to maintain share on weak demand so please gather details on competitive offers where you can. Import prices are being challenged by Section 301 tariffs from this past summer and escalating ocean freight rates with limited availability for hazardous chemicals. However, imports are still a significant piece to the overall supply in the US market and carry the price advantage. Please continue to watch for competitive activity in the market. Domestic partnerships are offering one-time deals to help narrow the gap where they can.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ETHYLENE -->
+  <div class="section-label">
+    Ethylene &amp; Derivatives
+    <div class="section-controls">
+      <button class="ctrl-btn" onclick="expandSection(this)">Expand this category</button>
+      <button class="ctrl-btn" onclick="collapseSection(this)">Collapse this category</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+1.5¢ settled; no cracker outages thru EOY" data-prev="down" data-history="stable-up,stable-down,down,down,down,down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Ethylene</div>
+        <div class="product-driver">CRUDE · NATURAL GAS · ETHANE</div>
+        <div class="product-tags">
+          <span class="product-tag">MEG</span><span class="product-tag">PEGs</span><span class="product-tag">Ethanolamines</span><span class="product-tag">Linear Alcohols</span><span class="product-tag">Polyethylene</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Ethylene contract settled up 1.5 cpp for October on higher energy costs, with light spot trading (only seven trades the last week). The market is balanced to long with no cracker maintenance expected for the rest of the year, and margins are expected to hold through EOY. Exports face closed arbitrage windows and high freight.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">US Ethylene contracted price settled up 1.5 cpp for October. US ethylene spot trading for October was light, but at higher values with elevated energy costs. There were only seven spot trades the last week of October. Upstream feedstock, Ethane saw margins take a dip in October, but still above where it's averaged over the last 6 months. Ethylene participants expect margins to stay at this level through EOY. Market fundamentals remain balanced to long with no expected maintenance at US crackers for the remainder of the year. A couple of production issues in Louisiana kept that market tight for a few days, however spot prices did not show any trades done as a result. The expectations are that Q3 numbers will see steady ethylene production and a jump in inventories compared to Q2. Operating rates are high and with little change throughout Q3. Ethylene exports will face closed arbitrage windows and continued high freight rates. Export facilities have been operating at levels above 80% utilization for most of 2026. Arbitrage windows continue to face the volatility from the energy complex and overall global trade disruptions. The market remains well supplied with no turnarounds scheduled for the remainder of the year.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Main supplier +5¢ end of Oct; demand soft" data-prev="stable-down" data-history="stable-up,stable-down,down,down,down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">MEK</div>
+        <div class="product-driver">BUTYLENE</div>
+        <div class="product-tags">
+          <span class="product-tag">MEK</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>MEK prices have risen globally over the last 30 days, pushing Barton's main supplier to raise domestic prices 5 cpp at the end of October, and one other major producer has announced an increase too. Imports are surprisingly disadvantaged versus domestic players. US demand is still soft, so watch for competitive behavior from competitors.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">MEK prices globally have risen over the last 30 days and that's pushed our main supplier to increase domestically by 5 cpp at the end of October. Supply is still meeting slow demand in the US, however, Exxon produces this material overseas and barges product over to the US. Prices went up in Europe, which influenced the move up in the US in order to keep volume arriving in North America. One other major producer has announced an increase as well. Surprisingly, imported prices have been disadvantaged compared to the domestic players. US demand continues to be soft, so watch for competitive behavior from the competition.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Ineos FM lifts 11/6; Eastman/Dow +10¢ in question" data-prev="stable-down" data-history="stable-up,stable-down,stable-down,stable-down,stable-down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Glycol Ethers (E-Series)</div>
+        <div class="product-driver">ETHYLENE · ETHYLENE OXIDE</div>
+        <div class="product-tags">
+          <span class="product-tag">EB</span><span class="product-tag">DB</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Ineos declared force majeure on its glycol ether line including EB and DB, and Eastman and Dow announced 10 cpp increases effective end of October. Ineos is lifting the FM effective 11/6, so watch what Eastman and Dow do next. Demand is soft and slowing in Q4, and Dow is still supplementing overseas contracts but hasn't yet shown supply is falling short. Watch for competitor behavior.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">There was some shake up in the market as Ineos declared force majeure on their line of Glycol Ether products including EB and DB. As a result both Eastman and Dow announced 10 cpp price increases that went into effect end of October. However, Ineos has just recently announced they are lifting the FM effective 11/6 so we will have to wait and see what Eastman and Dow plan to do about the latest increase. The demand overall for both products continues to be soft and we are well into the fourth quarter when volume begins to slow down. Dow is still supplementing their domestic production to their plant overseas, but that has yet to prove supply is falling short. As we near the end of the year, please continue to watch for competitive behavior from the competition to gain volume.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable" data-trend="stable" data-line="MEA softening, TEA loosening, DEA stable" data-prev="stable" data-history="stable-up,up,stable-down,stable-down,stable-down,stable">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Ethanolamines</div>
+        <div class="product-driver">ETHYLENE · ETHYLENE OXIDE</div>
+        <div class="product-tags">
+          <span class="product-tag">MEA</span><span class="product-tag">DEA</span><span class="product-tag">TEA</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable">➡️ Stable</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>MEA from domestic producers keeps softening on better supply and softer demand, helped by healthy summer imports, and competitive activity should continue through Q4. TEA has loosened to start November, with some producers rolling price while others cut to spark volume. DEA is stable.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">MEA prices from domestic producers continue to soften on better supply and softer demand. Import supply is also healthy from material received later in the summer, which is supporting lower prices as we move through Q4. US production continues to be healthy with all producers running unconstrained and no anticipation of growth for the remainder of 2026. Please watch for competitive activity in the market to continue in Q4 on soft demand and slower buying opportunities. TEA supply/demand balance has loosened up again to begin November. Some domestic producers are rolling price while others have lowered prices to spark some volume moves in the market. Supply is meeting soft demand. DEA balance remained stable despite lower imports resulting from the middle-east conflict.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable" data-trend="stable" data-line="MEG steady, DEG easing, TEG still tight" data-prev="stable-up" data-history="stable-up,stable-down,stable-down,stable-up,stable-up,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">MEG / DEG / TEG</div>
+        <div class="product-driver">ETHYLENE · EO · SUPPLY &amp; DEMAND</div>
+        <div class="product-tags">
+          <span class="product-tag">Antifreeze</span><span class="product-tag">Heat Transfer Fluids</span><span class="product-tag">Paint &amp; Coatings</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable">➡️ Stable</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US MEG prices held steady into November despite the Ineos force majeure, which Ineos lifts 11/6. Asia MEG has started to correct as limited parcels clear Hormuz, and China tanks are at lows but imports are due in early November. The export arbitrage is open but with lower margins. DEG may free up and domestic prices are starting to correct, but TEG stays constrained with no imports coming.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">US MEG prices have held steady going into November on the news of Ineos force majeure that was announced in the middle of October. However, now that Ineos will lift the FM on 11/6, how will that impact the market? As we move through October, Asia MEG prices have started to correct on news that some limited parcels are making it out of the Strait of Hormuz and bound for China in early November. The feedstock Ethane saw prices slightly up, but continues to be the most stable NGL showing limited exposure vs the significant volatility impacting crude oil and heavier NGL products. China shore tanks remain at historic lows for both MEG and DEG, however with slack demand increased glycol production and imports are due to arrive in early November, which will result in a slight inventory build. The arbitrage window remains open for US exports just about anywhere, however margins are lower compared to the last few months. Large volume parcels are still constrained, but domestic supply is becoming more balanced. Domestically, large volume MEG is tight, but there is seemingly enough MEG available to service truck and rail as there is a glut of production in the US Gulf and demand remains flat. DEG being a coproduct of MEG production is tighter as total output is ~10-15% of produced MEG. As noted above with potentially improved supply conditions out of the middle-east and Asia, domestic DEG availability may free up as N. American producers may no longer have to make up for production losses in other regions. Domestic prices are starting to correct as trade flows normalize and the traditional construction materials demand season comes to a close in Q4. TEG tends to track DEG and on purpose TEG production is constrained due to lack of DEG. There are no imports of TEG heading to the US anytime soon. TEG is likely to continue moving up incrementally in price until the season peak demand hits. Overall, US supply is constrained and domestic sales volume is competing with the arbitrage value. Until product is flowing through the Strait of Hormuz more reliably, domestic MEG and DEG values will see risk of prices going up.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CRUDE OIL -->
+  <div class="section-label">
+    Crude Oil &amp; Energy Derivatives
+    <div class="section-controls">
+      <button class="ctrl-btn" onclick="expandSection(this)">Expand this category</button>
+      <button class="ctrl-btn" onclick="collapseSection(this)">Collapse this category</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+
+    <div class="product-row trend-volatile" data-trend="volatile" data-line="Elevated; Hormuz talks, no target dates" data-prev="volatile" data-history="volatile,volatile,volatile,volatile,volatile,volatile">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Crude Oil</div>
+        <div class="product-driver">DOMESTIC PRODUCTION · GEOPOLITICAL · SPECULATION</div>
+        <div class="product-tags">
+          <span class="product-tag">Aliphatics</span><span class="product-tag">Aromatics</span>
+        </div>
+        <div class="row-right"><span class="trend-badge volatile">⚡️ Volatile</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Crude stayed elevated through October on more strikes on Saudi pipelines and an attack on at least one crude vessel in the Strait of Hormuz, and that risk premium should carry into November. US-Iran negotiators continue to explore a phased Hormuz reopening with no target dates. Crude slipped slightly to begin November, but expect continued volatility.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Crude prices remained elevated throughout October on more strikes targeting Saudi pipelines and at least one crude vessel was under attack in the Strait of Hormuz last month. The risk premium from October is likely to carry over in November. The US mid-term elections have slowed US strikes and now that they are over, what will lie ahead? US and Iranian negotiators continue to explore a phased reopening of the Strait of Hormuz, however no target dates have been communicated. Crude prices have fallen slightly to begin November, but expect continuous volatility as we move through the month.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Fell early Nov; Oct hikes may be erased" data-prev="stable-up" data-history="up,stable-up,down,stable-down,stable-up,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Aliphatic Solvents</div>
+        <div class="product-driver">CRUDE OIL · UNL87</div>
+        <div class="product-tags">
+          <span class="product-tag">142 Sol</span><span class="product-tag">VM&amp;P</span><span class="product-tag">Hexane</span><span class="product-tag">Heptane</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>UNL87 was elevated but stable most of October, then fell significantly to start November. Producers will delay any decision until prices settle, and will have to erase their October increases if costs stay down. Heptane and VM&amp;P index prices moved down for the first time in a few months. Supply is healthy on soft demand and producers want to keep the business.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">UNLD 87 (gasoline) prices were elevated, but stable throughout most of October. To begin November, prices have fallen significantly and producers will have to monitor for adjustments made in October. Given the volatility in the market, producers are going to delay any decision to move until prices settle. If costs continue to stay down producers will be forced to erase their October increases. Index prices for Heptane and VM&amp;P saw a move down for the first time in a few months. Producers are still eager to maintain business so please continue to watch for competitive activity in this volatile market. Supply is healthy on soft demand.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Stable; one producer cut 100/150" data-prev="stable-up" data-history="up,stable-down,down,stable-down,stable-up,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Aromatic Solvents</div>
+        <div class="product-driver">CRUDE OIL · DIESEL · JET FUEL</div>
+        <div class="product-tags">
+          <span class="product-tag">Mineral Spirits</span><span class="product-tag">D-100</span><span class="product-tag">D-150</span><span class="product-tag">Aromatic 200</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>ULSD stayed volatile through most of October, with bigger declines heading into November on potential US-Iran peace talks, though prices bounce on any diplomatic hurdle. High US diesel exports keep domestic supplies tight, but inventories are above the key 100-million-barrel threshold. Prices are stable, with one producer moving 100 and 150 down on lower motor gas values.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Ultra-Low Sulfur Diesel prices continued to see volatility throughout most of October with bigger declines heading into November on potential peace talks with Iran. Prices have since shown intraday bounces as reports of diplomatic hurdles emerged. Crude and distillate benchmarks experienced steep sell-offs in early November on optimism surrounding US-Israel-Iran diplomatic negotiations, though prices remain sensitive and quick to reverse when talks face uncertainty. High US diesel export levels and ongoing demand have kept a tight constraint on domestic supplies, however total inventories remain above the key 100-million-barrel operable threshold. Prices remain stable with one producer moving 100 and 150 prices down some on lower motor gas values. Please continue to look for competitive activity in this space. Producers do not want to lose share and are looking to end the year strong. Heavy aliphatics and aromatic solvents are in good supply and meeting soft demand.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="+3-4¢ for Nov, about half of what was expected" data-prev="stable-up" data-history="up,up,down,stable-down,stable-down,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Toluol &amp; Xylol</div>
+        <div class="product-driver">CRUDE OIL · SEASONAL GASOLINE</div>
+        <div class="product-tags">
+          <span class="product-tag">Toluol</span><span class="product-tag">Xylol</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Toluol and Xylol stayed firm for most of October on octane blending demand, then declined over the last few reporting days. Solvent-grade postings followed commercial grade lower, but prices still rose 3-4 cpp in November, about half of what was projected. Supply meets stable to soft demand, and prices should stay volatile as the US-Iran path is unclear.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Toluol and Xylol prices remained firm for most of October before declining over the last few reporting days of the month. Continued demand for octane components in gasoline blending kept premiums elevated throughout much of October. However, as commercial grade Toluol and Xylol postings continued to decline, solvent-grade postings followed suit toward the end of the month. As a result, prices did rise in November 3-4 cpp, however this is about half of where it was projected to be. Supply is meeting stable to soft demand. Look for prices to remain volatile in the midst of an unclear path forward between the US and Iran.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NATURAL GAS -->
+  <div class="section-label">
+    Natural Gas &amp; Derivatives
+    <div class="section-controls">
+      <button class="ctrl-btn" onclick="expandSection(this)">Expand this category</button>
+      <button class="ctrl-btn" onclick="collapseSection(this)">Collapse this category</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Mild Nov weather pressuring; storage above avg" data-prev="stable-up" data-history="stable-up,stable,stable,stable,stable-up,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Natural Gas</div>
+        <div class="product-driver">DOMESTIC MINING · REFINING · ENERGY USE</div>
+        <div class="product-tags">
+          <span class="product-tag">Methanol</span><span class="product-tag">Ethylene</span><span class="product-tag">Propylene</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US natural gas trended up, then fell off mid-October. Sentiment is pressured by expectations of an unusually mild November, and working gas in storage is above the 5-year average but below last year's level.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">US natural gas prices trended up before falling off the middle of October. Overall market sentiment remains pressured down due to expectations of an unusually mild November temperatures. Working gas in storage continues to sit above the 5-year average, but below last year's level.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Firm on seasonal demand, low global stocks" data-prev="stable-up" data-history="stable-up,stable-down,stable-down,stable-down,stable,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Methanol</div>
+        <div class="product-driver">NATURAL GAS · CRUDE</div>
+        <div class="product-tags">
+          <span class="product-tag">Bio-Diesel</span><span class="product-tag">Washer Fluid</span><span class="product-tag">Energy</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>US methanol rose slightly in October on cooler weather and seasonal demand, but contract prices from the two main players rolled into November. Prompt trading is quiet, though seasonal and Asia export demand and low global inventories keep a floor under prices. High energy costs on renewed Middle East tension set the stage for another potential run-up.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">US Methanol prices increased slightly in October as cooler weather brought some additional seasonal demand. However, contracted prices from the two main players rolled month over month into November. Prompt trading activity has been quiet going into the new month. Seasonal demand and export opportunities to Asia have helped keep pricing firm. Global inventories are low and minimal Iranian arrivals are keeping a floor on global prices. Energy costs also remain high on renewed middle east tension setting the stage for another potential run up on Methanol. USGC production has been steady over the last 45 days with no major disruptions.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MISC -->
+  <div class="section-label">
+    Miscellaneous &amp; Specialty
+    <div class="section-controls">
+      <button class="ctrl-btn" onclick="expandSection(this)">Expand this category</button>
+      <button class="ctrl-btn" onclick="collapseSection(this)">Collapse this category</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+
+    <div class="product-row trend-stable-up" data-trend="stable-up" data-line="Steady; Florida crop smallest on record" data-prev="stable-up" data-history="stable-up,stable-up,stable-up,stable-up,stable-up,stable-up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">D-Limonene</div>
+        <div class="product-driver">CITRUS HARVEST · WEATHER</div>
+        <div class="product-tags">
+          <span class="product-tag">Citrus Blends</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-up">↗️ Stable to Up</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>D-Limonene is steady. Brazil stays bullish and says it's sold out, but participants are discounting supply constraints as the US market looks balanced. Florida starts production soon, but its 10-million-box crop is the smallest in history on citrus greening, and some producers are withdrawing. Brazil's push for an increase is unlikely to stick on soft demand and the tariff.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">D-Limonene prices remain steady. Brazil continues to be bullish on pricing and stating they are sold out. Participants are leaning towards discounting supply constraints as the market appears to be balanced in the US. Florida will start production soon, but the crop size is only 10 million boxes, which is the smallest in their history. Crops have shrunk due to citrus "Greening" disease and some producers are electing to withdraw completely from this market. Brazil is still pushing for a price increase, but with demand being soft from large buyers and the ongoing tariff, the chances of an increase sticking is slim to none.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Mostly rolled; TOTM lower" data-prev="stable-down" data-history="stable-up,stable-up,stable-up,stable-down,stable-down,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Plasticizers</div>
+        <div class="product-driver">2-EH · TMA</div>
+        <div class="product-tags">
+          <span class="product-tag">168 Plasticizer (DOTP)</span><span class="product-tag">DINP</span><span class="product-tag">DIDP</span><span class="product-tag">TOTM</span><span class="product-tag">TEG-EH</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Plasticizer prices are relatively stable going into November, with supply meeting slow demand and no operational issues. Most domestic producers rolled prices and a few came down, including TOTM from one major producer. Wire and cable demand from data-center buildouts stays strong while construction and consumer PVC demand is muted.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">General plasticizer prices are relatively stable going into November. Supply is meeting slow demand with no operational issues to speak of. Most domestic producers rolled prices month over month with a few product prices coming down again for the month. TOTM did see lower prices from one major producer, which says supply is healthy and ready to move volume. Imports continue to see challenges from high logistical costs. Construction and consumer flexible PVC demand remains muted, but wire and cable applications find strong support from data-center infrastructure investments. Small improvements are seen in DOTP demand by flooring producers due to lower levels of imported finished goods. Imports will remain a gamble until supply chain disruptions overseas become more predictable. Supply is meeting sluggish demand.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable" data-trend="stable" data-line="Corn down sharply; 2027 contracts coming" data-prev="stable" data-history="stable,stable,stable,stable,stable,stable">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Ethanol</div>
+        <div class="product-driver">PURE · SDA ALCOHOL</div>
+        <div class="product-tags">
+          <span class="product-tag">SDA</span><span class="product-tag">Gov't Form</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable">➡️ Stable</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Corn futures have fallen sharply since September and the ethanol spot market has come off its highs. The USDA November report should confirm crop size and could raise the export forecast. Barton will be looking at 2027 contract prices soon, hoping to catch corn on the low side. Higher fuel-grade returns could tighten industrial supply.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Corn futures have fallen sharply since September and the Ethanol market has come off its highs for the spot market. October's larger USDA crop estimate shows this year's harvest is now 74% complete. In the next couple of weeks the USDA November report will come out with information confirming the size of the crop and may raise the export forecast after strong sales to Mexico and South Korea. Analysts expect corn to stay under pressure until demand improves. The 2027 contracts generally move with the nearby market, so a lower crop estimate or weaker demand would carry through to 2027 prices and vice versa. Barton will be looking at 2027 contract prices in the near future with the hopes of catching corn on the low side. More to come... It is possible that higher returns on fuel-grade ethanol may lead plants to prioritize denatured/fuel-spec product over industrial grades when capacity is tight. This could tighten industrial supply or support firmer pricing for non-fuel volumes, depending on demand. Factors influencing the ethanol price for 2027 will be feedstock costs (corn), energy costs (nat gas/electricity), crude/gasoline, policy &amp; mandates, export demand and market sentiment and oversupply risks. Factors influencing supply are feedstock availability, production capacity, tech advancements, logistical constraints, trade dynamics, competing uses and environmental regulations. The ethanol market in 2026 so far is steady growth with price influenced by stable or slightly lower feedstock costs, fluctuating energy prices and strong policy-driven demand. Supply will be supported by robust production capacity and tech advancements, but may face constraints from weather, logistics and competing feedstock use. The market outlook remains positive with biofuels and sustainability initiatives driving expansion.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Loosening as producers return; RV demand done" data-prev="up" data-history="stable-up,up,stable-up,stable-up,up,up">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Glycerin</div>
+        <div class="product-driver">BIO-DIESEL · METHANOL</div>
+        <div class="product-tags">
+          <span class="product-tag">Veg Glycerin</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Refined glycerin is loosening as a couple of major domestic producers are back online and imports are climbing with shorter lead times. RV antifreeze demand has slowed since producers met their winter campaign volumes, so prices are off their highs from a month ago. Watch reports of US Customs withholding some imports over labor-law disputes, though no official details exist.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Refined glycerin supply is starting to loosen up as a couple of major domestic producers are back online. Import numbers are also climbing up with shorter lead-times, although not to historical levels. Demand from RV antifreeze producers has slowed way down as they've met their campaign volumes for the upcoming winter season. That being said, refined glycerin is more available and prices have come off their highs from a month ago. There are reports of the US Customs and Border Patrol withholding imported material over disputes of repeated issues with labor laws. This could impact the import market to some capacity, but no official details are available at this time. As a reminder, US producers of refined glycerin are only 20% of the domestic market, whereas imports make up 80% of US usage. As for crude glycerin, Biodiesel producers are running strong to meet new RVO requirements in 2026 and 2027. The EPA also reallocated RVO volume from 2025 to 2026 putting additional pressure on biofuels producers. Plants typically slow down in the cooler months due to inefficiencies, but that may not be the case this year with higher volume requirements. Supply is growing and meeting stable demand.</div>
+      </div>
+    </div>
+
+    <div class="product-row trend-stable-down" data-trend="stable-down" data-line="Soyate slightly lower; tallow oleic down" data-prev="stable-down" data-history="stable-up,up,stable-up,stable-down,stable,stable-down">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Methyl Soyate / Sorbitol / Oleic Acid</div>
+        <div class="product-driver">SOYBEANS · SUGAR ALCOHOL · TALLOW</div>
+        <div class="product-tags">
+          <span class="product-tag">Methyl Soyate</span><span class="product-tag">Sorbitol</span><span class="product-tag">Oleic Acid</span>
+        </div>
+        <div class="row-right"><span class="trend-badge stable-down">↘️ Stable to Down</span><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="synopsis"><span class="synopsis-label">📋 Bottom Line</span>Methyl Soyate eased slightly to start November: supply is snug on strong biofuels demand, but inventories are meeting softer demand. Sorbitol supply is healthy with stable contracts. Tallow-based Oleic Acid fell on soft tallow demand, while overall oleic supply is expected to tighten on slowing imports and anti-dumping duties, leaving veg-based oleic temporarily disadvantaged versus tallow.</div>
+        <div class="full-detail-head"><span class="full-detail-label">Full Detail</span><button class="copy-btn" onclick="copyRow(this)" title="Copy header, related products and full detail">⧉ Copy</button></div>
+        <div class="full-detail-text">Methyl Soyate prices have come down slightly to begin November. Supply is snug as the biofuels market is seeing strong demand the last 30-45 days, however inventories are meeting softer demand. Biofuels producers are expected to remain strong through EOY. Soybean oil is the primary feedstock for MS. Domestic Sorbitol supply is healthy and contracted pricing is stable. Imported prices are stalled due to supply chain disruptions over the past few months, but domestic supply is capable of meeting demand. Tallow demand has been soft so Oleic Acid based on tallow has seen a healthy decrease for November. However, producers are predicting tallow demand will stay steady for the rest of 2026. Overall Oleic Acid supply is expected to be tight in the market due to imported oleic slowing down. Anti-dumping duties have been implemented on some importers causing supply to see tightness. As a result, some players predict this tightness to impact availability in the spot market, but that remains to be seen on slower demand. Prices for veg-based oleic acid are now disadvantaged over tallow-based. Participants feel this is a temporary price inversion and look for veg glycerin sources to be in better position by the new year. Supply is meeting softer demand moving into Q4.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">Additional Notes</div>
+  <div class="war-banner" style="margin-bottom:8px;">
+    <h2>⚠ War with Iran — Hormuz Reopening Talks Continue With No Target Dates</h2>
+    <p>The war in the middle-east remains volatile. US and Iranian negotiators continue to explore a phased reopening of the Strait of Hormuz, but no target dates have been communicated. Strikes targeting Saudi pipelines and an attack on at least one crude vessel in the Strait kept crude elevated through October. US strikes slowed ahead of the US mid-term elections, and now that they are over, participants are watching for any re-escalation. The Strait and the Red Sea are still considered security choke points, driving freight costs and import delays. The global markets are fluid and can quickly change from one conversation or meeting to another. Please continue to monitor your accounts for competitive activity where needed and communicate with your managers what you are seeing. This information is critical as we discuss market challenges with our channel partners.</p>
+  </div>
+
+  <!-- TARIFFS -->
+  <div class="section-label">
+    Tariff Timeline
+    <div class="section-controls">
+      <button class="ctrl-btn" onclick="expandSection(this)">Expand this category</button>
+      <button class="ctrl-btn" onclick="collapseSection(this)">Collapse this category</button>
+    </div>
+  </div>
+  <div class="tariff-intro">
+    US tariff announcements, January – October 2026 (as of 11/5/26).
+    <a href="US_Tariffs_Timeline_as_of_11.5.26.pdf" target="_blank" rel="noopener nofollow">Download full timeline with 2025 history (PDF)</a>
+    <div class="tariff-source">Source: ICIS Editorial (updated October 2026). Internal use only.</div>
+  </div>
+  <div class="table-wrap">
+
+    <div class="product-row trend-tariff open">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Oct 2026</div>
+        <div class="product-driver">1 UPDATE</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">30th</span><span class="tariff-text">US imposes 50% tariffs on Canadian PET under Section 338.</span></div></div>
+      </div>
+    </div>
+
+    <div class="product-row trend-tariff open">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Sep 2026</div>
+        <div class="product-driver">4 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">8th</span><span class="tariff-text">Canada imposes retaliatory tariffs on US imports.</span></div><div class="tariff-entry"><span class="tariff-date">15st</span><span class="tariff-text">US to add and remove some Canadian impots from Section 338 tariffs.</span></div><div class="tariff-entry"><span class="tariff-date">27th</span><span class="tariff-text">US, China announce deal to lower tariffs on $60 billion worth of trade. Few chems were covered outside of oleos</span></div><div class="tariff-entry"><span class="tariff-date">29th</span><span class="tariff-text">US to ban some Canadian imports.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff open">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Aug 2026</div>
+        <div class="product-driver">4 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">6th</span><span class="tariff-text">US proposes 50% tariffs on imports of filled steel containers of propylene, oxygen or propane.</span></div><div class="tariff-entry"><span class="tariff-date">6th</span><span class="tariff-text">US announces it will impose 15% tariffs and minimum import prices on polysilicon ingots and derivatives, effective 4 December 2026.</span></div><div class="tariff-entry"><span class="tariff-date">22nd</span><span class="tariff-text">US imposes 50% tariffs on certain Canadian imports under Section 338.</span></div><div class="tariff-entry"><span class="tariff-date">25th</span><span class="tariff-text">Canada proposes retaliatory tariffs of 15%, 25% and 50% on certain US imports.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Jul 2026</div>
+        <div class="product-driver">5 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">20th</span><span class="tariff-text">US proposes 50% tariffs on Canadian imports of dairy products, alcoholic beverages, oleochemicals, surfactants and a wide variety of products.</span></div><div class="tariff-entry"><span class="tariff-date">21st</span><span class="tariff-text">US, Jordan sign trade deal</span></div><div class="tariff-entry"><span class="tariff-date">22nd</span><span class="tariff-text">US imposes 25% tariffs on Brazilian imports.</span></div><div class="tariff-entry"><span class="tariff-date">24th</span><span class="tariff-text">US imposes tariffs of 10% and 12.5% on 60 trading partners under Section 301.</span></div><div class="tariff-entry"><span class="tariff-date">24th</span><span class="tariff-text">Expiration of 10% tariffs imposed under Section 122.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Jun 2026</div>
+        <div class="product-driver">3 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">1st</span><span class="tariff-text">US proposes 25% tariffs on imports from Brazil under Section 301.</span></div><div class="tariff-entry"><span class="tariff-date">2nd</span><span class="tariff-text">US proposes two-tiered tariff structure of 10% and 12.5% on imports from the EU and 59 countries.</span></div><div class="tariff-entry"><span class="tariff-date">16th</span><span class="tariff-text">European Parliament approved legislation to implement the trade deal the EU signed with the US in 2025.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">May 2026</div>
+        <div class="product-driver">4 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">7th</span><span class="tariff-text">US Court of International Trade rules against US Section 122 tariffs.</span></div><div class="tariff-entry"><span class="tariff-date">8th</span><span class="tariff-text">US files appeal.</span></div><div class="tariff-entry"><span class="tariff-date">13th</span><span class="tariff-text">Appeals court grants stay, which allows the US to continue collecting the Section 122 tariffs.</span></div><div class="tariff-entry"><span class="tariff-date">29th</span><span class="tariff-text">US starts third Section 301 investigation into Vietnamese trade practices.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Apr 2026</div>
+        <div class="product-driver">1 UPDATE</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">2nd</span><span class="tariff-text">The US imposes 100% tariffs on certain patented pharmaceuticals and related APIs with many exceptions.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Mar 2026</div>
+        <div class="product-driver">4 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">11th</span><span class="tariff-text">US starts Section 301 probes into 15 economies</span></div><div class="tariff-entry"><span class="tariff-date">12th</span><span class="tariff-text">US starts Section 301 probes into 60 economies</span></div><div class="tariff-entry"><span class="tariff-date">13th</span><span class="tariff-text">US signs trade deal with Ecuador</span></div><div class="tariff-entry"><span class="tariff-date">27th</span><span class="tariff-text">China's Ministry of Commerce announced it had started two investigations into US trade practices.</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Feb 2026</div>
+        <div class="product-driver">7 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">2nd</span><span class="tariff-text">US strikes deal with India, to lower tariffs to 18%, India to stop buying Russian oil</span></div><div class="tariff-entry"><span class="tariff-date">6th</span><span class="tariff-text">US signs trade deal with Argentina</span></div><div class="tariff-entry"><span class="tariff-date">9th</span><span class="tariff-text">US signs trade deal with Bangladesh</span></div><div class="tariff-entry"><span class="tariff-date">19th</span><span class="tariff-text">US signs trade deal with Indonesia</span></div><div class="tariff-entry"><span class="tariff-date">20th</span><span class="tariff-text">US Supreme Court strikes down IEEPA tariffs. US announces universal 10% tariffs under Section 122</span></div><div class="tariff-entry"><span class="tariff-date">21st</span><span class="tariff-text">US announces Section 122 tariffs will be raised to 15%</span></div><div class="tariff-entry"><span class="tariff-date">24th</span><span class="tariff-text">US Section 122 universal tariffs of 10% go into effect</span></div></div>
+      </div>
+    </div>
+    <div class="product-row trend-tariff">
+      <div class="product-row-header" onclick="toggleRow(this.parentElement)">
+        <div class="product-name">Jan 2026</div>
+        <div class="product-driver">7 UPDATES</div>
+        <div class="product-tags"></div>
+        <div class="row-right"><i class="toggle-chevron">▼</i></div>
+      </div>
+      <div class="product-detail closed">
+        <div class="tariff-list"><div class="tariff-entry"><span class="tariff-date">12th</span><span class="tariff-text">US threatens 25% tariffs on any country doing business with Iran</span></div><div class="tariff-entry"><span class="tariff-date">15th</span><span class="tariff-text">US lowers Taiwan tariff to 15% from 20% under trade agreement.</span></div><div class="tariff-entry"><span class="tariff-date">17th</span><span class="tariff-text">US threatens 10% tariffs from February on 8 European nations over Greenland, rising to 25% on 1 June</span></div><div class="tariff-entry"><span class="tariff-date">21st</span><span class="tariff-text">US takes 'Greenland tariffs' off the table</span></div><div class="tariff-entry"><span class="tariff-date">24th</span><span class="tariff-text">US threatens Canada with 100% tariffs on China deal</span></div><div class="tariff-entry"><span class="tariff-date">26th</span><span class="tariff-text">US threatens 25% tariffs on South Korea</span></div><div class="tariff-entry"><span class="tariff-date">29th</span><span class="tariff-text">US signs trade agreement with El Salvador. Imposes 10% tariffs on most imports.</span></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="disclaimer">
+    DISCLAIMER: The content provided in this document is for discussion purposes only. Barton Solvents does not guarantee the validity or accuracy of the information and is not liable for any decisions made based on the content shared.
+  </div>
+
+</main>
+
+<script>
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    document.getElementById('themeToggle').textContent = isLight ? '☾ Dark Mode' : '☀ Light Mode';
+    try { localStorage.setItem('barsol-theme', isLight ? 'light' : 'dark'); } catch(e) {}
+  }
+
+  (function() {
+    try {
+      const savedTheme = localStorage.getItem('barsol-theme');
+      if (savedTheme === 'light' || (savedTheme === null && window.matchMedia('(max-width: 800px)').matches)) {
+        document.body.classList.add('light');
+        document.getElementById('themeToggle').textContent = '☾ Dark Mode';
+      }
+    } catch(e) {}
+  })();
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+  const isMobile = () => window.matchMedia('(max-width: 800px)').matches;
+
+  function setFilterMin(min) {
+    document.getElementById('filterBar').classList.toggle('min', min);
+    positionFilterBar();
+  }
+  function toggleFilterBar() {
+    const min = !document.getElementById('filterBar').classList.contains('min');
+    setFilterMin(min);
+    store('barsol-filter-min', min ? '1' : '0');
+  }
+
+  function expandAll() {
+    document.getElementById('macroOverview').classList.remove('collapsed');
+    document.querySelectorAll('.product-row:not(.hidden)').forEach(row => {
+      row.classList.add('open');
+      row.querySelector('.product-detail').classList.remove('closed');
+    });
+  }
+  function collapseAll() {
+    document.getElementById('macroOverview').classList.add('collapsed');
+    document.querySelectorAll('.product-row').forEach(row => {
+      row.classList.remove('open');
+      row.querySelector('.product-detail').classList.add('closed');
+    });
+  }
+
+  // Floating navigation
+  function stickyOffset() {
+    const bar = document.getElementById('filterBar');
+    const el = bar.offsetParent ? bar : document.querySelector('header');
+    return el.getBoundingClientRect().bottom + 4;
+  }
+  function jumpTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function jumpCategory(dir) {
+    const labels = Array.from(document.querySelectorAll('.section-label')).filter(l => l.offsetParent);
+    const off = stickyOffset();
+    let target = null;
+    if (dir > 0) {
+      target = labels.find(l => l.getBoundingClientRect().top > off + 8);
+    } else {
+      target = labels.slice().reverse().find(l => l.getBoundingClientRect().top < off - 8);
+    }
+    if (!target) { if (dir > 0) return; return jumpTop(); }
+    const y = target.getBoundingClientRect().top + window.pageYOffset - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function updateFloatNav() {
+    const on = window.pageYOffset > 120;
+    document.getElementById('floatNav').classList.toggle('show', on);
+    document.body.classList.toggle('nav-visible', on);
+  }
+  window.addEventListener('scroll', updateFloatNav, { passive: true });
+  window.addEventListener('load', updateFloatNav);
+
+  function copyRow(btn) { copyFromRow(btn.closest('.product-row'), btn); }
+
+  function copyFromRow(row, btn) {
+    const name = row.querySelector('.product-name').textContent.trim();
+    const tags = Array.from(row.querySelectorAll('.product-tag')).map(t => t.textContent.trim()).join(', ');
+    const detail = row.querySelector('.full-detail-text').textContent.trim();
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const text = name + '\n' + (tags ? 'Related products: ' + tags + '\n' : '') + '\n' + detail;
+    const htmlText = '<p><strong>' + esc(name) + '</strong></p>' +
+      (tags ? '<p><strong>Related products: ' + esc(tags) + '</strong></p>' : '') +
+      '<p>' + esc(detail) + '</p>';
+    const done = () => {
+      const orig = btn.dataset.label || '⧉ Copy';
+      btn.textContent = '✓ Copied'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1500);
+    };
+    // Fallback that also carries rich text: intercept the copy event.
+    const fallback = () => {
+      const onCopy = e => {
+        e.clipboardData.setData('text/html', htmlText);
+        e.clipboardData.setData('text/plain', text);
+        e.preventDefault();
+      };
+      document.addEventListener('copy', onCopy);
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      document.removeEventListener('copy', onCopy);
+      if (ok) done(); else btn.textContent = 'Copy failed';
+    };
+    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([htmlText], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' })
+      })]).then(done, fallback);
+    } else { fallback(); }
+  }
+
+
+  // ===== View mode: Quick and Full are the same page, same order. Only the card style differs. =====
+  function setView(v) {
+    document.body.classList.toggle('view-quick', v === 'quick');
+    document.body.classList.toggle('view-full', v === 'full');
+    document.getElementById('viewToggle').textContent = v === 'quick' ? 'Full view' : 'Quick view';
+    positionFilterBar();
+    updateFloatNav();
+  }
+  function toggleView() {
+    const v = document.body.classList.contains('view-quick') ? 'full' : 'quick';
+    setView(v);
+    store('barsol-view', v);
+  }
+
+  const TREND_SAY = { 'up': 'Up', 'stable-up': 'Stable to up', 'stable': 'Stable', 'stable-down': 'Stable to down', 'down': 'Down', 'volatile': 'Volatile' };
+  // Emoji arrows (explicit emoji presentation so every phone draws the same arrow tiles).
+  const Q_ARROW = { 'up': '\u2b06\ufe0f', 'stable-up': '\u2197\ufe0f', 'stable': '\u27a1\ufe0f', 'stable-down': '\u2198\ufe0f', 'down': '\u2b07\ufe0f', 'volatile': '\u26a1\ufe0f' };
+  const arrowHTML = t => Q_ARROW[t] || '·';
+  const productRows = () => Array.from(document.querySelectorAll('.product-row[data-trend]'));
+  const rowName = row => row.querySelector('.product-name').textContent.trim();
+  const T_NAME = { 'up': 'Up', 'stable-up': 'Stable to Up', 'stable': 'Stable', 'stable-down': 'Stable to Down', 'down': 'Down', 'volatile': 'Volatile', '?': 'n/a' };
+  function currentMonthLabel() {
+    const m = document.querySelector('.subtitle').textContent.match(/Updated\s+(\d+)\s*\//);
+    return m ? MONTHS[+m[1] - 1].slice(0, 3) : 'Now';
+  }
+  function buildHistory(row) {
+    const meta = document.querySelector('meta[name="history-months"]');
+    if (!meta || !row.dataset.history) return null;
+    const months = meta.content.split(',');
+    const past = row.dataset.history.split(',');
+    const cells = past.map((t, i) => [months[i] || '', t, false]).concat([[currentMonthLabel(), row.dataset.trend, true]]);
+    const box = document.createElement('div');
+    box.className = 'trend-hist';
+    box.setAttribute('aria-label', 'Trend history: ' + cells.map(c => c[0] + ' ' + T_NAME[c[1]]).join(', '));
+    box.innerHTML = '<span class="th-label">Trend history</span>' + cells.map(([mo, t, now]) =>
+      '<div class="th-cell t-' + t + (now ? ' now' : '') + '" title="' + mo + ': ' + T_NAME[t] + '"><span class="th-ar">' + arrowHTML(t) + '</span><span class="th-mo">' + mo + '</span></div>').join('');
+    return box;
+  }
+
+  function decorateRows() {
+    productRows().forEach(row => {
+      const hist = buildHistory(row);
+      if (hist) row.querySelector('.product-row-header').appendChild(hist);
+      const hd = row.querySelector('.product-row-header');
+      const tagBox = row.querySelector('.product-tags');
+      if (tagBox) {
+        const tl = document.createElement('span'); tl.className = 'tags-label'; tl.textContent = 'Affected products';
+        tagBox.insertBefore(tl, tagBox.firstChild);
+      }
+      const ar = document.createElement('span');
+      ar.className = 'q-arrow'; ar.innerHTML = arrowHTML(row.dataset.trend);
+      hd.insertBefore(ar, hd.firstChild);
+
+      const ln = document.createElement('div');
+      ln.className = 'q-line';
+      if (row.dataset.prev && row.dataset.prev !== row.dataset.trend) {
+        const tag = document.createElement('span'); tag.className = 'q-new'; tag.textContent = 'NEW TREND'; ln.appendChild(tag);
+      }
+      ln.appendChild(document.createTextNode(row.dataset.line || ''));
+      hd.insertBefore(ln, row.querySelector('.product-name').nextSibling);
+
+      const act = document.createElement('div');
+      act.className = 'q-actions';
+      act.innerHTML = '<button type="button" data-a="full">Full detail ▾</button><button type="button" data-a="copy" data-label="⧉ Copy">⧉ Copy</button>';
+      act.querySelector('[data-a="full"]').onclick = () => setShowFull(row, !row.classList.contains('show-full'));
+      act.querySelector('[data-a="copy"]').onclick = function () { copyFromRow(row, this); };
+      row.querySelector('.synopsis').insertAdjacentElement('afterend', act);
+
+      // Listen buttons sit on each block's own heading line, so you see them before you start reading
+      const syn = row.querySelector('.synopsis');
+      const synLabel = syn.querySelector('.synopsis-label');
+      const synHead = document.createElement('div');
+      synHead.className = 'syn-head';
+      syn.insertBefore(synHead, synLabel);
+      synHead.appendChild(synLabel);
+      synHead.appendChild(makeListenBtn('bl', rowName(row), 'Listen to the Bottom Line'));
+      const fdHead = row.querySelector('.full-detail-head');
+      const copyBtn = fdHead.querySelector('.copy-btn');
+      const fdActions = document.createElement('span');
+      fdActions.className = 'fd-actions';
+      fdHead.appendChild(fdActions);
+      fdActions.appendChild(makeListenBtn('fd', rowName(row), 'Listen to the Full Detail'));
+      fdActions.appendChild(copyBtn);
+    });
+  }
+  function initFilterCounts() {
+    const rows = productRows();
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      const f = btn.dataset.filter;
+      const n = f === 'all' ? rows.length : rows.filter(r => r.dataset.trend === f).length;
+      const c = document.createElement('span'); c.className = 'fcount'; c.textContent = n; btn.appendChild(c);
+    });
+  }
+  function setShowFull(row, on) {              // Quick view: show or hide a card's Full Detail text
+    row.classList.toggle('show-full', on);
+    const btn = row.querySelector('.q-actions [data-a="full"]');
+    if (btn) btn.textContent = on ? 'Hide detail ▴' : 'Full detail ▾';
+  }
+  function collapseProductRows() {
+    productRows().forEach(row => { row.classList.remove('open'); row.querySelector('.product-detail').classList.add('closed'); });
+  }
+
+  // ===== Listen =====
+  // Every section has its own small audio file (natural voice) that plays from its first word to its final period
+  // and stops by itself. If the audio files can't be loaded, the phone's built-in voice reads the same text instead.
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const AUD = { list: null, el: new Audio(), manifest: null, ready: false, active: false, kind: null, marks: null, cur: null, rate: 1, rates: [1, 1.25, 1.5] };
+  const CUR = { id: null };           // which section is playing right now, e.g. 'bl:Acetone', 'fd:Acetone', 'overview:', 'list:brief'
+  AUD.el.preload = 'none';
+  const ttsOK = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  const canListen = () => AUD.ready || ttsOK();
+
+  function audioLoad() {
+    AUD.ready = false;
+    return fetch('audio/manifest.json', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('no audio'); return r.json(); })
+      .then(m => { AUD.manifest = m; AUD.ready = true; })
+      .catch(() => { AUD.ready = false; })
+      .then(() => { buildListenUI(); refreshListenButtons(); });
+  }
+  const clipURL = file => 'audio/' + file + '?v=' + encodeURIComponent(AUD.manifest.generated);
+  function clipFor(kind, name) {
+    const m = AUD.manifest;
+    if (!m) return null;
+    if (kind === 'overview') return m.overview || null;
+    if (kind === 'list') return (m.lists && m.lists[name]) || null;
+    return (m[kind] && m[kind][name]) || null;
+  }
+
+  // ---- the Listen buttons
+  function makeListenBtn(kind, name, title, label) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'listen-sm'; b.title = title;
+    b.dataset.id = kind + ':' + name; b.dataset.label = label || '🔊 Listen';
+    b.textContent = b.dataset.label;
+    b.onclick = e => { e.stopPropagation(); listenSection(kind, name); };
+    return b;
+  }
+  function refreshListenButtons() {
+    const on = canListen();
+    const live = AUD.active || L.on;
+    document.querySelectorAll('.listen-sm').forEach(b => {
+      b.hidden = !on;
+      const playing = live && CUR.id === b.dataset.id;
+      b.classList.toggle('playing', playing);
+      b.textContent = playing ? '■ Stop' : b.dataset.label;
+    });
+    const top = document.getElementById('listenBtn');
+    if (top) top.firstChild.textContent = (live && /^list:/.test(CUR.id || '')) ? '■ Stop' : '🔊 Listen to the briefing ▾';
+    const menu = document.getElementById('listenMenu');
+    if (menu && live) menu.hidden = true;
+  }
+  const LIST_OPTS = [
+    ['brief', 'Brief', 'Product, trend and the one-line takeaway', 2],
+    ['medium', 'Medium', 'Product, trend and the Bottom Line', 8],
+    ['full', 'Full', 'Product, trend and the full detail', 26]
+  ];
+  const LIST_NAME = { brief: 'Brief briefing', medium: 'Medium briefing', full: 'Full briefing' };
+  function listMinutes(kind, guess) {
+    const l = AUD.ready && AUD.manifest.lists && AUD.manifest.lists[kind];
+    const m = l ? l.duration / 60 : guess;
+    return m < 1.5 ? 'about 1 min' : 'about ' + Math.round(m) + ' min';
+  }
+  function buildListenUI() {
+    const host = document.getElementById('snapListen');
+    if (!canListen()) { host.innerHTML = ''; return; }
+    const note = AUD.ready ? 'Brief, Medium or Full · plays like a podcast, with lock-screen and car controls' : 'Brief, Medium or Full · uses your phone\'s built-in voice';
+    host.innerHTML = '<button type="button" class="listen-btn" id="listenBtn">🔊 Listen to the briefing ▾<small>' + note + '</small></button>' +
+      '<div class="listen-menu" id="listenMenu" hidden>' + LIST_OPTS.map(o =>
+        '<button type="button" data-k="' + o[0] + '"><b>' + o[1] + '</b><span>' + o[2] + ' · ' + listMinutes(o[0], o[3]) + '</span></button>').join('') + '</div>';
+    document.getElementById('listenBtn').onclick = () => {
+      if ((AUD.active || L.on) && /^list:/.test(CUR.id || '')) return listenStop();
+      const m = document.getElementById('listenMenu'); m.hidden = !m.hidden;
+    };
+    host.querySelectorAll('#listenMenu button').forEach(b => b.onclick = () => { document.getElementById('listenMenu').hidden = true; listenList(b.dataset.k); });
+    refreshListenButtons();
+  }
+  function decorateMacro() {
+    const body = document.querySelector('.macro-body');
+    const wrap = document.createElement('div');
+    wrap.className = 'macro-listen';
+    wrap.appendChild(makeListenBtn('overview', '', 'Listen to the market overview', '🔊 Listen to the market overview'));
+    body.insertBefore(wrap, body.firstChild);
+  }
+
+  // ---- what each button reads and highlights
+  function sectionTarget(kind, name) {
+    if (kind === 'overview') return document.getElementById('macroOverview');
+    return productRows().find(r => rowName(r) === name) || null;
+  }
+  function sectionLabel(kind, name) {
+    return kind === 'bl' ? name + ': Bottom Line' : kind === 'fd' ? name + ': Full Detail' : 'Market Overview';
+  }
+  function bottomLineText(row) {
+    const c = row.querySelector('.synopsis').cloneNode(true);
+    const h = c.querySelector('.syn-head'); if (h) h.remove();
+    return c.textContent.trim();
+  }
+  function sectionText(kind, name) {            // used only by the phone-voice fallback
+    if (kind === 'overview') {
+      const m = document.getElementById('macroOverview');
+      return m.querySelector('h2').textContent.trim() + '. ' + Array.from(m.querySelectorAll('.macro-body p')).map(p => p.textContent.trim()).join(' ');
+    }
+    const row = sectionTarget(kind, name);
+    const lead = rowName(row) + ', ' + TREND_SAY[row.dataset.trend] + '. ';
+    return lead + (kind === 'bl' ? bottomLineText(row) : row.querySelector('.full-detail-text').textContent.trim());
+  }
+  function listBlock(kind, row) {              // the block being read: the card, its Bottom Line, or its Full Detail text
+    if (!row) return null;
+    if (kind === 'medium') return row.querySelector('.synopsis');
+    if (kind === 'full') return row.querySelector('.full-detail-text');
+    return row;
+  }
+  function markTarget(key) {
+    const name = key.replace(/^b:i:/, '');
+    return listBlock(AUD.list, productRows().find(r => rowName(r) === name));
+  }
+  // Read along: open the text that is about to be read on every card
+  function prepareReadAlong(kind) {
+    if (kind !== 'medium' && kind !== 'full') return;
+    productRows().forEach(r => {
+      if (r.classList.contains('hidden')) return;
+      r.classList.add('open'); r.querySelector('.product-detail').classList.remove('closed');
+      if (kind === 'full') setShowFull(r, true);
+    });
+  }
+  function listenMark(el, scroll) {
+    document.querySelectorAll('.speaking').forEach(x => x.classList.remove('speaking'));
+    if (el && el.offsetParent) {
+      el.classList.add('speaking');
+      if (scroll) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - stickyOffset() - 10), behavior: 'smooth' });
+    }
+  }
+
+  function listenSection(kind, name) {
+    const id = kind + ':' + name;
+    if (CUR.id === id && (AUD.active || L.on)) return listenStop();          // tapping the same button again stops it
+    const clip = AUD.ready ? clipFor(kind, name) : null;
+    if (clip) playClip(id, clip.file, sectionLabel(kind, name), sectionTarget(kind, name), false, () => speechSection(kind, name));
+    else speechSection(kind, name);
+  }
+  function listenList(kind) {
+    const id = 'list:' + kind;
+    if (CUR.id === id && (AUD.active || L.on)) return listenStop();
+    const clip = AUD.ready ? clipFor('list', kind) : null;
+    prepareReadAlong(kind);
+    if (clip) { playClip(id, clip.file, LIST_NAME[kind], null, true, () => speechList(kind)); AUD.marks = clip.marks; AUD.list = kind; }
+    else { AUD.list = kind; speechList(kind); }
+  }
+
+  // ---- audio engine: one file per section, plays to its natural end
+  function sessionInit() {
+    if (!('mediaSession' in navigator)) return;
+    const a = AUD.el, set = (k, f) => { try { navigator.mediaSession.setActionHandler(k, f); } catch (e) {} };
+    set('play', () => a.play()); set('pause', () => a.pause()); set('stop', listenStop);
+    set('nexttrack', listenSkip); set('previoustrack', audioBack);
+    set('seekbackward', () => { a.currentTime = Math.max(0, a.currentTime - 10); });
+    set('seekforward', () => { a.currentTime = Math.min(a.duration || 1e9, a.currentTime + 10); });
+  }
+  function sessionTitle(title) {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title, artist: 'Barton Solvents', album: 'Chemical Market Update',
+        artwork: [{ src: 'briefing-art.png', sizes: '512x512', type: 'image/png' }]
+      });
+    } catch (e) {}
+  }
+  function playClip(id, file, label, el, scroll, fail) {
+    stopSpeech();
+    const a = AUD.el;
+    AUD.active = true; AUD.kind = id.split(':')[0]; AUD.marks = null; AUD.cur = null; AUD.label = label; CUR.id = id;
+    a.defaultPlaybackRate = AUD.rate;
+    a.src = clipURL(file);
+    a.playbackRate = AUD.rate;
+    sessionInit(); sessionTitle(label);
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { AUD.active = false; AUD.ready = false; CUR.id = null; listenUI(); buildListenUI(); fail(); });
+    listenMark(el, scroll); listenUI(); refreshListenButtons();
+  }
+  function audioBack() {
+    if (!AUD.active || !AUD.marks) return;
+    const t = AUD.el.currentTime;
+    const prev = AUD.marks.filter(m => m.start < t - 2).pop();
+    AUD.el.currentTime = prev ? Math.max(0, prev.start - 0.25) : 0;
+  }
+  AUD.el.addEventListener('timeupdate', () => {
+    if (!AUD.active || !AUD.marks) return;                       // only the briefing has per-product marks
+    const t = AUD.el.currentTime;
+    const m = AUD.marks.filter(x => x.start <= t + 0.3).pop();
+    if (m && m !== AUD.cur) {
+      AUD.cur = m;
+      listenMark(markTarget(m.key), true);
+      sessionTitle(m.key.replace(/^b:i:/, ''));
+      listenUI();
+    }
+  });
+  AUD.el.addEventListener('ended', () => listenStop());          // natural end of the section: stop, never continue
+  AUD.el.addEventListener('pause', () => { if (AUD.active) listenUI(); });
+  AUD.el.addEventListener('play', () => { if (AUD.active) listenUI(); });
+
+  // ---- phone's built-in voice (fallback only)
+  // ALL-CAPS acronyms are read letter by letter, run together ("I.P.A.") for the phone's built-in voice.
+  const SAY_WORD = { OPEC: 'OPEC', PET: 'pet' }, SAY_AS = { ICIS: 'eye sis' };
+  function speakable(t) {
+    return t
+      .replace(/\+(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)¢/g, 'plus $1 to $2 cents')
+      .replace(/\+(\d+(?:\.\d+)?)¢/g, 'plus $1 cents')
+      .replace(/¢/g, ' cents').replace(/\b1 cents\b/g, '1 cent')
+      .replace(/\b(\d{1,2})\/(\d{1,2})\b/g, (m, a, b) => (MONTHS[+a - 1] || a) + ' ' + b)
+      .replace(/&/g, ' and ')
+      .replace(/ \/ /g, ', ').replace(/\//g, ' ')
+      .replace(/\bthru\b/gi, 'through')
+      .replace(/\bEOY\b/g, 'end of year').replace(/\bFM\b/g, 'force majeure').replace(/\bavg\b/gi, 'average')
+      .replace(/\bQ(\d)\b/g, 'Q $1')
+      .replace(/[()]/g, ' ')
+      .replace(/(?<![A-Za-z])[A-Z]{2,5}(?![a-z])/g, w => (w in SAY_WORD ? SAY_WORD[w] : w in SAY_AS ? SAY_AS[w] : w.split('').map(c => c + '.').join('') + ' '))
+      .replace(/\s+([,;:])/g, '$1').replace(/\.\s+\./g, '.').replace(/\s+/g, ' ').trim();
+  }
+  const L = { items: [], idx: 0, on: false, paused: false, rate: 1, token: 0, rates: [1, 1.25, 1.5, 0.85] };
+  const chunkSentences = t => (t.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [t]).map(x => x.trim()).filter(Boolean);
+
+  function speechList(kind) {
+    CUR.id = 'list:' + kind;
+    const items = [];
+    productRows().forEach(r => {
+      const lead = rowName(r) + ', ' + TREND_SAY[r.dataset.trend] + '.';
+      if (kind === 'brief') items.push({ text: lead + ' ' + (r.dataset.line || '') + '.', el: listBlock(kind, r), scroll: true });
+      else {
+        const body = kind === 'medium' ? bottomLineText(r) : r.querySelector('.full-detail-text').textContent.trim();
+        chunkSentences(lead + ' ' + body).forEach((t, i) => items.push({ text: t, el: listBlock(kind, r), scroll: i === 0 }));
+      }
+    });
+    listenStart(items);
+  }
+  function speechSection(kind, name) {
+    CUR.id = kind + ':' + name;
+    const el = sectionTarget(kind, name);
+    listenStart(chunkSentences(sectionText(kind, name)).map(t => ({ text: t, el: el, scroll: false })));
+  }
+  function pickVoice() {
+    const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    return vs.find(v => /US/i.test(v.lang) && v.localService) || vs.find(v => /US/i.test(v.lang)) || vs[0] || null;
+  }
+  function listenStart(items) {
+    if (!ttsOK()) return;
+    if (AUD.active) { AUD.active = false; AUD.el.pause(); }
+    speechSynthesis.cancel();
+    L.items = items; L.idx = 0; L.on = true; L.paused = false;
+    speechSpeak();
+  }
+  function speechSpeak() {
+    const item = L.items[L.idx];
+    if (!item) return listenStop();
+    const my = ++L.token;
+    const u = new SpeechSynthesisUtterance(speakable(item.text));
+    u.rate = L.rate; u.lang = 'en-US';
+    const v = pickVoice(); if (v) u.voice = v;
+    u.onstart = () => { if (my === L.token) { listenMark(item.el, item.scroll); listenUI(); } };
+    const next = () => { if (my === L.token && L.on && !L.paused) { L.idx++; speechSpeak(); } };
+    u.onend = next;
+    u.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted') next(); };
+    listenUI();
+    speechSynthesis.speak(u);
+  }
+  function stopSpeech() {
+    if (!ttsOK()) return;
+    L.token++; L.on = false; L.paused = false; speechSynthesis.cancel();
+  }
+
+  // ---- shared controls (work for either engine)
+  function listenUI() {
+    const mp = document.getElementById('miniPlayer');
+    const live = AUD.active || L.on;
+    mp.hidden = !live;
+    mp.classList.toggle('no-skip', AUD.active && AUD.kind !== 'list');
+    if (!live) return;
+    const paused = AUD.active ? AUD.el.paused : L.paused;
+    const rate = AUD.active ? AUD.rate : L.rate;
+    document.getElementById('mpPause').textContent = paused ? '▶ Resume' : '⏸ Pause';
+    document.getElementById('mpRate').textContent = rate + '×';
+    let now = 'Listening';
+    let wrap = false;
+    if (AUD.active && AUD.cur) {
+      now = AUD.cur.key.replace(/^b:i:/, '');
+      if (AUD.list === 'brief') { const r = productRows().find(x => rowName(x) === now); if (r && r.dataset.line) { now += ' · ' + r.dataset.line; wrap = true; } }
+    }
+    else if (AUD.active) now = AUD.label || 'Listening';
+    else if (L.on && L.items[L.idx]) now = L.items[L.idx].text.split('.')[0];
+    const mpNow = document.getElementById('mpNow');
+    mpNow.classList.toggle('wrap', wrap && !paused);
+    mpNow.textContent = paused ? 'Paused' : '🔊 ' + now;
+  }
+  function listenPause() {
+    if (AUD.active) { if (AUD.el.paused) AUD.el.play(); else AUD.el.pause(); listenUI(); return; }
+    if (!L.on) return;
+    if (L.paused) { L.paused = false; speechSpeak(); }
+    else { L.paused = true; L.token++; speechSynthesis.cancel(); listenUI(); }
+  }
+  function listenSkip() {
+    if (AUD.active) {
+      const n = AUD.marks ? (AUD.marks.find(m => m.start > AUD.el.currentTime + 0.4) || {}).start : null;
+      if (n == null) return listenStop();
+      AUD.el.currentTime = Math.max(0, n - 0.25); return;
+    }
+    if (!L.on) return;
+    L.token++; speechSynthesis.cancel(); L.paused = false; L.idx++; speechSpeak();
+  }
+  function listenRate() {
+    if (AUD.active) {
+      AUD.rate = AUD.rates[(AUD.rates.indexOf(AUD.rate) + 1) % AUD.rates.length];
+      AUD.el.playbackRate = AUD.rate; AUD.el.defaultPlaybackRate = AUD.rate; listenUI(); return;
+    }
+    L.rate = L.rates[(L.rates.indexOf(L.rate) + 1) % L.rates.length];
+    if (L.on && !L.paused) { L.token++; speechSynthesis.cancel(); speechSpeak(); } else listenUI();
+  }
+  function listenStop() {
+    if (AUD.active) {
+      AUD.active = false; AUD.el.pause();
+      if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch (e) {} }
+    }
+    stopSpeech();
+    CUR.id = null; AUD.marks = null; AUD.cur = null;
+    listenMark(null); listenUI(); refreshListenButtons();
+  }
+  window.addEventListener('pagehide', () => { if (ttsOK()) speechSynthesis.cancel(); });
+
+  function toggleMacro() {
+    document.getElementById('macroOverview').classList.toggle('collapsed');
+  }
+
+  function positionFilterBar() {
+    const header = document.querySelector('header');
+    const bar = document.getElementById('filterBar');
+    if (header && bar) { bar.style.top = header.offsetHeight + 'px'; }
+  }
+  window.addEventListener('resize', positionFilterBar);
+  window.addEventListener('load', positionFilterBar);
+  positionFilterBar();
+
+  (function initChrome() {
+    const f = load('barsol-filter-min');
+    setFilterMin(f === null ? isMobile() : f === '1');
+    updateFloatNav();
+  })();
+
+  (function initArchiveMenu() {
+    const sel = document.getElementById('archiveSelect');
+    fetch('archive/index.json', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('none'); return r.json(); })
+      .then(list => {
+        if (!list.length) return;
+        sel.innerHTML = '<option value="">Past months</option>' + list.map(e =>
+          '<option value="' + e.path + '">' + e.label + ' · updated ' + e.updated.replace(/\/\d{4}$/, '') + '</option>').join('');
+        sel.hidden = false;
+        sel.onchange = () => { if (sel.value) window.location.href = sel.value; };
+      })
+      .catch(() => {});
+  })();
+
+  decorateRows();
+  decorateMacro();
+  initFilterCounts();
+  buildListenUI();
+  audioLoad();
+  (function initView() {
+    const v = load('barsol-view');
+    const view = v === 'quick' || v === 'full' ? v : (isMobile() ? 'quick' : 'full');
+    setView(view);
+    if (view === 'quick') {
+      collapseProductRows();
+      document.getElementById('macroOverview').classList.add('collapsed');
+    }
+  })();
+
+  function toggleRow(row) {
+    const detail = row.querySelector('.product-detail');
+    const isClosed = detail.classList.contains('closed');
+    row.classList.toggle('open', isClosed);
+    detail.classList.toggle('closed', !isClosed);
+  }
+
+  function sectionWrap(btn) {
+    let el = btn.closest('.section-label').nextElementSibling;
+    while (el && !el.classList.contains('table-wrap')) el = el.nextElementSibling;
+    return el;
+  }
+
+  function expandSection(btn) {
+    const wrap = sectionWrap(btn);
+    wrap.querySelectorAll('.product-row:not(.hidden)').forEach(row => {
+      row.classList.add('open');
+      row.querySelector('.product-detail').classList.remove('closed');
+    });
+  }
+
+  function collapseSection(btn) {
+    const wrap = sectionWrap(btn);
+    wrap.querySelectorAll('.product-row').forEach(row => {
+      row.classList.remove('open');
+      row.querySelector('.product-detail').classList.add('closed');
+    });
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.getElementById('filterCurrent').textContent = this.textContent.trim();
+      const tg = document.getElementById('filterToggle');
+      const fc = this.style.getPropertyValue('--fc');
+      if (fc) tg.style.setProperty('--fc', fc); else tg.style.removeProperty('--fc');
+      tg.classList.toggle('filtered', filter !== 'all');
+      if (isMobile()) { setFilterMin(true); store('barsol-filter-min', '1'); }
+      document.querySelectorAll('.product-row[data-trend]').forEach(row => {
+        const show = filter === 'all' || row.dataset.trend === filter;
+        row.classList.toggle('hidden', !show);
+        if (filter !== 'all') {
+          // filtered results start collapsed
+          row.classList.remove('open');
+          row.querySelector('.product-detail').classList.add('closed');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
