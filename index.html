@@ -667,11 +667,7 @@
 
   body.view-quick .product-row[data-trend] .product-detail { padding: 4px 18px 18px; }
   body.view-quick .product-row[data-trend] .synopsis { font-size: 18px; line-height: 1.55; }
-  body.view-quick .product-row[data-trend]:not(.show-full) .full-detail-head,
-  body.view-quick .product-row[data-trend]:not(.show-full) .full-detail-text { display: none; }
-  body.view-quick .product-row[data-trend] .full-detail-head .copy-btn { display: none; }
   body.view-quick .product-row[data-trend] .full-detail-text { font-size: 17px; line-height: 1.65; }
-  body.view-quick .product-row[data-trend] .q-actions { display: flex; gap: 8px; margin-top: 14px; }
   .q-actions button { flex: 1; font: inherit; font-size: 15px; border: 1px solid var(--border); background: none; color: var(--text); border-radius: 10px; padding: 12px 6px; cursor: pointer; }
   .q-actions button.done { color: var(--stable); border-color: var(--stable); }
 
@@ -769,6 +765,74 @@
   .trend-badge.volatile{background:var(--volatile);color:#0b0c10;border-color:var(--volatile)}
   body.light .trend-badge.up,body.light .trend-badge.stable-up,body.light .trend-badge.stable,body.light .trend-badge.stable-down,body.light .trend-badge.down,body.light .trend-badge.volatile{color:#fff}
   @media (max-width:520px){.page-tabs{padding:10px 12px 0}.page-tab{padding:9px 10px;font-size:11px}.tab-panel{padding:18px 14px 70px}#recapMain>.ck{padding:0 14px}}
+
+  /* ===== Compact layout: cards with gaps, tighter headers, both sections open ===== */
+  .table-wrap { background: transparent; border: 0; border-radius: 0; overflow: visible; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .product-row { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background-color: var(--surface); }
+  .product-row:last-child { border-bottom: 1px solid var(--border); }
+  .product-row-header { padding: 11px 18px; }
+  .product-detail { padding: 12px 18px 16px; }
+  .synopsis { margin-bottom: 12px; padding: 10px 14px; font-size: 16px; line-height: 1.55; }
+  .full-detail-head { margin-top: 14px; padding-top: 12px; margin-bottom: 8px; }
+  .full-detail-text { font-size: 15.5px; line-height: 1.6; }
+  body.view-quick .product-row[data-trend] .product-row-header { padding: 10px 14px; min-height: 0; }
+  body.view-quick .product-row[data-trend] .product-detail { padding: 10px 16px 14px; }
+  body.view-quick .product-row[data-trend] .synopsis { font-size: 16.5px; line-height: 1.5; }
+  body.view-quick .product-row[data-trend] .full-detail-text { font-size: 15.5px; line-height: 1.6; }
+  .trend-hist { margin-top: 2px; }
+  .th-cell .th-ar { font-size: 19px; }
+  .product-row.fd-collapsed .full-detail-text { display: none; }
+  .product-row.bl-collapsed .syn-text { display: none; }
+  .product-row.bl-collapsed .syn-head, .product-row.fd-collapsed .full-detail-head { margin-bottom: 0; }
+  .product-row.fd-collapsed .full-detail-head { border-bottom: 0; }
+  .sec-toggle { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 3px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+  .sec-toggle:hover { color: var(--text); border-color: var(--muted); }
+  .sec-toggle .wc { display: none; }
+  .product-row.bl-collapsed .sec-toggle[data-sec="bl"] .wo, .product-row.fd-collapsed .sec-toggle[data-sec="fd"] .wo { display: none; }
+  .product-row.bl-collapsed .sec-toggle[data-sec="bl"] .wc, .product-row.fd-collapsed .sec-toggle[data-sec="fd"] .wc { display: inline; }
+  @media (max-width: 999px) {
+    .product-row[data-trend] .tags-label, .product-row[data-trend] .trend-hist .th-label { display: none; }
+    body.view-quick .product-row[data-trend] .product-row-header { padding: 9px 12px; gap: 1px 10px; }
+    body.view-quick .product-row[data-trend] .product-name { font-size: 20px; }
+    body.view-quick .product-row[data-trend] .q-line { font-size: 15px; line-height: 1.3; }
+    body.view-quick .product-row[data-trend] .q-arrow { font-size: 26px; }
+    .product-row[data-trend] .product-tag { font-size: 10.5px; padding: 2px 6px; }
+    .product-row[data-trend] .product-tags { gap: 4px; margin-top: 3px; }
+    .th-cell .th-ar { font-size: 16px; }
+    .th-cell .th-mo { font-size: 9px; }
+    .trend-hist { gap: 2px; margin-top: 4px; }
+    .product-detail { padding: 10px 12px 14px; }
+    body.view-quick .product-row[data-trend] .synopsis { font-size: 15.5px; }
+    body.view-quick .product-row[data-trend] .full-detail-text { font-size: 15px; }
+  }
+  @media (min-width: 1000px) {
+    /* one tight line per product: name + takeaway, affected products, trend history, badge */
+    body.view-quick .product-row[data-trend] .product-row-header {
+      grid-template-columns: 34px minmax(270px, 1.2fr) minmax(0, 1.3fr) auto 24px;
+      grid-template-areas: "ar nm tg th ch" "ar ln tg th ch";
+      gap: 1px 16px; padding: 9px 16px;
+    }
+    body.view-quick .product-row[data-trend] .product-tags { margin-top: 0; }
+    body.view-quick .product-row[data-trend] .q-line { font-size: 15px; }
+    body.view-quick .product-row[data-trend] .product-name { font-size: 21px; }
+    body.view-full .product-row[data-trend] .product-row-header { grid-template-columns: 175px 140px minmax(0, 1fr) auto auto; gap: 8px 14px; padding: 10px 18px; }
+    body.view-full .product-row[data-trend] .product-tag { font-size: 11px; padding: 2px 6px; }
+    body.view-full .product-row[data-trend] .trend-hist { grid-column: auto; order: 3; margin-top: 0; }
+    body.view-full .product-row[data-trend] .row-right { order: 4; }
+    .product-row[data-trend] .tags-label, .product-row[data-trend] .trend-hist .th-label { display: none; }
+    .product-row[data-trend] .trend-hist { flex-wrap: nowrap; gap: 3px; }
+    .th-cell { min-width: 30px; max-width: 34px; }
+    .th-cell .th-ar { font-size: 16px; }
+    /* open card: Bottom Line on the left, Full Detail on the right, so less scrolling */
+    .product-row[data-trend] .product-detail:not(.closed) {
+      display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.5fr); grid-template-rows: auto 1fr;
+      grid-template-areas: "syn fdh" "syn fdt"; gap: 0 24px; align-items: start; padding: 12px 18px 16px;
+    }
+    .product-row[data-trend] .synopsis { grid-area: syn; margin: 0; }
+    .product-row[data-trend] .full-detail-head { grid-area: fdh; margin: 0 0 6px; padding-top: 0; border-top: 0; }
+    .product-row[data-trend] .full-detail-text { grid-area: fdt; }
+    .product-row.bl-collapsed[data-trend] .product-detail:not(.closed) { grid-template-columns: auto minmax(0, 1fr); }
+  }
 </style>
 <meta name="history-months" content="Jun,Jul,Aug,Sep,Oct,Nov">
 </head>
@@ -1527,7 +1591,7 @@ show(location.hash.replace('#','')||'summary',true);
   function expandAll() {
     document.getElementById('macroOverview').classList.remove('collapsed');
     document.querySelectorAll('.product-row:not(.hidden)').forEach(row => {
-      row.classList.add('open');
+      row.classList.add('open'); row.classList.remove('bl-collapsed', 'fd-collapsed');
       row.querySelector('.product-detail').classList.remove('closed');
     });
   }
@@ -1648,6 +1712,15 @@ show(location.hash.replace('#','')||'summary',true);
     return box;
   }
 
+  function makeSecToggle(row, sec, name) {   // Hide / Show button on the Bottom Line and Full Detail headings
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sec-toggle'; b.dataset.sec = sec;
+    b.innerHTML = '<span class="wo">Hide ▴</span><span class="wc">Show ▾</span>';
+    b.title = 'Hide or show the ' + name;
+    b.onclick = e => { e.stopPropagation(); row.classList.toggle(sec === 'bl' ? 'bl-collapsed' : 'fd-collapsed'); };
+    return b;
+  }
+
   function decorateRows() {
     productRows().forEach(row => {
       const hist = buildHistory(row);
@@ -1670,13 +1743,6 @@ show(location.hash.replace('#','')||'summary',true);
       ln.appendChild(document.createTextNode(row.dataset.line || ''));
       hd.insertBefore(ln, row.querySelector('.product-name').nextSibling);
 
-      const act = document.createElement('div');
-      act.className = 'q-actions';
-      act.innerHTML = '<button type="button" data-a="full">Full detail ▾</button><button type="button" data-a="copy" data-label="⧉ Copy">⧉ Copy</button>';
-      act.querySelector('[data-a="full"]').onclick = () => setShowFull(row, !row.classList.contains('show-full'));
-      act.querySelector('[data-a="copy"]').onclick = function () { copyFromRow(row, this); };
-      row.querySelector('.synopsis').insertAdjacentElement('afterend', act);
-
       // Listen buttons sit on each block's own heading line, so you see them before you start reading
       const syn = row.querySelector('.synopsis');
       const synLabel = syn.querySelector('.synopsis-label');
@@ -1685,6 +1751,10 @@ show(location.hash.replace('#','')||'summary',true);
       syn.insertBefore(synHead, synLabel);
       synHead.appendChild(synLabel);
       synHead.appendChild(makeListenBtn('bl', rowName(row), 'Listen to the Bottom Line'));
+      synHead.appendChild(makeSecToggle(row, 'bl', 'Bottom Line'));
+      const synText = document.createElement('span'); synText.className = 'syn-text';
+      while (synHead.nextSibling) synText.appendChild(synHead.nextSibling);
+      syn.appendChild(synText);
       const fdHead = row.querySelector('.full-detail-head');
       const copyBtn = fdHead.querySelector('.copy-btn');
       const fdActions = document.createElement('span');
@@ -1692,6 +1762,7 @@ show(location.hash.replace('#','')||'summary',true);
       fdHead.appendChild(fdActions);
       fdActions.appendChild(makeListenBtn('fd', rowName(row), 'Listen to the Full Detail'));
       fdActions.appendChild(copyBtn);
+      fdActions.appendChild(makeSecToggle(row, 'fd', 'Full Detail'));
     });
   }
   function initFilterCounts() {
@@ -1702,10 +1773,8 @@ show(location.hash.replace('#','')||'summary',true);
       const c = document.createElement('span'); c.className = 'fcount'; c.textContent = n; btn.appendChild(c);
     });
   }
-  function setShowFull(row, on) {              // Quick view: show or hide a card's Full Detail text
-    row.classList.toggle('show-full', on);
-    const btn = row.querySelector('.q-actions [data-a="full"]');
-    if (btn) btn.textContent = on ? 'Hide detail ▴' : 'Full detail ▾';
+  function setShowFull(row, on) {              // show or hide a card's Full Detail text
+    row.classList.toggle('fd-collapsed', !on);
   }
   function collapseProductRows() {
     productRows().forEach(row => { row.classList.remove('open'); row.querySelector('.product-detail').classList.add('closed'); });
@@ -1832,6 +1901,7 @@ show(location.hash.replace('#','')||'summary',true);
     productRows().forEach(r => {
       if (r.classList.contains('hidden')) return;
       r.classList.add('open'); r.querySelector('.product-detail').classList.remove('closed');
+      if (kind === 'medium') r.classList.remove('bl-collapsed');
       if (kind === 'full') setShowFull(r, true);
     });
   }
@@ -2088,6 +2158,7 @@ show(location.hash.replace('#','')||'summary',true);
     const isClosed = detail.classList.contains('closed');
     row.classList.toggle('open', isClosed);
     detail.classList.toggle('closed', !isClosed);
+    if (isClosed) row.classList.remove('bl-collapsed', 'fd-collapsed');   // opening a product shows both sections
   }
 
   function sectionWrap(btn) {
