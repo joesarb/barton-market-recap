@@ -11,7 +11,7 @@
   const FAV_KEY = 'barsol-nav-favs';
   let favs = null;
   try{ favs = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); }catch(e){}
-  if (!Array.isArray(favs)) favs = ['prospects','callreports','market'];
+  if (!Array.isArray(favs)) favs = ['prospects','callreports','market','pricing','xref'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
   const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -64,9 +64,9 @@
   groupHome();
   function render(){
     const cur = current(), ks = keys();
-    const bk = ['home'].concat(favs.filter(k => ks.includes(k)).slice(0, 3));
+    const bk = favs.filter(k => ks.includes(k)).slice(0, 5);
     bar.innerHTML = bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('')
-      + `<button type="button" class="bn-g-home${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All</span></button>`;
+      + `<button type="button" class="bn-g-all${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All tools</span></button>`;
     bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
     drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
     side.innerHTML = '<div class="bn-list" style="padding-top:12px">' + listHTML(cur) + '</div>';
@@ -88,7 +88,7 @@
   document.addEventListener('click', ev => {
     const t = ev.target; if (!t.closest) return;
     const star = t.closest('[data-star]');
-    if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 3) favs.shift(); } try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); return; }
+    if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 5) favs.shift(); } try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); return; }
     if (t.closest('[data-all]')){ document.body.classList.toggle('bn-open'); render(); return; }
     if (t.closest('[data-close]')){ document.body.classList.remove('bn-open'); render(); return; }
     const g = t.closest('#bn-bar [data-go], #bn-drawer [data-go], #bn-side [data-go]');
