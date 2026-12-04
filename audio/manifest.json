@@ -1,0 +1,538 @@
+{
+ "voice": "af_heart",
+ "generated": "2026-12-03",
+ "lists": {
+  "brief": {
+   "file": "list-brief.mp3",
+   "duration": 136.27,
+   "marks": [
+    {
+     "key": "b:i:Propylene",
+     "start": 0.0,
+     "end": 5.53
+    },
+    {
+     "key": "b:i:Propylene Oxide",
+     "start": 5.98,
+     "end": 12.2
+    },
+    {
+     "key": "b:i:Acetone",
+     "start": 12.65,
+     "end": 19.46
+    },
+    {
+     "key": "b:i:IPA / Alcohol",
+     "start": 19.91,
+     "end": 26.37
+    },
+    {
+     "key": "b:i:Propylene Glycols",
+     "start": 26.82,
+     "end": 31.33
+    },
+    {
+     "key": "b:i:Glycol Ethers (P-Series)",
+     "start": 31.78,
+     "end": 37.36
+    },
+    {
+     "key": "b:i:Ethylene",
+     "start": 37.81,
+     "end": 44.56
+    },
+    {
+     "key": "b:i:MEK",
+     "start": 45.01,
+     "end": 49.7
+    },
+    {
+     "key": "b:i:Glycol Ethers (E-Series)",
+     "start": 50.15,
+     "end": 56.93
+    },
+    {
+     "key": "b:i:Ethanolamines",
+     "start": 57.38,
+     "end": 63.83
+    },
+    {
+     "key": "b:i:MEG / DEG / TEG",
+     "start": 64.28,
+     "end": 71.36
+    },
+    {
+     "key": "b:i:Crude Oil",
+     "start": 71.81,
+     "end": 76.31
+    },
+    {
+     "key": "b:i:Aliphatic Solvents",
+     "start": 76.76,
+     "end": 82.37
+    },
+    {
+     "key": "b:i:Aromatic Solvents",
+     "start": 82.82,
+     "end": 87.94
+    },
+    {
+     "key": "b:i:Toluol & Xylol",
+     "start": 88.39,
+     "end": 93.25
+    },
+    {
+     "key": "b:i:Natural Gas",
+     "start": 93.7,
+     "end": 98.95
+    },
+    {
+     "key": "b:i:Methanol",
+     "start": 99.4,
+     "end": 104.71
+    },
+    {
+     "key": "b:i:D-Limonene",
+     "start": 105.16,
+     "end": 110.75
+    },
+    {
+     "key": "b:i:Plasticizers",
+     "start": 111.2,
+     "end": 117.28
+    },
+    {
+     "key": "b:i:Ethanol",
+     "start": 117.73,
+     "end": 123.54
+    },
+    {
+     "key": "b:i:Glycerin",
+     "start": 123.99,
+     "end": 127.95
+    },
+    {
+     "key": "b:i:Methyl Soyate / Sorbitol / Oleic Acid",
+     "start": 128.4,
+     "end": 135.42
+    }
+   ]
+  },
+  "medium": {
+   "file": "list-medium.mp3",
+   "duration": 557.94,
+   "marks": [
+    {
+     "key": "b:i:Propylene",
+     "start": 0.0,
+     "end": 20.42
+    },
+    {
+     "key": "b:i:Propylene Oxide",
+     "start": 21.12,
+     "end": 43.22
+    },
+    {
+     "key": "b:i:Acetone",
+     "start": 43.92,
+     "end": 74.91
+    },
+    {
+     "key": "b:i:IPA / Alcohol",
+     "start": 75.61,
+     "end": 100.53
+    },
+    {
+     "key": "b:i:Propylene Glycols",
+     "start": 101.23,
+     "end": 125.27
+    },
+    {
+     "key": "b:i:Glycol Ethers (P-Series)",
+     "start": 125.97,
+     "end": 151.38
+    },
+    {
+     "key": "b:i:Ethylene",
+     "start": 152.08,
+     "end": 175.29
+    },
+    {
+     "key": "b:i:MEK",
+     "start": 175.99,
+     "end": 197.32
+    },
+    {
+     "key": "b:i:Glycol Ethers (E-Series)",
+     "start": 198.02,
+     "end": 221.66
+    },
+    {
+     "key": "b:i:Ethanolamines",
+     "start": 222.36,
+     "end": 249.09
+    },
+    {
+     "key": "b:i:MEG / DEG / TEG",
+     "start": 249.79,
+     "end": 282.74
+    },
+    {
+     "key": "b:i:Crude Oil",
+     "start": 283.44,
+     "end": 309.36
+    },
+    {
+     "key": "b:i:Aliphatic Solvents",
+     "start": 310.06,
+     "end": 333.87
+    },
+    {
+     "key": "b:i:Aromatic Solvents",
+     "start": 334.57,
+     "end": 357.31
+    },
+    {
+     "key": "b:i:Toluol & Xylol",
+     "start": 358.01,
+     "end": 377.38
+    },
+    {
+     "key": "b:i:Natural Gas",
+     "start": 378.08,
+     "end": 394.68
+    },
+    {
+     "key": "b:i:Methanol",
+     "start": 395.38,
+     "end": 416.84
+    },
+    {
+     "key": "b:i:D-Limonene",
+     "start": 417.54,
+     "end": 441.54
+    },
+    {
+     "key": "b:i:Plasticizers",
+     "start": 442.24,
+     "end": 467.52
+    },
+    {
+     "key": "b:i:Ethanol",
+     "start": 468.22,
+     "end": 498.21
+    },
+    {
+     "key": "b:i:Glycerin",
+     "start": 498.91,
+     "end": 522.38
+    },
+    {
+     "key": "b:i:Methyl Soyate / Sorbitol / Oleic Acid",
+     "start": 523.08,
+     "end": 556.84
+    }
+   ]
+  },
+  "full": {
+   "file": "list-full.mp3",
+   "duration": 1347.82,
+   "marks": [
+    {
+     "key": "b:i:Propylene",
+     "start": 0.0,
+     "end": 157.3
+    },
+    {
+     "key": "b:i:Propylene Oxide",
+     "start": 158.3,
+     "end": 197.93
+    },
+    {
+     "key": "b:i:Acetone",
+     "start": 198.93,
+     "end": 308.73
+    },
+    {
+     "key": "b:i:IPA / Alcohol",
+     "start": 309.73,
+     "end": 425.84
+    },
+    {
+     "key": "b:i:Propylene Glycols",
+     "start": 426.84,
+     "end": 485.46
+    },
+    {
+     "key": "b:i:Glycol Ethers (P-Series)",
+     "start": 486.46,
+     "end": 537.98
+    },
+    {
+     "key": "b:i:Ethylene",
+     "start": 538.98,
+     "end": 610.89
+    },
+    {
+     "key": "b:i:MEK",
+     "start": 611.89,
+     "end": 650.49
+    },
+    {
+     "key": "b:i:Glycol Ethers (E-Series)",
+     "start": 651.49,
+     "end": 695.09
+    },
+    {
+     "key": "b:i:Ethanolamines",
+     "start": 696.09,
+     "end": 756.65
+    },
+    {
+     "key": "b:i:MEG / DEG / TEG",
+     "start": 757.65,
+     "end": 832.92
+    },
+    {
+     "key": "b:i:Crude Oil",
+     "start": 833.92,
+     "end": 885.07
+    },
+    {
+     "key": "b:i:Aliphatic Solvents",
+     "start": 886.07,
+     "end": 928.86
+    },
+    {
+     "key": "b:i:Aromatic Solvents",
+     "start": 929.86,
+     "end": 970.45
+    },
+    {
+     "key": "b:i:Toluol & Xylol",
+     "start": 971.45,
+     "end": 995.94
+    },
+    {
+     "key": "b:i:Natural Gas",
+     "start": 996.94,
+     "end": 1016.55
+    },
+    {
+     "key": "b:i:Methanol",
+     "start": 1017.55,
+     "end": 1048.24
+    },
+    {
+     "key": "b:i:D-Limonene",
+     "start": 1049.24,
+     "end": 1097.19
+    },
+    {
+     "key": "b:i:Plasticizers",
+     "start": 1098.19,
+     "end": 1145.57
+    },
+    {
+     "key": "b:i:Ethanol",
+     "start": 1146.57,
+     "end": 1204.09
+    },
+    {
+     "key": "b:i:Glycerin",
+     "start": 1205.09,
+     "end": 1268.78
+    },
+    {
+     "key": "b:i:Methyl Soyate / Sorbitol / Oleic Acid",
+     "start": 1269.78,
+     "end": 1346.42
+    }
+   ]
+  }
+ },
+ "overview": {
+  "file": "overview.mp3",
+  "duration": 161.1
+ },
+ "bl": {
+  "Propylene": {
+   "file": "bl/propylene.mp3",
+   "duration": 20.82
+  },
+  "Propylene Oxide": {
+   "file": "bl/propylene-oxide.mp3",
+   "duration": 22.5
+  },
+  "Acetone": {
+   "file": "bl/acetone.mp3",
+   "duration": 31.39
+  },
+  "IPA / Alcohol": {
+   "file": "bl/ipa-alcohol.mp3",
+   "duration": 25.32
+  },
+  "Propylene Glycols": {
+   "file": "bl/propylene-glycols.mp3",
+   "duration": 24.44
+  },
+  "Glycol Ethers (P-Series)": {
+   "file": "bl/glycol-ethers-p-series.mp3",
+   "duration": 25.81
+  },
+  "Ethylene": {
+   "file": "bl/ethylene.mp3",
+   "duration": 23.61
+  },
+  "MEK": {
+   "file": "bl/mek.mp3",
+   "duration": 21.73
+  },
+  "Glycol Ethers (E-Series)": {
+   "file": "bl/glycol-ethers-e-series.mp3",
+   "duration": 24.04
+  },
+  "Ethanolamines": {
+   "file": "bl/ethanolamines.mp3",
+   "duration": 27.13
+  },
+  "MEG / DEG / TEG": {
+   "file": "bl/meg-deg-teg.mp3",
+   "duration": 33.35
+  },
+  "Crude Oil": {
+   "file": "bl/crude-oil.mp3",
+   "duration": 26.32
+  },
+  "Aliphatic Solvents": {
+   "file": "bl/aliphatic-solvents.mp3",
+   "duration": 24.21
+  },
+  "Aromatic Solvents": {
+   "file": "bl/aromatic-solvents.mp3",
+   "duration": 23.14
+  },
+  "Toluol & Xylol": {
+   "file": "bl/toluol-xylol.mp3",
+   "duration": 19.77
+  },
+  "Natural Gas": {
+   "file": "bl/natural-gas.mp3",
+   "duration": 17.0
+  },
+  "Methanol": {
+   "file": "bl/methanol.mp3",
+   "duration": 21.86
+  },
+  "D-Limonene": {
+   "file": "bl/d-limonene.mp3",
+   "duration": 24.4
+  },
+  "Plasticizers": {
+   "file": "bl/plasticizers.mp3",
+   "duration": 25.68
+  },
+  "Ethanol": {
+   "file": "bl/ethanol.mp3",
+   "duration": 30.39
+  },
+  "Glycerin": {
+   "file": "bl/glycerin.mp3",
+   "duration": 23.87
+  },
+  "Methyl Soyate / Sorbitol / Oleic Acid": {
+   "file": "bl/methyl-soyate-sorbitol-oleic-acid.mp3",
+   "duration": 34.16
+  }
+ },
+ "fd": {
+  "Propylene": {
+   "file": "fd/propylene.mp3",
+   "duration": 157.7
+  },
+  "Propylene Oxide": {
+   "file": "fd/propylene-oxide.mp3",
+   "duration": 40.03
+  },
+  "Acetone": {
+   "file": "fd/acetone.mp3",
+   "duration": 110.2
+  },
+  "IPA / Alcohol": {
+   "file": "fd/ipa-alcohol.mp3",
+   "duration": 116.51
+  },
+  "Propylene Glycols": {
+   "file": "fd/propylene-glycols.mp3",
+   "duration": 59.01
+  },
+  "Glycol Ethers (P-Series)": {
+   "file": "fd/glycol-ethers-p-series.mp3",
+   "duration": 51.93
+  },
+  "Ethylene": {
+   "file": "fd/ethylene.mp3",
+   "duration": 72.3
+  },
+  "MEK": {
+   "file": "fd/mek.mp3",
+   "duration": 39.01
+  },
+  "Glycol Ethers (E-Series)": {
+   "file": "fd/glycol-ethers-e-series.mp3",
+   "duration": 44.0
+  },
+  "Ethanolamines": {
+   "file": "fd/ethanolamines.mp3",
+   "duration": 60.95
+  },
+  "MEG / DEG / TEG": {
+   "file": "fd/meg-deg-teg.mp3",
+   "duration": 75.67
+  },
+  "Crude Oil": {
+   "file": "fd/crude-oil.mp3",
+   "duration": 51.55
+  },
+  "Aliphatic Solvents": {
+   "file": "fd/aliphatic-solvents.mp3",
+   "duration": 43.19
+  },
+  "Aromatic Solvents": {
+   "file": "fd/aromatic-solvents.mp3",
+   "duration": 40.99
+  },
+  "Toluol & Xylol": {
+   "file": "fd/toluol-xylol.mp3",
+   "duration": 24.89
+  },
+  "Natural Gas": {
+   "file": "fd/natural-gas.mp3",
+   "duration": 20.01
+  },
+  "Methanol": {
+   "file": "fd/methanol.mp3",
+   "duration": 31.09
+  },
+  "D-Limonene": {
+   "file": "fd/d-limonene.mp3",
+   "duration": 48.35
+  },
+  "Plasticizers": {
+   "file": "fd/plasticizers.mp3",
+   "duration": 47.78
+  },
+  "Ethanol": {
+   "file": "fd/ethanol.mp3",
+   "duration": 57.92
+  },
+  "Glycerin": {
+   "file": "fd/glycerin.mp3",
+   "duration": 64.09
+  },
+  "Methyl Soyate / Sorbitol / Oleic Acid": {
+   "file": "fd/methyl-soyate-sorbitol-oleic-acid.mp3",
+   "duration": 77.04
+  }
+ }
+}
