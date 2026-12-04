@@ -1,0 +1,48 @@
+/* ===== Navigation: bottom bar + side panel on phones, permanent sidebar on laptops; one color per tool group ===== */
+header.topbar nav .navbtn:not(#nav-done){display:none!important}
+header.topbar nav{margin-left:8px}
+body:not(.on-home) header.topbar .mark{display:flex!important}
+body:not(.on-home) header.topbar .brand-text{display:flex!important}
+#nav-here{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--g,#1f7a4c) 14%,#fff);color:var(--g,#1f7a4c);font-weight:700;font-size:13px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+#nav-here i{width:8px;height:8px;border-radius:50%;background:var(--g,#1f7a4c);flex:none}
+.bn-g-ref{--g:#1f7a4c}.bn-g-sales{--g:#185FA5}.bn-g-mkt{--g:#a05c00}.bn-g-ops{--g:#7d3c98}.bn-g-other{--g:#5b655e}.bn-g-home{--g:#1f7a4c}
+#bn-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--border);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px -12px rgba(21,29,24,.35)}
+#bn-bar button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--text-dim);font:inherit;min-width:0}
+#bn-bar .ic{width:46px;height:30px;border-radius:999px;display:grid;place-items:center;color:var(--g);background:color-mix(in srgb,var(--g) 11%,transparent)}
+#bn-bar .ic svg{width:19px;height:19px}
+#bn-bar .lb{font-size:10.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+#bn-bar button.on .ic{background:var(--g);color:#fff}
+#bn-bar button.on .lb{color:var(--g)}
+body.kb-open #bn-bar{display:none}
+#bn-scrim{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .18s}
+#bn-drawer,#bn-side{display:flex;flex-direction:column;background:#fff;min-height:0}
+#bn-drawer{position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);z-index:80;transform:translateX(-104%);transition:transform .2s;border-right:1px solid var(--border);box-shadow:0 0 30px rgba(0,0,0,.25);padding-top:env(safe-area-inset-top,0px)}
+body.bn-open #bn-scrim{opacity:1;pointer-events:auto}
+body.bn-open #bn-drawer{transform:none}
+#bn-side{position:fixed;top:0;bottom:0;left:0;width:250px;z-index:60;border-right:1px solid var(--border);display:none}
+.bn-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);font-weight:800;font-size:15px}
+.bn-x{margin-left:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;color:var(--text-dim);font-size:18px;line-height:1}
+.bn-list{overflow:auto;padding:8px 10px 18px;flex:1;min-height:0}
+.bn-gh{display:flex;align-items:center;gap:8px;margin:14px 6px 6px;font:700 10.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.bn-gh:after{content:"";flex:1;height:2px;border-radius:2px;background:color-mix(in srgb,var(--g) 35%,transparent)}
+.bn-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:600;font-size:14px}
+.bn-row:hover{background:var(--surface-2)}
+.bn-row .chip{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--g) 15%,#fff);color:var(--g)}
+.bn-row .chip svg{width:16px;height:16px}
+.bn-row.on{background:color-mix(in srgb,var(--g) 14%,#fff);box-shadow:inset 3px 0 0 var(--g)}
+.bn-row.on .chip{background:var(--g);color:#fff}
+.bn-row .nm{flex:1;min-width:0}
+.bn-star{background:none;border:0;padding:4px 6px;cursor:pointer;font-size:16px;line-height:1;color:var(--text-faint);border-radius:6px}
+.bn-star.on{color:#a05c00}
+.bn-hint{font-size:11.5px;color:var(--text-faint);padding:2px 8px 0;line-height:1.4}
+#bn-bar button:focus-visible,.bn-row:focus-visible,.bn-star:focus-visible,.bn-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:960px){
+  #bn-bar,#bn-drawer,#bn-scrim{display:none!important}
+  #bn-side{display:flex}
+  body{padding-left:250px}
+  .hl-edit-btn,body{--bn-side:250px}
+}
+@media (max-width:959px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .brand-text .b2{display:none}
+}

@@ -1,0 +1,76 @@
+(function(){
+  'use strict';
+  if (document.getElementById('bn-bar')) return;
+  const GROUPS = [
+    ['ref',   'Pricing & Reference', ['pricing','xref','weight','kblends','lookup']],
+    ['sales', 'Sales',               ['prospects','prospect','callreports','followups','email']],
+    ['mkt',   'Market',              ['market','intel','priceletters']],
+    ['ops',   'Operations',          ['tanks','hazmat','waste']]
+  ];
+  const SHORT = {market:'Recap',callreports:'Calls',prospects:'Prospects',prospect:'Prospecting',followups:'Follow-ups',pricing:'Pricing',xref:'Cross-Ref',weight:'Weight',kblends:'K-Blends',lookup:'Research',email:'Email',intel:'Intel',priceletters:'Letters',tanks:'Bulk',hazmat:'Hazmat',waste:'Waste'};
+  const FAV_KEY = 'barsol-nav-favs';
+  let favs = null;
+  try{ favs = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); }catch(e){}
+  if (!Array.isArray(favs)) favs = ['prospects','callreports','market'];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+  const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  const DOT_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>';
+  function keys(){ return Array.from(document.querySelectorAll('header.topbar nav .navbtn[data-nav]')).map(b => b.dataset.nav).filter(k => k !== 'home' && views[k]); }
+  const label = k => { if (k === 'home') return 'Home'; const b = document.querySelector('header.topbar nav .navbtn[data-nav="' + k + '"]'); return b ? b.textContent.trim() : k; };
+  const icon = k => { if (k === 'home') return HOME_SVG; const s = document.querySelector('.tool-card[data-nav="' + k + '"] .icon svg'); return s ? s.outerHTML : DOT_SVG; };
+  const grp = k => { if (k === 'home') return 'home'; const g = GROUPS.find(x => x[2].includes(k)); return g ? g[0] : 'other'; };
+  const short = k => k === 'home' ? 'Home' : (SHORT[k] || label(k));
+  const current = () => { const e = Object.entries(views).find(([k, id]) => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); }); return e ? e[0] : 'home'; };
+  function go(k){ document.body.classList.remove('bn-open'); try{ goTo(k); }catch(e){} }
+
+  function listHTML(cur){
+    const ks = keys();
+    const row = (k, g) => `<div class="bn-row bn-g-${g}${cur === k ? ' on' : ''}" role="button" tabindex="0" data-go="${k}"${cur === k ? ' aria-current="page"' : ''}><span class="chip">${icon(k)}</span><span class="nm">${esc(label(k))}</span>` +
+      `<button type="button" class="bn-star${favs.includes(k) ? ' on' : ''}" data-star="${k}" aria-pressed="${favs.includes(k)}" aria-label="${favs.includes(k) ? 'Remove from' : 'Add to'} the bottom bar: ${esc(label(k))}">${favs.includes(k) ? '★' : '☆'}</button></div>`;
+    let html = `<div class="bn-row bn-g-home${cur === 'home' ? ' on' : ''}" role="button" tabindex="0" data-go="home" style="margin-top:6px"><span class="chip">${HOME_SVG}</span><span class="nm">Home</span></div>`;
+    GROUPS.forEach(([g, name, list]) => { const mine = list.filter(k => ks.includes(k)); if (!mine.length) return; html += `<div class="bn-gh bn-g-${g}">${esc(name)}</div>` + mine.map(k => row(k, g)).join(''); });
+    const other = ks.filter(k => grp(k) === 'other');
+    if (other.length) html += `<div class="bn-gh bn-g-other">Other</div>` + other.map(k => row(k, 'other')).join('');
+    return html + `<div class="bn-hint">★ puts a tool on the phone's bottom bar (up to three).</div>`;
+  }
+  const mark = document.querySelector('header.topbar .mark');
+  const head = (title, close) => `<div class="bn-head">${mark ? '<span class="mark" style="width:28px;height:28px;border-radius:8px;flex:none">' + mark.innerHTML + '</span>' : ''}<span>${title}</span>${close ? '<button type="button" class="bn-x" data-close="1" aria-label="Close">&times;</button>' : ''}</div>`;
+
+  const bar = document.createElement('nav'); bar.id = 'bn-bar'; bar.setAttribute('aria-label', 'Main');
+  const scrim = document.createElement('div'); scrim.id = 'bn-scrim'; scrim.dataset.close = '1';
+  const drawer = document.createElement('aside'); drawer.id = 'bn-drawer'; drawer.setAttribute('aria-label', 'All tools');
+  const side = document.createElement('aside'); side.id = 'bn-side'; side.setAttribute('aria-label', 'All tools');
+  document.body.append(bar, scrim, drawer, side);
+  const hdr = document.querySelector('header.topbar'), navEl = hdr && hdr.querySelector('nav');
+  const pill = document.createElement('span'); pill.id = 'nav-here'; if (hdr) hdr.insertBefore(pill, navEl || null);
+
+  function render(){
+    const cur = current(), ks = keys();
+    const bk = ['home'].concat(favs.filter(k => ks.includes(k)).slice(0, 3));
+    bar.innerHTML = bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(short(k))}</span></button>`).join('')
+      + `<button type="button" class="bn-g-home${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All</span></button>`;
+    bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
+    drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
+    side.innerHTML = '<div class="bn-list" style="padding-top:12px">' + listHTML(cur) + '</div>';
+    pill.className = 'bn-g-' + grp(cur); pill.style.display = cur === 'home' ? 'none' : '';
+    pill.innerHTML = '<i></i>' + esc(label(cur));
+    try{ if (typeof setHdrH === 'function') setHdrH(); }catch(e){}
+  }
+  document.addEventListener('click', ev => {
+    const t = ev.target; if (!t.closest) return;
+    const star = t.closest('[data-star]');
+    if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 3) favs.shift(); } try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); return; }
+    if (t.closest('[data-all]')){ document.body.classList.toggle('bn-open'); render(); return; }
+    if (t.closest('[data-close]')){ document.body.classList.remove('bn-open'); render(); return; }
+    const g = t.closest('#bn-bar [data-go], #bn-drawer [data-go], #bn-side [data-go]');
+    if (g){ go(g.dataset.go); }
+  });
+  document.addEventListener('keydown', ev => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.bn-row[data-go]')){ ev.preventDefault(); go(ev.target.dataset.go); }
+    if (ev.key === 'Escape' && document.body.classList.contains('bn-open')){ document.body.classList.remove('bn-open'); render(); }
+  });
+  const mo = new MutationObserver(() => render());
+  Object.values(views).forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, {attributes: true, attributeFilter: ['class']}); });
+  render();
+})();
