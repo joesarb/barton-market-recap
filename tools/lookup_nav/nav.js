@@ -20,7 +20,7 @@
   const label = k => { if (k === 'home') return 'Home'; const b = document.querySelector('header.topbar nav .navbtn[data-nav="' + k + '"]'); return b ? b.textContent.trim() : k; };
   const icon = k => { if (k === 'home') return HOME_SVG; const s = document.querySelector('.tool-card[data-nav="' + k + '"] .icon svg'); return s ? s.outerHTML : DOT_SVG; };
   const grp = k => { if (k === 'home') return 'home'; const g = GROUPS.find(x => x[2].includes(k)); return g ? g[0] : 'other'; };
-  const short = k => k === 'home' ? 'Home' : (SHORT[k] || label(k));
+  const title = k => { if (k === 'home') return 'Home'; const h = document.querySelector('.tool-card[data-nav="' + k + '"] h3:not(.hl-short)'); return h ? h.textContent.trim() : label(k); };   // the full card title
   const current = () => { const e = Object.entries(views).find(([k, id]) => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); }); return e ? e[0] : 'home'; };
   function go(k){ document.body.classList.remove('bn-open'); try{ goTo(k); }catch(e){} }
 
@@ -65,7 +65,7 @@
   function render(){
     const cur = current(), ks = keys();
     const bk = ['home'].concat(favs.filter(k => ks.includes(k)).slice(0, 3));
-    bar.innerHTML = bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(short(k))}</span></button>`).join('')
+    bar.innerHTML = bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('')
       + `<button type="button" class="bn-g-home${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All</span></button>`;
     bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
     drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
@@ -73,7 +73,18 @@
     pill.className = 'bn-g-' + grp(cur); pill.style.display = cur === 'home' ? 'none' : '';
     pill.innerHTML = '<i></i>' + esc(label(cur));
     try{ if (typeof setHdrH === 'function') setHdrH(); }catch(e){}
+    fitBar();
   }
+  // Every bottom button shows its full card title. One font size for all buttons: shrink until the longest title fits in two lines.
+  function fitBar(){
+    const lbs = Array.from(bar.querySelectorAll('.lb')); if (!lbs.length || !bar.offsetWidth) return;
+    const apply = f => lbs.forEach(l => { l.style.fontSize = f + 'px'; });
+    const bad = () => lbs.some(l => l.scrollWidth > l.clientWidth + 1 || l.getBoundingClientRect().height > parseFloat(getComputedStyle(l).lineHeight) * 2.3);
+    let f = 10.5; apply(f);
+    while (bad() && f > 7) { f -= 0.5; apply(f); }
+  }
+  window.addEventListener('resize', fitBar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
   document.addEventListener('click', ev => {
     const t = ev.target; if (!t.closest) return;
     const star = t.closest('[data-star]');
