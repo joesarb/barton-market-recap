@@ -65,8 +65,8 @@
   function render(){
     const cur = current(), ks = keys();
     const bk = favs.filter(k => ks.includes(k)).slice(0, 5);
-    bar.innerHTML = bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('')
-      + `<button type="button" class="bn-g-all${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All tools</span></button>`;
+    bar.innerHTML = `<button type="button" class="bn-g-all${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All tools</span></button>`
+      + bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('');
     bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
     drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
     side.innerHTML = '<div class="bn-list" style="padding-top:12px">' + listHTML(cur) + '</div>';

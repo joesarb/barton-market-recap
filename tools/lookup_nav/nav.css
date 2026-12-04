@@ -58,3 +58,6 @@ body.bn-open #bn-drawer{transform:none}
 #view-home .tool-card .icon{background:color-mix(in srgb,var(--g,#1f7a4c) 15%,#fff);color:var(--g,#1f7a4c)}
 #view-home .tool-card:hover{border-color:var(--g,var(--border-strong))}
 #view-home .tool-card .stat b{color:var(--g,var(--text-dim))}
+
+/* the Text size setting zooms the whole page; keep the bottom bar and the All tools drawer at their normal size */
+#bn-bar,#bn-drawer{zoom:calc(1 / var(--ui-zoom, 1))}
