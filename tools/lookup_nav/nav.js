@@ -45,6 +45,23 @@
   const hdr = document.querySelector('header.topbar'), navEl = hdr && hdr.querySelector('nav');
   const pill = document.createElement('span'); pill.id = 'nav-here'; if (hdr) hdr.insertBefore(pill, navEl || null);
 
+  function groupHome(){
+    const grid = document.querySelector('#view-home > .tool-grid'); if (!grid || grid.dataset.grouped) return;
+    const cards = {}; grid.querySelectorAll('.tool-card[data-nav]').forEach(c => { cards[c.dataset.nav] = c; });
+    const host = document.createElement('div'); host.className = 'home-groups';
+    const make = (g, name, list) => {
+      const mine = list.filter(k => cards[k]); if (!mine.length) return;
+      const sec = document.createElement('section'); sec.className = 'home-group bn-g-' + g;
+      sec.innerHTML = '<h2 class="home-gh">' + esc(name) + '<small>' + mine.length + '</small></h2>';
+      const gr = document.createElement('div'); gr.className = 'tool-grid';
+      mine.forEach(k => { cards[k].classList.add('bn-g-' + g); gr.appendChild(cards[k]); delete cards[k]; });
+      sec.appendChild(gr); host.appendChild(sec);
+    };
+    GROUPS.forEach(([g, name, list]) => make(g, name, list));
+    make('other', 'Other', Object.keys(cards));
+    grid.parentNode.insertBefore(host, grid); grid.style.display = 'none'; grid.dataset.grouped = '1';
+  }
+  groupHome();
   function render(){
     const cur = current(), ks = keys();
     const bk = ['home'].concat(favs.filter(k => ks.includes(k)).slice(0, 3));

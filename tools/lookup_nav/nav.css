@@ -46,3 +46,14 @@ body.bn-open #bn-drawer{transform:none}
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .brand-text .b2{display:none}
 }
+
+/* ===== Home: tools grouped and colored like the panel ===== */
+.home-gh{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--g)}
+.home-gh:after{content:"";flex:1;height:2px;border-radius:2px;background:color-mix(in srgb,var(--g) 35%,transparent)}
+.home-gh small{font:600 11px "IBM Plex Mono",monospace;color:var(--chrome-text-faint);order:2}
+.home-group:first-child .home-gh{margin-top:6px}
+.home-group .tool-grid{margin-top:0}
+#view-home .tool-card.bn-g-ref,#view-home .tool-card.bn-g-sales,#view-home .tool-card.bn-g-mkt,#view-home .tool-card.bn-g-ops,#view-home .tool-card.bn-g-other{border-left:6px solid var(--g)}
+#view-home .tool-card .icon{background:color-mix(in srgb,var(--g,#1f7a4c) 15%,#fff);color:var(--g,#1f7a4c)}
+#view-home .tool-card:hover{border-color:var(--g,var(--border-strong))}
+#view-home .tool-card .stat b{color:var(--g,var(--text-dim))}
