@@ -2,6 +2,16 @@
 (function(){
   const T = (typeof MARKET_TABS !== 'undefined') ? MARKET_TABS : null;
   const bS = $('t-summary'), bB = $('t-brief');
+  // main tab row: real buttons (border, lift, solid green when open) and clearer names
+  $('t-topics').textContent = 'Market Recap'; $('t-flag').textContent = 'Watchlist';
+  const sb = document.createElement('style');
+  sb.textContent = `
+.seg:not(.seg2){background:none;border:0;box-shadow:none;padding:2px 0 6px;gap:8px;overflow-x:auto;scrollbar-width:none}
+.seg:not(.seg2)::-webkit-scrollbar{display:none}
+.seg:not(.seg2) button{flex:1 1 auto;padding:11px 14px;border-radius:10px;font-size:13.5px;background:var(--surface);color:var(--accent-strong);border:1.5px solid var(--accent);box-shadow:0 2px 0 var(--accent),0 6px 12px -8px rgba(0,0,0,.5)}
+.seg:not(.seg2) button:hover{background:var(--accent-tint)}
+.seg:not(.seg2) button[aria-selected="true"]{background:var(--accent-fill);color:#fff;border-color:var(--accent-fill);box-shadow:0 2px 0 #0f4a2d;transform:translateY(1px)}`;
+  root.appendChild(sb);
   if(!T){ bS.hidden = true; bB.hidden = true; return; }
   bB.textContent = T.label;
   const e = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
