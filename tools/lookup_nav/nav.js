@@ -78,7 +78,7 @@
     // far left on phone and computer: the last non-favorite tool you used, or Home until you have used one
     const ex = (extra && extra !== 'home' && !favs.includes(extra) && ks.includes(extra)) ? extra : 'home';
     const tk = [ex].concat(bk);
-    const btn = (k, lbl) => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${lbl}</span></button>`;
+    const btn = (k, lbl) => `<button type="button" class="bn-g-${grp(k)}${favs.includes(k) ? ' fav' : ''}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${lbl}</span>${favs.includes(k) ? '<i class="fv" aria-hidden="true">★</i>' : ''}</button>`;
     bar.innerHTML = tk.map(k => btn(k, esc(title(k)))).join('');
     bar.style.gridTemplateColumns = 'repeat(' + tk.length + ',1fr)';
     top.innerHTML = tk.map(k => btn(k, stack(title(k)))).join('');

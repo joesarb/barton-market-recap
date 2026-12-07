@@ -83,3 +83,8 @@ body.bn-open #bn-drawer{transform:none}
   #bn-menu{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border-radius:9px;background:#111412;color:#fff;border:1.5px solid rgba(255,255,255,.4);cursor:pointer}
   #bn-menu svg{width:20px;height:20px}
 }
+
+/* small gold star on the favorites (the ones that stay put) */
+#bn-bar button,#nav-top button{position:relative}
+.fv{position:absolute;top:2px;right:5px;font-style:normal;font-size:10px;line-height:1;color:#ffd84d;text-shadow:0 0 2px rgba(0,0,0,.55);pointer-events:none}
+@media (min-width:960px){ #nav-top button.fav{padding-right:19px} #nav-top .fv{top:3px;right:6px} }
