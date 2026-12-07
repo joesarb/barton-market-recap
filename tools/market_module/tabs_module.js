@@ -10,7 +10,11 @@
 .seg:not(.seg2)::-webkit-scrollbar{display:none}
 .seg:not(.seg2) button{flex:1 1 auto;padding:11px 14px;border-radius:10px;font-size:13.5px;background:var(--surface);color:var(--accent-strong);border:1.5px solid var(--accent);box-shadow:0 2px 0 var(--accent),0 6px 12px -8px rgba(0,0,0,.5)}
 .seg:not(.seg2) button:hover{background:var(--accent-tint)}
-.seg:not(.seg2) button[aria-selected="true"]{background:var(--accent-fill);color:#fff;border-color:var(--accent-fill);box-shadow:0 2px 0 #0f4a2d;transform:translateY(1px)}`;
+.seg:not(.seg2) button[aria-selected="true"]{background:var(--accent-fill);color:#fff;border-color:var(--accent-fill);box-shadow:0 2px 0 #0f4a2d;transform:translateY(1px)}
+@media (max-width:640px){
+.seg:not(.seg2){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+.seg:not(.seg2) button{white-space:normal;padding:8px 2px;font-size:11.5px;line-height:1.15;border-radius:9px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:42px;overflow-wrap:normal;word-break:normal}
+}`;
   root.appendChild(sb);
   if(!T){ bS.hidden = true; bB.hidden = true; return; }
   bB.textContent = T.label;
