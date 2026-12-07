@@ -28,7 +28,7 @@ body.bn-open #bn-drawer{transform:none}
 .bn-gh:after{content:"";flex:1;height:2px;border-radius:2px;background:color-mix(in srgb,var(--g) 35%,transparent)}
 .bn-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:600;font-size:14px}
 .bn-row:hover{background:var(--surface-2)}
-.bn-row .chip{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--g) 15%,#fff);color:var(--g)}
+.bn-row .chip{padding:0;border:0;margin:0;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--g) 15%,#fff);color:var(--g)}
 .bn-row .chip svg{width:16px;height:16px}
 .bn-row.on{background:color-mix(in srgb,var(--g) 14%,#fff);box-shadow:inset 3px 0 0 var(--g)}
 .bn-row.on .chip{background:var(--g);color:#fff}
