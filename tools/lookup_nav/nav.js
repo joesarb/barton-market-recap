@@ -44,6 +44,7 @@
   document.body.append(bar, scrim, drawer, side);
   const hdr = document.querySelector('header.topbar'), navEl = hdr && hdr.querySelector('nav');
   const pill = document.createElement('span'); pill.id = 'nav-here'; if (hdr) hdr.insertBefore(pill, navEl || null);
+  const menu = document.createElement('button'); menu.id = 'bn-menu'; menu.type = 'button'; menu.dataset.all = '1'; menu.setAttribute('aria-label', 'All tools'); menu.innerHTML = MENU_SVG; if (hdr) hdr.insertBefore(menu, hdr.firstChild);   // phone: the logo spot becomes the menu button
   const top = document.createElement('nav'); top.id = 'nav-top'; top.setAttribute('aria-label', 'Favorites'); if (hdr) hdr.insertBefore(top, pill);
 
   function groupHome(){
@@ -73,12 +74,14 @@
   function render(){
     const cur = current(), ks = keys();
     const bk = favs.filter(k => ks.includes(k)).slice(0, 5);
-    bar.innerHTML = `<button type="button" class="bn-g-all${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All tools</span></button>`
-      + bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('');
-    bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
     if (cur !== 'home' && !favs.includes(cur) && ks.includes(cur) && extra !== cur){ extra = cur; try{ localStorage.setItem(EX_KEY, cur); }catch(e){} }
-    const tk = bk.slice(); if (extra && !favs.includes(extra) && (extra === 'home' || ks.includes(extra))) tk.push(extra);   // computer: favorites across the top, plus the last non-favorite tool you used
-    top.innerHTML = tk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${stack(title(k))}</span></button>`).join('');
+    // far left on phone and computer: the last non-favorite tool you used, or Home until you have used one
+    const ex = (extra && extra !== 'home' && !favs.includes(extra) && ks.includes(extra)) ? extra : 'home';
+    const tk = [ex].concat(bk);
+    const btn = (k, lbl) => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${lbl}</span></button>`;
+    bar.innerHTML = tk.map(k => btn(k, esc(title(k)))).join('');
+    bar.style.gridTemplateColumns = 'repeat(' + tk.length + ',1fr)';
+    top.innerHTML = tk.map(k => btn(k, stack(title(k)))).join('');
     drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
     side.innerHTML = '<div class="bn-list" style="padding-top:12px">' + listHTML(cur) + '</div>';
     pill.className = 'bn-g-' + grp(cur); pill.style.display = cur === 'home' ? 'none' : '';
