@@ -63,14 +63,22 @@
     grid.parentNode.insertBefore(host, grid); grid.style.display = 'none'; grid.dataset.grouped = '1';
   }
   groupHome();
+  // computer top row: the most recently opened tool that is not a favorite stays there until another one replaces it
+  const EX_KEY = 'barsol-nav-extra';
+  let extra = 'home'; try{ extra = localStorage.getItem(EX_KEY) || 'home'; }catch(e){}   // the sixth button starts as Home
+  // always two stacked lines for a title with more than one word, split as evenly as possible
+  const stack = t => { const w = String(t).split(' ').filter(Boolean); if (w.length < 2) return esc(t);
+    let best = 1, diff = 1e9; for (let i = 1; i < w.length; i++){ const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < diff){ diff = d; best = i; } }
+    return esc(w.slice(0, best).join(' ')) + '<br>' + esc(w.slice(best).join(' ')); };
   function render(){
     const cur = current(), ks = keys();
     const bk = favs.filter(k => ks.includes(k)).slice(0, 5);
     bar.innerHTML = `<button type="button" class="bn-g-all${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All tools</span></button>`
       + bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('');
     bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
-    const tk = bk.slice(); if (cur !== 'home' && !tk.includes(cur) && ks.includes(cur)) tk.push(cur);   // computer: favorites across the top, plus the open tool if it is not one of them
-    top.innerHTML = tk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('');
+    if (cur !== 'home' && !favs.includes(cur) && ks.includes(cur) && extra !== cur){ extra = cur; try{ localStorage.setItem(EX_KEY, cur); }catch(e){} }
+    const tk = bk.slice(); if (extra && !favs.includes(extra) && (extra === 'home' || ks.includes(extra))) tk.push(extra);   // computer: favorites across the top, plus the last non-favorite tool you used
+    top.innerHTML = tk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${stack(title(k))}</span></button>`).join('');
     drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
     side.innerHTML = '<div class="bn-list" style="padding-top:12px">' + listHTML(cur) + '</div>';
     pill.className = 'bn-g-' + grp(cur); pill.style.display = cur === 'home' ? 'none' : '';
@@ -90,7 +98,7 @@
   function fitTop(){
     const lbs = Array.from(top.querySelectorAll('.lb')); if (!lbs.length || !top.offsetWidth) return;
     const apply = f => lbs.forEach(l => { l.style.fontSize = f + 'px'; });
-    const bad = () => lbs.some(l => l.scrollWidth > l.clientWidth + 1 || l.getBoundingClientRect().height > parseFloat(getComputedStyle(l).lineHeight) * 2.3);
+    const bad = () => top.scrollWidth > top.clientWidth + 1;
     let f = 13.5; apply(f);
     while (bad() && f > 9) { f -= 0.5; apply(f); }
   }

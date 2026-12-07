@@ -40,13 +40,13 @@ body.bn-open #bn-drawer{transform:none}
 #nav-top{display:none}
 @media (min-width:960px){
   #nav-here{display:none!important}
-  #nav-top{display:flex;gap:8px;flex:1 1 0;min-width:0;justify-content:flex-end;margin-left:12px}
-  #nav-top button{flex:1 1 0;min-width:0;max-width:190px;display:flex;align-items:center;gap:8px;padding:7px 11px;border:0;border-radius:10px;background:var(--g);color:#fff;font:inherit;cursor:pointer;text-align:left;opacity:.86;transition:opacity .12s,transform .12s}
+  #nav-top{display:flex;flex-wrap:nowrap;gap:8px;flex:1 1 0;min-width:0;justify-content:flex-start;margin-left:10px;padding:5px;overflow:hidden}
+  #nav-top button{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 11px;border:0;border-radius:10px;background:var(--g);color:#fff;font:inherit;cursor:pointer;text-align:left;opacity:.86;transition:opacity .12s,transform .12s}
   #nav-top button:hover{opacity:1}
   #nav-top button.on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--g)}
   #nav-top .ic{flex:none;width:20px;height:20px;display:grid;place-items:center;color:#fff}
   #nav-top .ic svg{width:18px;height:18px}
-  #nav-top .lb{font-size:13.5px;font-weight:700;line-height:1.15;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal;color:#fff}
+  #nav-top .lb{font-size:13.5px;font-weight:700;line-height:1.15;white-space:nowrap;color:#fff}
   #nav-top button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   #bn-bar,#bn-drawer,#bn-scrim{display:none!important}
   #bn-side{display:flex}
