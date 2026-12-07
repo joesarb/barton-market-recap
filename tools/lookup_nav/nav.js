@@ -32,7 +32,7 @@
     GROUPS.forEach(([g, name, list]) => { const mine = list.filter(k => ks.includes(k)); if (!mine.length) return; html += `<div class="bn-gh bn-g-${g}">${esc(name)}</div>` + mine.map(k => row(k, g)).join(''); });
     const other = ks.filter(k => grp(k) === 'other');
     if (other.length) html += `<div class="bn-gh bn-g-other">Other</div>` + other.map(k => row(k, 'other')).join('');
-    return html + `<div class="bn-hint">★ puts a tool on the phone's bottom bar (up to three).</div>`;
+    return html + `<div class="bn-hint">★ puts a tool on the phone's bottom bar and the top row on a computer (up to five).</div>`;
   }
   const mark = document.querySelector('header.topbar .mark');
   const head = (title, close) => `<div class="bn-head">${mark ? '<span class="mark" style="width:28px;height:28px;border-radius:8px;flex:none">' + mark.innerHTML + '</span>' : ''}<span>${title}</span>${close ? '<button type="button" class="bn-x" data-close="1" aria-label="Close">&times;</button>' : ''}</div>`;
@@ -44,6 +44,7 @@
   document.body.append(bar, scrim, drawer, side);
   const hdr = document.querySelector('header.topbar'), navEl = hdr && hdr.querySelector('nav');
   const pill = document.createElement('span'); pill.id = 'nav-here'; if (hdr) hdr.insertBefore(pill, navEl || null);
+  const top = document.createElement('nav'); top.id = 'nav-top'; top.setAttribute('aria-label', 'Favorites'); if (hdr) hdr.insertBefore(top, pill);
 
   function groupHome(){
     const grid = document.querySelector('#view-home > .tool-grid'); if (!grid || grid.dataset.grouped) return;
@@ -68,12 +69,14 @@
     bar.innerHTML = `<button type="button" class="bn-g-all${document.body.classList.contains('bn-open') ? ' on' : ''}" data-all="1" aria-label="All tools"><span class="ic">${MENU_SVG}</span><span class="lb">All tools</span></button>`
       + bk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('');
     bar.style.gridTemplateColumns = 'repeat(' + (bk.length + 1) + ',1fr)';
+    const tk = bk.slice(); if (cur !== 'home' && !tk.includes(cur) && ks.includes(cur)) tk.push(cur);   // computer: favorites across the top, plus the open tool if it is not one of them
+    top.innerHTML = tk.map(k => `<button type="button" class="bn-g-${grp(k)}${cur === k ? ' on' : ''}" data-go="${k}" aria-label="${esc(label(k))}"${cur === k ? ' aria-current="page"' : ''}><span class="ic">${icon(k)}</span><span class="lb">${esc(title(k))}</span></button>`).join('');
     drawer.innerHTML = head('All tools', true) + '<div class="bn-list">' + listHTML(cur) + '</div>';
     side.innerHTML = '<div class="bn-list" style="padding-top:12px">' + listHTML(cur) + '</div>';
     pill.className = 'bn-g-' + grp(cur); pill.style.display = cur === 'home' ? 'none' : '';
     pill.innerHTML = '<i></i>' + esc(label(cur));
     try{ if (typeof setHdrH === 'function') setHdrH(); }catch(e){}
-    fitBar();
+    fitBar(); fitTop();
   }
   // Every bottom button shows its full card title. One font size for all buttons: shrink until the longest title fits in two lines.
   function fitBar(){
@@ -83,15 +86,23 @@
     let f = 10.5; apply(f);
     while (bad() && f > 7) { f -= 0.5; apply(f); }
   }
-  window.addEventListener('resize', fitBar);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
+  // computer: same idea for the top row. One font size for all; labels stack to two lines and shrink only as far as needed.
+  function fitTop(){
+    const lbs = Array.from(top.querySelectorAll('.lb')); if (!lbs.length || !top.offsetWidth) return;
+    const apply = f => lbs.forEach(l => { l.style.fontSize = f + 'px'; });
+    const bad = () => lbs.some(l => l.scrollWidth > l.clientWidth + 1 || l.getBoundingClientRect().height > parseFloat(getComputedStyle(l).lineHeight) * 2.3);
+    let f = 13.5; apply(f);
+    while (bad() && f > 9) { f -= 0.5; apply(f); }
+  }
+  window.addEventListener('resize', () => { fitBar(); fitTop(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitBar(); fitTop(); });
   document.addEventListener('click', ev => {
     const t = ev.target; if (!t.closest) return;
     const star = t.closest('[data-star]');
     if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 5) favs.shift(); } try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); return; }
     if (t.closest('[data-all]')){ document.body.classList.toggle('bn-open'); render(); return; }
     if (t.closest('[data-close]')){ document.body.classList.remove('bn-open'); render(); return; }
-    const g = t.closest('#bn-bar [data-go], #bn-drawer [data-go], #bn-side [data-go]');
+    const g = t.closest('#bn-bar [data-go], #nav-top [data-go], #bn-drawer [data-go], #bn-side [data-go]');
     if (g){ go(g.dataset.go); }
   });
   document.addEventListener('keydown', ev => {
