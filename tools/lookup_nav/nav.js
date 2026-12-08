@@ -14,7 +14,7 @@
   if (!Array.isArray(favs)) favs = ['prospects','callreports','market','pricing','xref'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
-  const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   const DOT_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>';
   function keys(){ return Array.from(document.querySelectorAll('header.topbar nav .navbtn[data-nav]')).map(b => b.dataset.nav).filter(k => k !== 'home' && views[k]); }
   const label = k => { if (k === 'home') return 'Home'; const b = document.querySelector('header.topbar nav .navbtn[data-nav="' + k + '"]'); return b ? b.textContent.trim() : k; };

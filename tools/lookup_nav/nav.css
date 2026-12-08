@@ -80,7 +80,7 @@ body.bn-open #bn-drawer{transform:none}
 
 @media (max-width:959px){
   html body:not(.zz) header.topbar .mark{display:none!important}
-  #bn-menu{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border-radius:9px;background:#111412;color:#fff;border:1.5px solid rgba(255,255,255,.4);cursor:pointer}
+  #bn-menu{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border-radius:9px;background:#111412;color:#fff;border:2px solid #cfd6d1;cursor:pointer}
   #bn-menu svg{width:20px;height:20px}
 }
 
