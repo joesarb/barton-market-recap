@@ -12,6 +12,14 @@
   let favs = null;
   try{ favs = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); }catch(e){}
   if (!Array.isArray(favs)) favs = ['prospects','callreports','market','pricing','xref'];
+  // Also keep the order in the app's own saved data, because phones often wipe browser storage between visits.
+  const PREF_COLL = 'nav_prefs', PREF_DOC = 'favs';
+  let prefDb = null, prefLoaded = false;
+  const getDb = async () => { if (!prefDb){ try{ prefDb = await window.claude.use('db'); }catch(e){ prefDb = false; } } return prefDb; };
+  const saveFavs = () => {
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){}
+    getDb().then(db => { if (db) return db.collection(PREF_COLL).doc(PREF_DOC).set({order: favs.slice(), at: new Date().toISOString()}); }).catch(() => {});
+  };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
   const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -127,7 +135,7 @@
     if (!dr) return; clearTimeout(dr.timer);
     if (dr.on){
       dr.b.classList.remove('dragging');
-      if (dragMoved){ const order = Array.from(dr.host.querySelectorAll('button.fav')).map(x => x.dataset.go); favs = order.concat(favs.filter(k => !order.includes(k))); try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} }
+      if (dragMoved){ const order = Array.from(dr.host.querySelectorAll('button.fav')).map(x => x.dataset.go); favs = order.concat(favs.filter(k => !order.includes(k))); saveFavs(); }
       setTimeout(() => { dragMoved = false; }, 350);   // swallow the click that follows a drag
       dr = null; render(); return;
     }
@@ -139,7 +147,7 @@
     const t = ev.target; if (!t.closest) return;
     if (dragMoved){ ev.preventDefault(); ev.stopPropagation(); return; }
     const star = t.closest('[data-star]');
-    if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 5) favs.shift(); } try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); return; }
+    if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 5) favs.shift(); } saveFavs(); render(); return; }
     if (t.closest('[data-all]')){ document.body.classList.toggle('bn-open'); render(); return; }
     if (t.closest('[data-close]')){ document.body.classList.remove('bn-open'); render(); return; }
     const g = t.closest('#bn-bar [data-go], #nav-top [data-go], #bn-drawer [data-go], #bn-side [data-go]');
@@ -152,4 +160,13 @@
   const mo = new MutationObserver(() => render());
   Object.values(views).forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, {attributes: true, attributeFilter: ['class']}); });
   render();
+  // load the saved order (it wins over browser storage, which may have been wiped)
+  getDb().then(db => db ? db.collection(PREF_COLL).doc(PREF_DOC).get() : null).then(snap => {
+    const d = snap && snap.exists ? snap.data() : null;
+    if (d && Array.isArray(d.order)){
+      const o = d.order.filter(x => typeof x === 'string').slice(0, 5);
+      if (o.length && JSON.stringify(o) !== JSON.stringify(favs)){ favs = o; try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); }
+    } else if (!d){ saveFavs(); }
+    prefLoaded = true;
+  }).catch(() => {});
 })();
