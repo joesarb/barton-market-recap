@@ -29,15 +29,10 @@
     const row = (k, g) => `<div class="bn-row bn-g-${g}${cur === k ? ' on' : ''}" role="button" tabindex="0" data-go="${k}"${cur === k ? ' aria-current="page"' : ''}><span class="chip">${icon(k)}</span><span class="nm">${esc(label(k))}</span>` +
       `<button type="button" class="bn-star${favs.includes(k) ? ' on' : ''}" data-star="${k}" aria-pressed="${favs.includes(k)}" aria-label="${favs.includes(k) ? 'Remove from' : 'Add to'} the bottom bar: ${esc(label(k))}">${favs.includes(k) ? '★' : '☆'}</button></div>`;
     let html = `<div class="bn-row bn-g-home${cur === 'home' ? ' on' : ''}" role="button" tabindex="0" data-go="home" style="margin-top:6px"><span class="chip">${HOME_SVG}</span><span class="nm">Home</span></div>`;
-    const fk = favs.filter(k => ks.includes(k));
-    const favRow = (k, i) => `<div class="bn-row bn-g-${grp(k)}${cur === k ? ' on' : ''}" role="button" tabindex="0" data-go="${k}"${cur === k ? ' aria-current="page"' : ''}><span class="chip">${icon(k)}</span><span class="nm">${esc(label(k))}</span>` +
-      `<button type="button" class="bn-mv" data-mv="${k}" data-dir="-1"${i === 0 ? ' disabled' : ''} aria-label="Move ${esc(label(k))} earlier">&#9650;</button><button type="button" class="bn-mv" data-mv="${k}" data-dir="1"${i === fk.length - 1 ? ' disabled' : ''} aria-label="Move ${esc(label(k))} later">&#9660;</button>` +
-      `<button type="button" class="bn-star on" data-star="${k}" aria-pressed="true" aria-label="Remove from the favorites: ${esc(label(k))}">&#9733;</button></div>`;
-    if (fk.length) html += `<div class="bn-gh bn-g-fav">Favorites</div>` + fk.map(favRow).join('');
-    GROUPS.forEach(([g, name, list]) => { const mine = list.filter(k => ks.includes(k) && !favs.includes(k)); if (!mine.length) return; html += `<div class="bn-gh bn-g-${g}">${esc(name)}</div>` + mine.map(k => row(k, g)).join(''); });
-    const other = ks.filter(k => grp(k) === 'other' && !favs.includes(k));
+    GROUPS.forEach(([g, name, list]) => { const mine = list.filter(k => ks.includes(k)); if (!mine.length) return; html += `<div class="bn-gh bn-g-${g}">${esc(name)}</div>` + mine.map(k => row(k, g)).join(''); });
+    const other = ks.filter(k => grp(k) === 'other');
     if (other.length) html += `<div class="bn-gh bn-g-other">Other</div>` + other.map(k => row(k, 'other')).join('');
-    return html + `<div class="bn-hint">★ makes a tool a favorite (up to five) on the bottom bar and top row. ▲▼ reorders them; you can also press and hold a favorite on the bar, then drag it.</div>`;
+    return html + `<div class="bn-hint">★ makes a tool a favorite (up to five) on the bottom bar and top row. To reorder them, press and hold a favorite on the bar, then drag it.</div>`;
   }
   const mark = document.querySelector('header.topbar .mark');
   const head = (title, close) => `<div class="bn-head">${mark ? '<span class="mark" style="width:28px;height:28px;border-radius:8px;flex:none">' + mark.innerHTML + '</span>' : ''}<span>${title}</span>${close ? '<button type="button" class="bn-x" data-close="1" aria-label="Close">&times;</button>' : ''}</div>`;
@@ -142,9 +137,6 @@
   document.addEventListener('contextmenu', ev => { if (dragBtn(ev)) ev.preventDefault(); });
   document.addEventListener('click', ev => {
     const t = ev.target; if (!t.closest) return;
-    const mv = t.closest('[data-mv]');
-    if (mv){ ev.stopPropagation(); if (mv.disabled) return; const k = mv.dataset.mv, d = +mv.dataset.dir, vis = favs.filter(x => keys().includes(x)), i = vis.indexOf(k), j = i + d;
-      if (i >= 0 && j >= 0 && j < vis.length){ const a = favs.indexOf(vis[i]), b = favs.indexOf(vis[j]); const tmp = favs[a]; favs[a] = favs[b]; favs[b] = tmp; try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); } return; }
     if (dragMoved){ ev.preventDefault(); ev.stopPropagation(); return; }
     const star = t.closest('[data-star]');
     if (star){ ev.stopPropagation(); const k = star.dataset.star, i = favs.indexOf(k); if (i >= 0) favs.splice(i, 1); else { favs.push(k); while (favs.length > 5) favs.shift(); } try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); return; }
