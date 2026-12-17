@@ -11,3 +11,7 @@ Barton has an IT policy on AI and sharing customer data. Never assume approval e
 - This repo is PUBLIC (GitHub Pages). Never commit customer names, sales figures or sales analysis files.
 - Ask questions before building anything new.
 - Never merge to `main` without Joe's "ship it" / "merge it" in the conversation.
+
+## Sales analysis timing
+- The monthly sales analysis only runs through the END OF THE PREVIOUS MONTH. It never has this month's sales. Never tell Joe a customer "hasn't ordered this month" or treat a missing current-month order as meaningful.
+- Meeting prep wording: facts only (e.g. "IPA stable to down: ..."), no "Customer X bought Y" sentences, no questions or suggested asks.
