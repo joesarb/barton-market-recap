@@ -161,12 +161,20 @@
   Object.values(views).forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, {attributes: true, attributeFilter: ['class']}); });
   render();
   // load the saved order (it wins over browser storage, which may have been wiped)
-  getDb().then(db => db ? db.collection(PREF_COLL).doc(PREF_DOC).get() : null).then(snap => {
-    const d = snap && snap.exists ? snap.data() : null;
+  const applyPref = d => {
     if (d && Array.isArray(d.order)){
       const o = d.order.filter(x => typeof x === 'string').slice(0, 5);
       if (o.length && JSON.stringify(o) !== JSON.stringify(favs)){ favs = o; try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} render(); }
-    } else if (!d){ saveFavs(); }
-    prefLoaded = true;
+    }
+  };
+  const prefVal = snap => { if (!snap) return null; if (snap.exists === false) return null; const d = typeof snap.data === 'function' ? snap.data() : snap.data || snap; return d || null; };
+  getDb().then(async db => {
+    if (!db) return;
+    const ref = db.collection(PREF_COLL).doc(PREF_DOC);
+    if (typeof ref.onSnapshot === 'function'){
+      ref.onSnapshot(s => { applyPref(prefVal(s)); }, () => {});
+    } else {
+      applyPref(prefVal(await ref.get()));
+    }
   }).catch(() => {});
 })();
